@@ -1,23 +1,8 @@
-# Python & Caches
+# Python bytecode & OS temporary files only
 __pycache__/
 *.py[cod]
 *.pyo
 .pytest_cache/
-
-# Large checkpoints, datasets, and training runs
-*.pt
-*.pth
-*.onnx
-weights/
-runs/
-data/
-**/tb/
-**/code_snapshot/
-**/downstream_cache/
-**/enhanced_imgs/
-
-# Local OS / tool state
 .DS_Store
 Thumbs.db
-.aris/
 *.tmp

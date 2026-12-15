@@ -1,0 +1,317 @@
+{
+  "results": [
+    {
+      "id": "p1_uieb",
+      "value": "89.2",
+      "source": "outputs\\pilot_p1_lowfreq.json",
+      "status": "verified",
+      "detail": "'89.2' found in outputs\\pilot_p1_lowfreq.json"
+    },
+    {
+      "id": "p1_lsui",
+      "value": "85.1",
+      "source": "outputs\\pilot_p1_lowfreq.json",
+      "status": "verified",
+      "detail": "'85.1' found in outputs\\pilot_p1_lowfreq.json"
+    },
+    {
+      "id": "p1_euvpd",
+      "value": "93.6",
+      "source": "outputs\\pilot_p1_lowfreq.json",
+      "status": "verified",
+      "detail": "'93.6' found in outputs\\pilot_p1_lowfreq.json"
+    },
+    {
+      "id": "p1_ufo",
+      "value": "75.4",
+      "source": "outputs\\pilot_p1_lowfreq.json",
+      "status": "verified",
+      "detail": "'75.4' found in outputs\\pilot_p1_lowfreq.json"
+    },
+    {
+      "id": "p2_uieb_rank1",
+      "value": "0.9905",
+      "source": "outputs\\pilot_p2_svd.json",
+      "status": "verified",
+      "detail": "'0.9905' found in outputs\\pilot_p2_svd.json"
+    },
+    {
+      "id": "p2_lsui_rank1",
+      "value": "0.9902",
+      "source": "outputs\\pilot_p2_svd.json",
+      "status": "verified",
+      "detail": "'0.9902' found in outputs\\pilot_p2_svd.json"
+    },
+    {
+      "id": "v0_a4_none_psnr",
+      "value": "23.205",
+      "source": "outputs\\uieb_a4_none\\DONE.json",
+      "status": "verified",
+      "detail": "'23.205' found in outputs\\uieb_a4_none\\DONE.json"
+    },
+    {
+      "id": "v0_a4_none_ssim",
+      "value": "0.9037",
+      "source": "outputs\\uieb_a4_none\\DONE.json",
+      "status": "verified",
+      "detail": "'0.9037' found in outputs\\uieb_a4_none\\DONE.json"
+    },
+    {
+      "id": "v0_a4_none_params",
+      "value": "21381",
+      "source": "outputs\\uieb_a4_none\\DONE.json",
+      "status": "verified",
+      "detail": "'21381' found in outputs\\uieb_a4_none\\DONE.json"
+    },
+    {
+      "id": "v0_tiny_unet_psnr",
+      "value": "19.29",
+      "source": "outputs\\uieb_b1_tiny_unet\\DONE.json",
+      "status": "verified",
+      "detail": "'19.29' found in outputs\\uieb_b1_tiny_unet\\DONE.json"
+    },
+    {
+      "id": "v0_shallow_uwnet_psnr",
+      "value": "18.879",
+      "source": "outputs\\uieb_b2_shallow_uwnet\\DONE.json",
+      "status": "verified",
+      "detail": "'18.879' found in outputs\\uieb_b2_shallow_uwnet\\DONE.json"
+    },
+    {
+      "id": "v0_full_t_psnr",
+      "value": "22.645",
+      "source": "outputs\\uieb_a2_full_t\\DONE.json",
+      "status": "verified",
+      "detail": "'22.645' found in outputs\\uieb_a2_full_t\\DONE.json"
+    },
+    {
+      "id": "v0_affine_psnr",
+      "value": "22.582",
+      "source": "outputs\\uieb_a1_affine\\DONE.json",
+      "status": "verified",
+      "detail": "'22.582' found in outputs\\uieb_a1_affine\\DONE.json"
+    },
+    {
+      "id": "v0_tta_lsui_missing",
+      "value": "0.308",
+      "source": "outputs/uieb_a4_none/eval_tta.json",
+      "status": "path_missing",
+      "detail": "no file matches 'outputs/uieb_a4_none/eval_tta.json' under '.'"
+    },
+    {
+      "id": "spd_tiny_1080p_fps",
+      "value": "129.4",
+      "source": "outputs\\speed_benchmark.json",
+      "status": "verified",
+      "detail": "'129.4' found in outputs\\speed_benchmark.json"
+    },
+    {
+      "id": "spd_tiny_4k_fps",
+      "value": "30.4",
+      "source": "outputs\\speed_benchmark.json",
+      "status": "verified",
+      "detail": "'30.4' found in outputs\\speed_benchmark.json"
+    },
+    {
+      "id": "spd_tiny_256_fp32_ms",
+      "value": "1.81",
+      "source": "outputs\\speed_benchmark.json",
+      "status": "verified",
+      "detail": "'1.81' found in outputs\\speed_benchmark.json"
+    },
+    {
+      "id": "spd_pro_256_fp32_ms",
+      "value": "9.93",
+      "source": "outputs\\speed_benchmark.json",
+      "status": "verified",
+      "detail": "'9.93' found in outputs\\speed_benchmark.json"
+    },
+    {
+      "id": "spd_pro_1080p_fps",
+      "value": "2.5",
+      "source": "outputs\\speed_benchmark.json",
+      "status": "verified",
+      "detail": "'2.5' found in outputs\\speed_benchmark.json"
+    },
+    {
+      "id": "spd_v5_1080p_fps",
+      "value": "1.2",
+      "source": "outputs\\speed_benchmark.json",
+      "status": "verified",
+      "detail": "'1.2' found in outputs\\speed_benchmark.json"
+    },
+    {
+      "id": "spd_report_tiny_drift",
+      "value": "5.57",
+      "source": "outputs/speed_benchmark.json",
+      "status": "value_not_found",
+      "detail": "'5.57' not found in 'outputs/speed_benchmark.json' (1 file(s) checked) — send to the cross-model jury"
+    },
+    {
+      "id": "spd_report_pro_drift",
+      "value": "13.57",
+      "source": "outputs/speed_benchmark.json",
+      "status": "value_not_found",
+      "detail": "'13.57' not found in 'outputs/speed_benchmark.json' (1 file(s) checked) — send to the cross-model jury"
+    },
+    {
+      "id": "v4b_uieb_best_ssim_psnr",
+      "value": "24.5286",
+      "source": "outputs\\versions\\v4b_pro_296k_spectral_reg\\eval_256.json",
+      "status": "verified",
+      "detail": "'24.5286' found in outputs\\versions\\v4b_pro_296k_spectral_reg\\eval_256.json"
+    },
+    {
+      "id": "v4b_uieb_best_psnr",
+      "value": "24.0574",
+      "source": "outputs\\versions\\v4b_pro_296k_spectral_reg\\eval_256.json",
+      "status": "verified",
+      "detail": "'24.0574' found in outputs\\versions\\v4b_pro_296k_spectral_reg\\eval_256.json"
+    },
+    {
+      "id": "v4b_lsui_psnr",
+      "value": "30.4931",
+      "source": "outputs\\versions\\v4b_pro_296k_spectral_reg\\eval_256.json",
+      "status": "verified",
+      "detail": "'30.4931' found in outputs\\versions\\v4b_pro_296k_spectral_reg\\eval_256.json"
+    },
+    {
+      "id": "v4b_ufo_psnr",
+      "value": "27.8666",
+      "source": "outputs\\versions\\v4b_pro_296k_spectral_reg\\eval_256.json",
+      "status": "verified",
+      "detail": "'27.8666' found in outputs\\versions\\v4b_pro_296k_spectral_reg\\eval_256.json"
+    },
+    {
+      "id": "v4b_euvps_psnr",
+      "value": "27.7352",
+      "source": "outputs\\versions\\v4b_pro_296k_spectral_reg\\eval_256.json",
+      "status": "verified",
+      "detail": "'27.7352' found in outputs\\versions\\v4b_pro_296k_spectral_reg\\eval_256.json"
+    },
+    {
+      "id": "v4b_euvpd_psnr",
+      "value": "22.9335",
+      "source": "outputs\\versions\\v4b_pro_296k_spectral_reg\\eval_256.json",
+      "status": "verified",
+      "detail": "'22.9335' found in outputs\\versions\\v4b_pro_296k_spectral_reg\\eval_256.json"
+    },
+    {
+      "id": "v4b_u45_niqe",
+      "value": "4.0677",
+      "source": "outputs\\versions\\v4b_pro_296k_spectral_reg\\eval_256.json",
+      "status": "verified",
+      "detail": "'4.0677' found in outputs\\versions\\v4b_pro_296k_spectral_reg\\eval_256.json"
+    },
+    {
+      "id": "v4b_ch60_niqe",
+      "value": "5.3219",
+      "source": "outputs\\versions\\v4b_pro_296k_spectral_reg\\eval_256.json",
+      "status": "verified",
+      "detail": "'5.3219' found in outputs\\versions\\v4b_pro_296k_spectral_reg\\eval_256.json"
+    },
+    {
+      "id": "v4b_scorecard_win_rate",
+      "value": "0.5",
+      "source": "outputs\\versions\\v4b_pro_296k_spectral_reg\\scorecard.json",
+      "status": "verified",
+      "detail": "'0.5' found in outputs\\versions\\v4b_pro_296k_spectral_reg\\scorecard.json"
+    },
+    {
+      "id": "v4b_scorecard_wins",
+      "value": "15",
+      "source": "outputs\\versions\\v4b_pro_296k_spectral_reg\\scorecard.json",
+      "status": "verified",
+      "detail": "'15' found in outputs\\versions\\v4b_pro_296k_spectral_reg\\scorecard.json"
+    },
+    {
+      "id": "v5_ufo_ssim",
+      "value": "0.8798",
+      "source": "outputs\\versions\\v5_pro_298k_unrolled\\ufo\\eval_256.json",
+      "status": "verified",
+      "detail": "'0.8798' found in outputs\\versions\\v5_pro_298k_unrolled\\ufo\\eval_256.json"
+    },
+    {
+      "id": "v5_ufo_psnr",
+      "value": "27.8586",
+      "source": "outputs\\versions\\v5_pro_298k_unrolled\\ufo\\eval_256.json",
+      "status": "verified",
+      "detail": "'27.8586' found in outputs\\versions\\v5_pro_298k_unrolled\\ufo\\eval_256.json"
+    },
+    {
+      "id": "v6_uieb_psnr",
+      "value": "23.8481",
+      "source": "outputs\\versions\\v6_wavelet_hvi\\uieb\\eval_full.json",
+      "status": "verified",
+      "detail": "'23.8481' found in outputs\\versions\\v6_wavelet_hvi\\uieb\\eval_full.json"
+    },
+    {
+      "id": "v6_u45_niqe",
+      "value": "4.0028",
+      "source": "outputs\\versions\\v6_wavelet_hvi\\uieb\\eval_full.json",
+      "status": "verified",
+      "detail": "'4.0028' found in outputs\\versions\\v6_wavelet_hvi\\uieb\\eval_full.json"
+    },
+    {
+      "id": "v6_u45_ent",
+      "value": "7.5649",
+      "source": "outputs\\versions\\v6_wavelet_hvi\\uieb\\eval_full.json",
+      "status": "verified",
+      "detail": "'7.5649' found in outputs\\versions\\v6_wavelet_hvi\\uieb\\eval_full.json"
+    },
+    {
+      "id": "v6_zs_lsui_psnr",
+      "value": "21.8899",
+      "source": "outputs\\versions\\v6_wavelet_hvi\\uieb\\eval_full.json",
+      "status": "verified",
+      "detail": "'21.8899' found in outputs\\versions\\v6_wavelet_hvi\\uieb\\eval_full.json"
+    },
+    {
+      "id": "v6_ufo_psnr",
+      "value": "27.7363",
+      "source": "outputs\\versions\\v6_wavelet_hvi\\ufo\\eval_full.json",
+      "status": "verified",
+      "detail": "'27.7363' found in outputs\\versions\\v6_wavelet_hvi\\ufo\\eval_full.json"
+    },
+    {
+      "id": "v7_uieb_psnr",
+      "value": "23.6323",
+      "source": "outputs\\versions\\v7_implicit_spectral_hyper\\uieb\\eval_full.json",
+      "status": "verified",
+      "detail": "'23.6323' found in outputs\\versions\\v7_implicit_spectral_hyper\\uieb\\eval_full.json"
+    },
+    {
+      "id": "v7_ufo_psnr",
+      "value": "27.5654",
+      "source": "outputs\\versions\\v7_implicit_spectral_hyper\\ufo\\eval_full.json",
+      "status": "verified",
+      "detail": "'27.5654' found in outputs\\versions\\v7_implicit_spectral_hyper\\ufo\\eval_full.json"
+    },
+    {
+      "id": "v8_uieb_psnr",
+      "value": "23.8864",
+      "source": "outputs\\versions\\v8_neural_lut_strip\\uieb\\eval_full.json",
+      "status": "verified",
+      "detail": "'23.8864' found in outputs\\versions\\v8_neural_lut_strip\\uieb\\eval_full.json"
+    },
+    {
+      "id": "v8_ch60_niqe",
+      "value": "5.277",
+      "source": "outputs\\versions\\v8_neural_lut_strip\\uieb\\eval_full.json",
+      "status": "verified",
+      "detail": "'5.277' found in outputs\\versions\\v8_neural_lut_strip\\uieb\\eval_full.json"
+    },
+    {
+      "id": "v8_u45_uciqe",
+      "value": "0.4195",
+      "source": "outputs\\versions\\v8_neural_lut_strip\\uieb\\eval_full.json",
+      "status": "verified",
+      "detail": "'0.4195' found in outputs\\versions\\v8_neural_lut_strip\\uieb\\eval_full.json"
+    }
+  ],
+  "summary": {
+    "verified": 41,
+    "path_missing": 1,
+    "value_not_found": 2
+  }
+}

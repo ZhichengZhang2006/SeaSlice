@@ -1,0 +1,837 @@
+"""
+Exploratory Lightweight UIE Architectures (<= 300K parameters each):
+  1. v6_wavelet_hvi (SeaSliceWaveletHVI):
+       Lossless 2-Level 2D Haar DWT/IDWT + Perceptual Opponent Color-Intensity (HVI) Decoupling
+       + Directional High-Frequency Detail Branch + H/4 Cross-Covariance Attention (MDTA).
+  2. v7_implicit_spectral_hyper (SeaSliceImplicitSpectral):
+       Continuous-Frequency Implicit Neural Wiener Filter (Rank-R coordinate-MLP PSF conditioned
+       on Stage-1 water physics) + Water-Routed Dynamic Basis Convolutions (K=4 5x5 bases).
+  3. v8_neural_lut_strip (SeaSliceNeuralLUT):
+       Physics-Guided Spatial-Varying 3D Color LUT (M=6 13^3 basis LUTs blended by water state &
+       pixel-wise range/context) + Anisotropic Underwater Strip-Attention (1x13 / 13x1 + HV Strip Pool).
+
+All models reuse a compact Stage-1 Beer-Lambert bilateral physics front-end (~25K params)
+for physical interpretability (z, T, B, j_phys) and 9-scalar test-time calibration compatibility.
+"""
+import math
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+from .model import DWBlock, Down, slice_grid
+from .pro_model import DropPath, FastLN2d, GainNAFBlock, NAFBlock, SimpleGate, _pad_to_mult
+
+
+class PhysicsFrontEnd(nn.Module):
+    """Compact Stage-1 Beer-Lambert bilateral estimator (~25.5K params)."""
+
+    def __init__(self, c: int = 32, grid_size: int = 32, grid_depth: int = 12, low_res: int = 256, t_min: float = 0.10):
+        super().__init__()
+        self.c = c
+        self.gh = self.gw = grid_size
+        self.D = grid_depth
+        self.low_res = low_res
+        self.t_min = t_min
+
+        self.stem = nn.Conv2d(3, 16, 3, 2, 1)
+        self.b1 = DWBlock(16)
+        self.d2 = Down(16, c)
+        self.b2 = DWBlock(c)
+        self.d3 = Down(c, c)
+        self.b3 = DWBlock(c)
+        self.b4 = DWBlock(c)
+        self.pool_grid = nn.AdaptiveAvgPool2d((grid_size, grid_size)) if grid_size != low_res // 8 else nn.Identity()
+
+        self.z_head = nn.Conv2d(c, grid_depth, 1)
+        nn.init.constant_(self.z_head.bias, -1.5)
+        self.res_head = nn.Conv2d(c, 3 * grid_depth, 1)
+        nn.init.zeros_(self.res_head.weight)
+        nn.init.zeros_(self.res_head.bias)
+
+        self.glob = nn.Sequential(nn.Linear(c, c), nn.GELU(), nn.Linear(c, 9))
+        with torch.no_grad():
+            self.glob[-1].bias.copy_(torch.tensor([-0.5, -1.0, -1.2, -0.5, -1.0, -1.2, -1.5, -0.5, -0.5]))
+
+        self.guide = nn.Sequential(
+            nn.Conv2d(3, 3, 3, 1, 1, groups=3),
+            nn.Conv2d(3, 12, 1),
+            nn.GELU(),
+            nn.Conv2d(12, 1, 1),
+            nn.Sigmoid(),
+        )
+
+        self.blender = nn.Conv2d(9, 3, 1)
+        nn.init.zeros_(self.blender.weight)
+        nn.init.constant_(self.blender.bias, 1.0)
+
+    def forward(self, img: torch.Tensor, tt_offset: torch.Tensor):
+        x = F.interpolate(img, size=(self.low_res, self.low_res), mode="bilinear", align_corners=False)
+        f = self.b1(self.stem(x))
+        f = self.b2(self.d2(f))
+        f = self.b4(self.b3(self.d3(f)))
+        fg = self.pool_grid(f)
+        b = img.shape[0]
+        z_g = self.z_head(fg).view(b, 1, self.D, self.gh, self.gw)
+        r_g = self.res_head(fg).view(b, 3, self.D, self.gh, self.gw)
+        fused_grid = torch.cat([z_g, r_g], dim=1)
+
+        water_vec = f.mean((2, 3))
+        p = self.glob(water_vec) + tt_offset
+        beta_d = F.softplus(p[:, 0:3]) + 1e-3
+        beta_b = F.softplus(p[:, 3:6]) + 1e-3
+        b_inf = torch.sigmoid(p[:, 6:9])
+
+        g = self.guide(img)
+        sliced = slice_grid(fused_grid, g)
+
+        with torch.amp.autocast("cuda", enabled=False):
+            img_f = img.float()
+            z = F.softplus(sliced[:, 0:1].float())
+            delta = sliced[:, 1:4].float()
+            bd = beta_d.float()[:, :, None, None]
+            bb = beta_b.float()[:, :, None, None]
+            binf = b_inf.float()[:, :, None, None]
+
+            log_t = -bd * z
+            t = torch.exp((log_t + delta).clamp(max=0.0)).clamp(min=self.t_min, max=1.0)
+            back = binf * (1.0 - torch.exp(-bb * z))
+            j_phys_c = ((img_f - back) / t).clamp(0.0, 1.0)
+            log_gain = -torch.log(t)
+
+        j_phys_c = j_phys_c.to(img.dtype)
+        log_gain = log_gain.to(img.dtype)
+        alpha = torch.sigmoid(self.blender(torch.cat([j_phys_c, img, log_gain], dim=1)))
+        j_base = alpha * j_phys_c + (1.0 - alpha) * img
+
+        aux = {
+            "guide": g,
+            "z": z,
+            "T": t,
+            "B": back,
+            "delta": delta,
+            "log_t": log_t,
+            "beta_d": beta_d,
+            "beta_b": beta_b,
+            "b_inf": b_inf,
+            "j_phys": j_phys_c,
+            "j_base": j_base,
+            "gate": alpha,
+        }
+        return j_base, log_gain, f, water_vec, aux
+
+
+# ==============================================================================
+# Paradigm 1 (v6): Lossless 2D Haar Wavelet + Opponent Color-Luminance + MDTA
+# ==============================================================================
+
+def haar_dwt(x: torch.Tensor):
+    """Orthonormal 2D Haar DWT: (B, C, H, W) -> (LL, LH, HL, HH) each (B, C, H/2, W/2)."""
+    x00 = x[:, :, 0::2, 0::2]
+    x01 = x[:, :, 0::2, 1::2]
+    x10 = x[:, :, 1::2, 0::2]
+    x11 = x[:, :, 1::2, 1::2]
+    ll = 0.5 * (x00 + x01 + x10 + x11)
+    lh = 0.5 * (x00 - x01 + x10 - x11)
+    hl = 0.5 * (x00 + x01 - x10 - x11)
+    hh = 0.5 * (x00 - x01 - x10 + x11)
+    return ll, lh, hl, hh
+
+
+def haar_idwt(ll: torch.Tensor, lh: torch.Tensor, hl: torch.Tensor, hh: torch.Tensor) -> torch.Tensor:
+    """Exact inverse 2D Haar DWT via pixel_shuffle(2)."""
+    x00 = 0.5 * (ll + lh + hl + hh)
+    x01 = 0.5 * (ll - lh + hl - hh)
+    x10 = 0.5 * (ll + lh - hl - hh)
+    x11 = 0.5 * (ll - lh - hl + hh)
+    stacked = torch.stack([x00, x01, x10, x11], dim=2).flatten(1, 2)
+    return F.pixel_shuffle(stacked, 2)
+
+
+def rgb_to_opponent(rgb: torch.Tensor) -> torch.Tensor:
+    """Orthonormal RGB -> Opponent [Lum, Red-Green, Blue-Yellow] decoupling structure from cast."""
+    r, g, b = rgb[:, 0:1], rgb[:, 1:2], rgb[:, 2:3]
+    lum = (r + g + b) * (1.0 / math.sqrt(3.0))
+    rg = (r - g) * (1.0 / math.sqrt(2.0))
+    by = (r + g - 2.0 * b) * (1.0 / math.sqrt(6.0))
+    return torch.cat([lum, rg, by], dim=1)
+
+
+def opponent_to_rgb(opp: torch.Tensor) -> torch.Tensor:
+    """Exact transpose inverse of rgb_to_opponent."""
+    lum, rg, by = opp[:, 0:1], opp[:, 1:2], opp[:, 2:3]
+    s3 = 1.0 / math.sqrt(3.0)
+    s2 = 1.0 / math.sqrt(2.0)
+    s6 = 1.0 / math.sqrt(6.0)
+    r = lum * s3 + rg * s2 + by * s6
+    g = lum * s3 - rg * s2 + by * s6
+    b = lum * s3 - 2.0 * by * s6
+    return torch.cat([r, g, b], dim=1)
+
+
+class CrossCovMDTABlock(nn.Module):
+    """Restormer-style Multi-Dconv Head Transposed Attention + GDFN in native bf16."""
+
+    def __init__(self, c: int, num_heads: int = 4, ffn_expand: int = 2, drop_path: float = 0.0):
+        super().__init__()
+        self.num_heads = num_heads
+        self.norm1 = FastLN2d(c)
+        self.qkv = nn.Conv2d(c, c * 3, 1)
+        self.qkv_dw = nn.Conv2d(c * 3, c * 3, 3, 1, 1, groups=c * 3)
+        self.proj = nn.Conv2d(c, c, 1)
+        self.temp = nn.Parameter(torch.ones(num_heads, 1, 1))
+
+        ffn_c = c * ffn_expand
+        self.norm2 = FastLN2d(c)
+        self.ffn_in = nn.Conv2d(c, ffn_c, 1)
+        self.ffn_dw = nn.Conv2d(ffn_c, ffn_c, 3, 1, 1, groups=ffn_c)
+        self.sg = SimpleGate()
+        self.ffn_out = nn.Conv2d(c, c, 1)
+        self.drop_path = DropPath(drop_path) if drop_path > 0 else nn.Identity()
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        b, c, h, w = x.shape
+        qkv = self.qkv_dw(self.qkv(self.norm1(x)))
+        q, k, v = qkv.chunk(3, dim=1)
+        hd = c // self.num_heads
+        q = q.view(b, self.num_heads, hd, h * w)
+        k = k.view(b, self.num_heads, hd, h * w)
+        v = v.view(b, self.num_heads, hd, h * w)
+        q = F.normalize(q, dim=-1)
+        k = F.normalize(k, dim=-1)
+        attn = (q @ k.transpose(-2, -1)) * self.temp
+        attn = F.softmax(attn, dim=-1)
+        out = (attn @ v).view(b, c, h, w)
+        x = x + self.drop_path(self.proj(out))
+
+        y = self.sg(self.ffn_dw(self.ffn_in(self.norm2(x))))
+        return x + self.drop_path(self.ffn_out(y))
+
+
+class DirectionalHFBlock(nn.Module):
+    """Orientation-aware High-Frequency Wavelet subband mixer (LH, HL, HH) conditioned by LL illumination."""
+
+    def __init__(self, c: int):
+        super().__init__()
+        self.c = c
+        self.norm = FastLN2d(3 * c)
+        self.lh_conv = nn.Conv2d(c, c, (1, 5), padding=(0, 2), groups=c)
+        self.hl_conv = nn.Conv2d(c, c, (5, 1), padding=(2, 0), groups=c)
+        self.hh_conv = nn.Conv2d(c, c, 3, padding=1, groups=c)
+        self.ll_gate = nn.Sequential(nn.Conv2d(c, 3 * c, 1), nn.Sigmoid())
+        self.pw1 = nn.Conv2d(3 * c, c, 1)
+        self.pw2 = nn.Conv2d(c, 3 * c, 1)
+
+    def forward(self, hf_cat: torch.Tensor, ll: torch.Tensor) -> torch.Tensor:
+        hfn = self.norm(hf_cat)
+        lh, hl, hh = hfn.chunk(3, dim=1)
+        d = torch.cat([self.lh_conv(lh), self.hl_conv(hl), self.hh_conv(hh)], dim=1)
+        d = d * self.ll_gate(ll)
+        d = self.pw2(F.gelu(self.pw1(d)))
+        return hf_cat + d
+
+
+class SeaSliceWaveletHVI(nn.Module):
+    """v6: Lossless 2D Haar Wavelet + Opponent Color-Intensity Dual-Branch Network (<= 300K)."""
+
+    def __init__(self, c: int = 32, c_ref: int = 24, drop_path: float = 0.05):
+        super().__init__()
+        self.mode = "seaslice"
+        self.register_buffer("tt_offset", torch.zeros(9))
+        self.physics = PhysicsFrontEnd(c=c, grid_size=32, grid_depth=12, low_res=256)
+
+        c0 = c_ref          # 24 at H
+        c1 = c0 * 2         # 48 at H/2
+        c2 = (c0 * 5) // 2  # 60 at H/4
+
+        # Intro receives [J_base(3), img(3), Opp(J_base)(3), Opp(img)(3), log_gain(3)] = 15 ch
+        self.intro = nn.Conv2d(15, c0, 3, 1, 1)
+        self.enc0 = nn.ModuleList([GainNAFBlock(c0, dw_k=3, drop_path=0.0) for _ in range(2)])
+
+        # Wavelet Level 1: H -> H/2 (LL1: c0->c1, HF1: 3*c0)
+        self.ll1_proj = nn.Conv2d(c0, c1, 1)
+        self.hf1_proj = nn.Conv2d(3 * c0, c1 * 3, 1)
+        self.hf1_blk = DirectionalHFBlock(c1)
+        self.enc1_ll = GainNAFBlock(c1, dw_k=3, drop_path=drop_path * 0.5)
+
+        # Wavelet Level 2 on LL1: H/2 -> H/4 (LL2: c1->c2)
+        self.ll2_proj = nn.Conv2d(c1 * 4, c2, 1)
+        self.ctx_proj = nn.Conv2d(c, c2, 1)
+        self.mid_blocks = nn.ModuleList([
+            CrossCovMDTABlock(c2, num_heads=4, drop_path=drop_path),
+            GainNAFBlock(c2, dw_k=5, drop_path=drop_path),
+            CrossCovMDTABlock(c2, num_heads=4, drop_path=drop_path),
+            GainNAFBlock(c2, dw_k=5, drop_path=drop_path),
+        ])
+
+        # Up Level 2 -> Level 1 via IDWT (predict LL2_delta + HF2_delta from bottleneck)
+        self.ll2_to_sub = nn.Conv2d(c2, c1 * 4, 1)
+        self.dec1_ll = GainNAFBlock(c1, dw_k=3, drop_path=drop_path * 0.5)
+        self.hf1_dec = DirectionalHFBlock(c1)
+
+        # Back from c1 -> c0 for exact IDWT(LL1, LH1, HL1, HH1) -> H
+        self.ll1_unproj = nn.Conv2d(c1, c0, 1)
+        self.hf1_unproj = nn.Conv2d(3 * c1, 3 * c0, 1)
+        self.dec0 = nn.ModuleList([GainNAFBlock(c0, dw_k=3, drop_path=0.0) for _ in range(2)])
+
+        # Dual RGB + Opponent reconstruction head
+        self.out_rgb = nn.Conv2d(c0, 3, 3, 1, 1)
+        self.out_opp = nn.Conv2d(c0, 3, 1)
+        nn.init.zeros_(self.out_rgb.weight)
+        nn.init.zeros_(self.out_rgb.bias)
+        nn.init.zeros_(self.out_opp.weight)
+        nn.init.zeros_(self.out_opp.bias)
+
+    def forward(self, img: torch.Tensor):
+        j_base, log_gain, water_feat, _, aux = self.physics(img, self.tt_offset)
+
+        opp_base = rgb_to_opponent(j_base)
+        opp_img = rgb_to_opponent(img)
+        ref_in = torch.cat([j_base, img, opp_base, opp_img, log_gain], dim=1)
+        ref_pad, orig_h, orig_w = _pad_to_mult(ref_in, mult=4)
+        lg0, _, _ = _pad_to_mult(log_gain, mult=4)
+        lg1 = F.avg_pool2d(lg0, 2, 2)
+        lg2 = F.avg_pool2d(lg1, 2, 2)
+
+        x0 = self.intro(ref_pad)
+        for blk in self.enc0:
+            x0 = blk(x0, lg0)
+
+        # Level-1 Haar DWT
+        ll1, lh1, hl1, hh1 = haar_dwt(x0)
+        ll1 = self.enc1_ll(self.ll1_proj(ll1), lg1)
+        hf1 = self.hf1_blk(self.hf1_proj(torch.cat([lh1, hl1, hh1], dim=1)), ll1)
+
+        # Level-2 Haar DWT on LL1
+        ll2, lh2, hl2, hh2 = haar_dwt(ll1)
+        sub2 = torch.cat([ll2, lh2, hl2, hh2], dim=1)
+        x2 = self.ll2_proj(sub2)
+        x2 = x2 + self.ctx_proj(F.interpolate(water_feat, size=x2.shape[-2:], mode="bilinear", align_corners=False))
+
+        x2 = self.mid_blocks[0](x2)
+        x2 = self.mid_blocks[1](x2, lg2)
+        x2 = self.mid_blocks[2](x2)
+        x2 = self.mid_blocks[3](x2, lg2)
+
+        # Reconstruct Level-1 LL via exact IDWT
+        dsub2 = self.ll2_to_sub(x2)
+        dll2, dlh2, dhl2, dhh2 = dsub2.chunk(4, dim=1)
+        y_ll1 = haar_idwt(ll2 + dll2, lh2 + dlh2, hl2 + dhl2, hh2 + dhh2)
+        y_ll1 = self.dec1_ll(y_ll1 + ll1, lg1)
+        y_hf1 = self.hf1_dec(hf1, y_ll1)
+
+        # Reconstruct Level-0 H via exact IDWT
+        rec_ll1 = self.ll1_unproj(y_ll1)
+        rec_lh1, rec_hl1, rec_hh1 = self.hf1_unproj(y_hf1).chunk(3, dim=1)
+        y0 = x0 + haar_idwt(rec_ll1, rec_lh1, rec_hl1, rec_hh1)
+        for blk in self.dec0:
+            y0 = blk(y0, lg0)
+
+        res_rgb = self.out_rgb(y0)[:, :, :orig_h, :orig_w]
+        res_opp = opponent_to_rgb(self.out_opp(y0)[:, :, :orig_h, :orig_w])
+        j_raw = j_base + res_rgb + res_opp
+        aux["j_raw"] = j_raw
+        out = j_raw if self.training else j_raw.clamp(0.0, 1.0)
+        return out, aux
+
+
+# ==============================================================================
+# Paradigm 2 (v7): Continuous-Frequency Implicit Neural Wiener + Water HyperConv
+# ==============================================================================
+
+class ImplicitSpectralFilter(nn.Module):
+    """
+    True frequency-varying global Wiener deconvolution in 2D Fourier space.
+    Synthesizes complex filter W(u, v | water) = sum_r w_{c,r}(water) * Phi_r(fx, fy, r)
+    so every spatial frequency (u, v) gets an image-water-conditioned gain & phase shift.
+    """
+
+    def __init__(self, c: int, c_water: int = 32, rank: int = 8, drop_path: float = 0.0):
+        super().__init__()
+        self.c = c
+        self.rank = rank
+        self.norm = FastLN2d(c)
+        self.freq_mlp = nn.Sequential(
+            nn.Conv2d(4, 24, 1),
+            nn.GELU(),
+            nn.Conv2d(24, 2 * rank, 1),
+        )
+        self.water_router = nn.Sequential(
+            nn.Linear(c_water, c_water),
+            nn.GELU(),
+            nn.Linear(c_water, c * rank),
+        )
+        nn.init.zeros_(self.water_router[-1].weight)
+        nn.init.zeros_(self.water_router[-1].bias)
+        self.post_mix = nn.Conv2d(c, c, 1)
+        self.gamma = nn.Parameter(torch.zeros(1, c, 1, 1))
+        self.drop_path = DropPath(drop_path) if drop_path > 0 else nn.Identity()
+
+    def forward(self, x: torch.Tensor, water_vec: torch.Tensor) -> torch.Tensor:
+        b, c, h, w = x.shape
+        with torch.amp.autocast("cuda", enabled=False):
+            xf = torch.fft.rfft2(self.norm(x).float(), norm="ortho")  # (B, C, H, Wf)
+            wf = xf.shape[-1]
+
+            fy = torch.fft.fftfreq(h, d=0.5, device=x.device, dtype=torch.float32)  # [-1, 1]
+            fx = torch.fft.rfftfreq(w, d=0.5, device=x.device, dtype=torch.float32)  # [0, 1]
+            gy, gx = torch.meshgrid(fy, fx, indexing="ij")
+            rad = torch.sqrt(gx * gx + gy * gy + 1e-6) * (1.0 / math.sqrt(2.0))
+            coord = torch.stack([gx, gy, gy.abs(), rad], dim=0).unsqueeze(0)  # (1, 4, H, Wf)
+
+            phi = self.freq_mlp(coord).view(1, 2, self.rank, h, wf)  # real & imag bases
+            w_cr = self.water_router(water_vec.float()).view(b, c, self.rank)  # (B, C, R)
+
+            re_h = torch.einsum("bcr,rhw->bchw", w_cr, phi[0, 0])
+            im_h = torch.einsum("bcr,rhw->bchw", w_cr, phi[0, 1])
+            # Identity skip in complex frequency domain: H(u,v) = (1 + re_h) + i * im_h
+            h_complex = torch.complex(1.0 + re_h, im_h)
+            out = torch.fft.irfft2(xf * h_complex, s=(h, w), norm="ortho")
+
+        out = self.post_mix(out.to(x.dtype))
+        return x + self.drop_path(out * self.gamma)
+
+
+class WaterDynamicNAFBlock(nn.Module):
+    """
+    NAFBlock whose K=4 depthwise 5x5 restoration kernels are dynamically assembled
+    per-image from Stage-1's global water optical state via a single grouped conv2d.
+    """
+
+    def __init__(self, c: int, c_water: int = 32, dw_k: int = 5, k_bases: int = 4, drop_path: float = 0.0):
+        super().__init__()
+        self.c = c
+        self.dw_k = dw_k
+        self.k_bases = k_bases
+        dw_c = c * 2
+
+        self.norm1 = FastLN2d(c)
+        self.film = nn.Conv2d(3, 2 * c, 1)
+        nn.init.zeros_(self.film.weight)
+        nn.init.zeros_(self.film.bias)
+
+        self.conv1 = nn.Conv2d(c, dw_c, 1)
+        self.dw_bases = nn.Parameter(torch.randn(k_bases, dw_c, dw_k, dw_k) * (0.02))
+        self.dw_bias = nn.Parameter(torch.zeros(k_bases, dw_c))
+        self.router = nn.Sequential(nn.Linear(c_water, c_water), nn.GELU(), nn.Linear(c_water, k_bases))
+        self.sg = SimpleGate()
+        self.sca = nn.Sequential(nn.AdaptiveAvgPool2d(1), nn.Conv2d(c, c, 1))
+        self.conv3 = nn.Conv2d(c, c, 1)
+
+        self.norm2 = FastLN2d(c)
+        self.conv4 = nn.Conv2d(c, c * 2, 1)
+        self.conv5 = nn.Conv2d(c, c, 1)
+        self.beta = nn.Parameter(torch.zeros(1, c, 1, 1))
+        self.gamma = nn.Parameter(torch.zeros(1, c, 1, 1))
+        self.drop_path = DropPath(drop_path) if drop_path > 0 else nn.Identity()
+
+    def forward(self, x: torch.Tensor, log_gain_s: torch.Tensor, water_vec: torch.Tensor) -> torch.Tensor:
+        b, _, h, w = x.shape
+        gamma, beta = self.film(log_gain_s).chunk(2, dim=1)
+        xn = self.norm1(x) * (1.0 + gamma) + beta
+        y = self.conv1(xn)  # (B, 2C, H, W)
+        dw_c = y.shape[1]
+
+        pi = F.softmax(self.router(water_vec), dim=-1).to(y.dtype)  # (B, K)
+        out_y = 0
+        for k in range(self.k_bases):
+            yk = F.conv2d(
+                y,
+                self.dw_bases[k][:, None].to(y.dtype),
+                self.dw_bias[k].to(y.dtype),
+                stride=1,
+                padding=self.dw_k // 2,
+                groups=dw_c,
+            )
+            out_y = out_y + pi[:, k : k + 1, None, None] * yk
+        y = out_y
+
+        y = self.sg(y)
+        y = y * self.sca(y)
+        y = x + self.drop_path(self.conv3(y) * self.beta)
+        z = self.sg(self.conv4(self.norm2(y)))
+        return y + self.drop_path(self.conv5(z) * self.gamma)
+
+
+class SeaSliceImplicitSpectral(nn.Module):
+    """v7: Continuous-Frequency Implicit Neural Wiener Filter + Water-Routed Dynamic Hyper-Kernels (<= 300K)."""
+
+    def __init__(self, c: int = 32, c_ref: int = 28, drop_path: float = 0.05):
+        super().__init__()
+        self.mode = "seaslice"
+        self.register_buffer("tt_offset", torch.zeros(9))
+        self.physics = PhysicsFrontEnd(c=c, grid_size=32, grid_depth=12, low_res=256)
+
+        c0, c1, c2 = c_ref, (c_ref * 3) // 2, c_ref * 2  # [28, 42, 56]
+        self.intro = nn.Conv2d(9, c0, 3, 1, 1)
+        self.enc0 = nn.ModuleList([GainNAFBlock(c0, dw_k=3, drop_path=0.0) for _ in range(2)])
+        self.down01 = nn.Conv2d(c0, c1, 2, stride=2)
+
+        self.enc1 = WaterDynamicNAFBlock(c1, c_water=c, dw_k=5, k_bases=4, drop_path=drop_path * 0.5)
+        self.spec1_enc = ImplicitSpectralFilter(c1, c_water=c, rank=6, drop_path=drop_path * 0.5)
+        self.down12 = nn.Conv2d(c1, c2, 2, stride=2)
+
+        self.ctx_proj = nn.Conv2d(c, c2, 1)
+        self.mid_dyn = nn.ModuleList([
+            WaterDynamicNAFBlock(c2, c_water=c, dw_k=5, k_bases=4, drop_path=drop_path) for _ in range(2)
+        ])
+        self.mid_spec = nn.ModuleList([
+            ImplicitSpectralFilter(c2, c_water=c, rank=6, drop_path=drop_path) for _ in range(2)
+        ])
+
+        self.up21 = nn.Sequential(nn.Conv2d(c2, c1 * 4, 1), nn.PixelShuffle(2))
+        self.fuse1 = nn.Conv2d(c1 * 2, c1, 1)
+        self.dec1 = WaterDynamicNAFBlock(c1, c_water=c, dw_k=5, k_bases=4, drop_path=drop_path * 0.5)
+        self.spec1_dec = ImplicitSpectralFilter(c1, c_water=c, rank=6, drop_path=drop_path * 0.5)
+
+        self.up10 = nn.Sequential(nn.Conv2d(c1, c0 * 4, 1), nn.PixelShuffle(2))
+        self.fuse0 = nn.Conv2d(c0 * 2, c0, 1)
+        self.dec0 = nn.ModuleList([GainNAFBlock(c0, dw_k=3, drop_path=0.0) for _ in range(2)])
+
+        self.outro = nn.Conv2d(c0, 3, 3, 1, 1)
+        nn.init.zeros_(self.outro.weight)
+        nn.init.zeros_(self.outro.bias)
+
+    def forward(self, img: torch.Tensor):
+        j_base, log_gain, water_feat, water_vec, aux = self.physics(img, self.tt_offset)
+        ref_pad, orig_h, orig_w = _pad_to_mult(torch.cat([j_base, img, log_gain], dim=1), mult=4)
+        lg0, _, _ = _pad_to_mult(log_gain, mult=4)
+        lg1 = F.avg_pool2d(lg0, 2, 2)
+        lg2 = F.avg_pool2d(lg1, 2, 2)
+
+        x0 = self.intro(ref_pad)
+        for blk in self.enc0:
+            x0 = blk(x0, lg0)
+
+        x1 = self.down01(x0)
+        x1 = self.spec1_enc(self.enc1(x1, lg1, water_vec), water_vec)
+
+        x2 = self.down12(x1)
+        x2 = x2 + self.ctx_proj(F.interpolate(water_feat, size=x2.shape[-2:], mode="bilinear", align_corners=False))
+        x2 = self.mid_spec[0](self.mid_dyn[0](x2, lg2, water_vec), water_vec)
+        x2 = self.mid_spec[1](self.mid_dyn[1](x2, lg2, water_vec), water_vec)
+
+        y1 = self.fuse1(torch.cat([self.up21(x2), x1], dim=1))
+        y1 = self.spec1_dec(self.dec1(y1, lg1, water_vec), water_vec)
+
+        y0 = self.fuse0(torch.cat([self.up10(y1), x0], dim=1))
+        for blk in self.dec0:
+            y0 = blk(y0, lg0)
+
+        j_raw = j_base + self.outro(y0)[:, :, :orig_h, :orig_w]
+        aux["j_raw"] = j_raw
+        out = j_raw if self.training else j_raw.clamp(0.0, 1.0)
+        return out, aux
+
+
+# ==============================================================================
+# Paradigm 3 (v8): Spatial-Varying 3D Color LUT + Anisotropic Strip-Attention
+# ==============================================================================
+
+class Spatial3DLUT(nn.Module):
+    """
+    M=6 basis 3D Color LUTs (13x13x13x3) blended both globally (by water optical state)
+    and pixel-wise (by range z & local spatial features). Exact identity at init.
+    """
+
+    def __init__(self, m_luts: int = 6, dim: int = 13, c_water: int = 32):
+        super().__init__()
+        self.m_luts = m_luts
+        self.dim = dim
+
+        # Identity 3D LUT in (C=3, D=B, H=G, W=R) convention for F.grid_sample with coords=(R,G,B)*2-1
+        coords_1d = torch.linspace(0.0, 1.0, dim)
+        bb, gg, rr = torch.meshgrid(coords_1d, coords_1d, coords_1d, indexing="ij")
+        id_lut = torch.stack([rr, gg, bb], dim=0)  # (3, D, H, W)
+        self.register_buffer("id_lut", id_lut)
+
+        # Zero-initialized residual basis LUTs so init output == input exactly
+        self.lut_deltas = nn.Parameter(torch.zeros(m_luts, 3, dim, dim, dim))
+
+        self.glob_w = nn.Sequential(nn.Linear(c_water, c_water), nn.GELU(), nn.Linear(c_water, m_luts))
+        self.pix_w = nn.Sequential(
+            nn.Conv2d(c_water + 1, 16, 3, 1, 1),
+            nn.GELU(),
+            nn.Conv2d(16, m_luts, 1),
+        )
+
+    def tv_loss(self) -> torch.Tensor:
+        d = self.lut_deltas.float()
+        tv_d = (d[:, :, 1:, :, :] - d[:, :, :-1, :, :]).pow(2).mean()
+        tv_h = (d[:, :, :, 1:, :] - d[:, :, :, :-1, :]).pow(2).mean()
+        tv_w = (d[:, :, :, :, 1:] - d[:, :, :, :, :-1]).pow(2).mean()
+        return tv_d + tv_h + tv_w
+
+    def forward(self, img_src: torch.Tensor, z: torch.Tensor, water_feat: torch.Tensor, water_vec: torch.Tensor):
+        b, _, h, w = img_src.shape
+        # Full M basis LUTs: (1, M*3, D, D, D)
+        luts = (self.id_lut.unsqueeze(0) + self.lut_deltas).reshape(1, self.m_luts * 3, self.dim, self.dim, self.dim)
+        # Pixel weights from low-res water_feat + range z -> upsample smoothly to (H, W)
+        z_lr = F.interpolate(z.to(water_feat.dtype), size=water_feat.shape[-2:], mode="area")
+        w_logits = self.pix_w(torch.cat([water_feat, z_lr], dim=1)) + self.glob_w(water_vec)[:, :, None, None]
+        w_pix = F.softmax(F.interpolate(w_logits, size=(h, w), mode="bilinear", align_corners=False), dim=1)
+
+        with torch.amp.autocast("cuda", enabled=False):
+            # Coords (R, G, B) mapped [0,1] -> [-1,1] matching id_lut axes (W=R, H=G, D=B)
+            grid = (img_src.float().clamp(0.0, 1.0).permute(0, 2, 3, 1) * 2.0 - 1.0).unsqueeze(1)  # (B, 1, H, W, 3)
+            sampled = F.grid_sample(
+                luts.float().expand(b, -1, -1, -1, -1),
+                grid,
+                mode="bilinear",
+                padding_mode="border",
+                align_corners=True,
+            )[:, :, 0]  # (B, M*3, H, W)
+            sampled = sampled.view(b, self.m_luts, 3, h, w)
+            out = (sampled * w_pix.float().unsqueeze(2)).sum(dim=1).clamp(0.0, 1.0)
+        return out.to(img_src.dtype)
+
+
+class StripAttnBlock(nn.Module):
+    """
+    Anisotropic Underwater Strip-Attention:
+      - 1x13 horizontal + 13x1 vertical depthwise strip convolutions
+      - Full-image Hx1 and 1xW Axial Strip Pooling multiplicative attention field
+    """
+
+    def __init__(self, c: int, strip_k: int = 13, drop_path: float = 0.0):
+        super().__init__()
+        self.norm1 = FastLN2d(c)
+        self.film = nn.Conv2d(3, 2 * c, 1)
+        nn.init.zeros_(self.film.weight)
+        nn.init.zeros_(self.film.bias)
+
+        self.pw_in = nn.Conv2d(c, c * 2, 1)
+        pad = strip_k // 2
+        self.h_dw = nn.Conv2d(c * 2, c * 2, (1, strip_k), padding=(0, pad), groups=c * 2)
+        self.v_dw = nn.Conv2d(c * 2, c * 2, (strip_k, 1), padding=(pad, 0), groups=c * 2)
+        self.sg = SimpleGate()
+
+        # Full-image axial strip pooling attention
+        self.pool_h_conv = nn.Conv2d(c, c, (7, 1), padding=(3, 0), groups=c)
+        self.pool_w_conv = nn.Conv2d(c, c, (1, 7), padding=(0, 3), groups=c)
+        self.strip_gate = nn.Sequential(nn.Conv2d(c, c, 1), nn.Sigmoid())
+        self.pw_out = nn.Conv2d(c, c, 1)
+
+        self.norm2 = FastLN2d(c)
+        self.ffn_in = nn.Conv2d(c, c * 2, 1)
+        self.ffn_out = nn.Conv2d(c, c, 1)
+        self.beta = nn.Parameter(torch.zeros(1, c, 1, 1))
+        self.gamma = nn.Parameter(torch.zeros(1, c, 1, 1))
+        self.drop_path = DropPath(drop_path) if drop_path > 0 else nn.Identity()
+
+    def forward(self, x: torch.Tensor, log_gain_s: torch.Tensor) -> torch.Tensor:
+        gamma, beta = self.film(log_gain_s).chunk(2, dim=1)
+        xn = self.norm1(x) * (1.0 + gamma) + beta
+        p = self.pw_in(xn)
+        y = self.sg(self.h_dw(p) + self.v_dw(p))
+
+        ah = self.pool_h_conv(y.mean(dim=3, keepdim=True))  # (B, C, H, 1)
+        aw = self.pool_w_conv(y.mean(dim=2, keepdim=True))  # (B, C, 1, W)
+        y = y * self.strip_gate(ah + aw)
+
+        y = x + self.drop_path(self.pw_out(y) * self.beta)
+        z = self.sg(self.ffn_in(self.norm2(y)))
+        return y + self.drop_path(self.ffn_out(z) * self.gamma)
+
+
+class SeaSliceNeuralLUT(nn.Module):
+    """v8: Physics-Guided Spatial-Varying 3D Color LUT + Anisotropic Strip-Attention (<= 300K)."""
+
+    def __init__(self, c: int = 32, c_ref: int = 28, drop_path: float = 0.05):
+        super().__init__()
+        self.mode = "seaslice"
+        self.register_buffer("tt_offset", torch.zeros(9))
+        self.physics = PhysicsFrontEnd(c=c, grid_size=32, grid_depth=12, low_res=256)
+        self.lut = Spatial3DLUT(m_luts=8, dim=13, c_water=c)
+
+        c0, c1, c2 = c_ref, (c_ref * 3) // 2, c_ref * 2  # [28, 42, 56]
+        # Refiner receives [J_lut, J_base, img, log_gain] = 12 ch
+        self.intro = nn.Conv2d(12, c0, 3, 1, 1)
+        self.enc0 = nn.ModuleList([GainNAFBlock(c0, dw_k=3, drop_path=0.0) for _ in range(2)])
+        self.down01 = nn.Conv2d(c0, c1, 2, stride=2)
+
+        self.enc1 = StripAttnBlock(c1, strip_k=13, drop_path=drop_path * 0.5)
+        self.down12 = nn.Conv2d(c1, c2, 2, stride=2)
+
+        self.ctx_proj = nn.Conv2d(c, c2, 1)
+        self.mid_blocks = nn.ModuleList([
+            StripAttnBlock(c2, strip_k=15, drop_path=drop_path),
+            GainNAFBlock(c2, dw_k=5, drop_path=drop_path),
+            StripAttnBlock(c2, strip_k=15, drop_path=drop_path),
+            GainNAFBlock(c2, dw_k=5, drop_path=drop_path),
+        ])
+
+        self.up21 = nn.Sequential(nn.Conv2d(c2, c1 * 4, 1), nn.PixelShuffle(2))
+        self.fuse1 = nn.Conv2d(c1 * 2, c1, 1)
+        self.dec1 = StripAttnBlock(c1, strip_k=13, drop_path=drop_path * 0.5)
+
+        self.up10 = nn.Sequential(nn.Conv2d(c1, c0 * 4, 1), nn.PixelShuffle(2))
+        self.fuse0 = nn.Conv2d(c0 * 2, c0, 1)
+        self.dec0 = nn.ModuleList([GainNAFBlock(c0, dw_k=3, drop_path=0.0) for _ in range(2)])
+
+        self.outro = nn.Conv2d(c0, 3, 3, 1, 1)
+        nn.init.zeros_(self.outro.weight)
+        nn.init.zeros_(self.outro.bias)
+
+    def forward(self, img: torch.Tensor):
+        j_base, log_gain, water_feat, water_vec, aux = self.physics(img, self.tt_offset)
+        j_lut = self.lut(j_base, aux["z"], water_feat, water_vec)
+        aux["j_lut"] = j_lut
+        if self.training:
+            aux["reg_loss"] = 1e-3 * self.lut.tv_loss()
+
+        ref_pad, orig_h, orig_w = _pad_to_mult(torch.cat([j_lut, j_base, img, log_gain], dim=1), mult=4)
+        lg0, _, _ = _pad_to_mult(log_gain, mult=4)
+        lg1 = F.avg_pool2d(lg0, 2, 2)
+        lg2 = F.avg_pool2d(lg1, 2, 2)
+
+        x0 = self.intro(ref_pad)
+        for blk in self.enc0:
+            x0 = blk(x0, lg0)
+
+        x1 = self.enc1(self.down01(x0), lg1)
+        x2 = self.down12(x1)
+        x2 = x2 + self.ctx_proj(F.interpolate(water_feat, size=x2.shape[-2:], mode="bilinear", align_corners=False))
+        x2 = self.mid_blocks[0](x2, lg2)
+        x2 = self.mid_blocks[1](x2, lg2)
+        x2 = self.mid_blocks[2](x2, lg2)
+        x2 = self.mid_blocks[3](x2, lg2)
+
+        y1 = self.dec1(self.fuse1(torch.cat([self.up21(x2), x1], dim=1)), lg1)
+        y0 = self.fuse0(torch.cat([self.up10(y1), x0], dim=1))
+        for blk in self.dec0:
+            y0 = blk(y0, lg0)
+
+        j_raw = j_lut + self.outro(y0)[:, :, :orig_h, :orig_w]
+        aux["j_raw"] = j_raw
+        out = j_raw if self.training else j_raw.clamp(0.0, 1.0)
+        return out, aux
+
+
+# ==============================================================================
+# Synthesis (v9): Physics + Spatial 3D LUT + 3-Level Haar Wavelet + Strip + MDTA
+# ==============================================================================
+
+class SeaSliceOmni(nn.Module):
+    """
+    v9: Unified <=300K synthesis of our top exploratory principles:
+      - Stage-1 Beer-Lambert PhysicsFrontEnd + Spatial-Varying 3D Color LUT (m_luts=6, dim=11)
+      - 3-Level Lossless 2D Haar Wavelet Pyramid (H -> H/2 -> H/4 -> H/8) + Opponent color I/O
+      - Lean full-res path (1+1 GainNAF at c0=20) for higher batch speed & 1080p throughput
+      - DirectionalHFBlock at H/2 + StripAttnBlock at H/2 & H/4 + H/8 CrossCovMDTA bottleneck
+    """
+
+    def __init__(
+        self,
+        c: int = 32,
+        c0: int = 20,
+        c1: int = 36,
+        c2: int = 48,
+        c3: int = 52,
+        drop_path: float = 0.05,
+    ):
+        super().__init__()
+        self.mode = "seaslice"
+        self.register_buffer("tt_offset", torch.zeros(9))
+        self.physics = PhysicsFrontEnd(c=c, grid_size=32, grid_depth=12, low_res=256)
+        self.lut = Spatial3DLUT(m_luts=6, dim=11, c_water=c)
+
+        # Level 0 (H): [j_lut, j_base, img, Opp(j_lut), Opp(img), log_gain] = 18 ch
+        self.intro = nn.Conv2d(18, c0, 3, 1, 1)
+        self.enc0 = GainNAFBlock(c0, dw_k=3, drop_path=0.0)
+
+        # Level 1 (H/2): Haar DWT -> LL1 (StripAttn) + HF1 (DirectionalHF)
+        self.ll1_proj = nn.Conv2d(c0, c1, 1)
+        self.hf1_proj = nn.Conv2d(3 * c0, 3 * c1, 1)
+        self.enc1_ll = StripAttnBlock(c1, strip_k=13, drop_path=drop_path * 0.4)
+        self.hf1_enc = DirectionalHFBlock(c1)
+
+        # Level 2 (H/4): Haar DWT(LL1) -> StripAttn
+        self.ll2_proj = nn.Conv2d(4 * c1, c2, 1)
+        self.enc2 = StripAttnBlock(c2, strip_k=15, drop_path=drop_path * 0.7)
+
+        # Level 3 (H/8): Haar DWT(x2) + water context -> CrossCovMDTA + GainNAF bottleneck
+        self.ll3_proj = nn.Conv2d(4 * c2, c3, 1)
+        self.ctx_proj = nn.Conv2d(c, c3, 1)
+        self.mid_blocks = nn.ModuleList([
+            CrossCovMDTABlock(c3, num_heads=4, drop_path=drop_path),
+            GainNAFBlock(c3, dw_k=5, drop_path=drop_path),
+            CrossCovMDTABlock(c3, num_heads=4, drop_path=drop_path),
+            GainNAFBlock(c3, dw_k=5, drop_path=drop_path),
+        ])
+
+        # Up Level 3 -> Level 2 -> Level 1 -> Level 0 via exact IDWT
+        self.ll3_to_sub = nn.Conv2d(c3, 4 * c2, 1)
+        self.dec2 = StripAttnBlock(c2, strip_k=15, drop_path=drop_path * 0.7)
+
+        self.ll2_to_sub = nn.Conv2d(c2, 4 * c1, 1)
+        self.dec1_ll = StripAttnBlock(c1, strip_k=13, drop_path=drop_path * 0.4)
+        self.hf1_dec = DirectionalHFBlock(c1)
+
+        self.ll1_unproj = nn.Conv2d(c1, c0, 1)
+        self.hf1_unproj = nn.Conv2d(3 * c1, 3 * c0, 1)
+        self.dec0 = GainNAFBlock(c0, dw_k=3, drop_path=0.0)
+
+        self.out_rgb = nn.Conv2d(c0, 3, 3, 1, 1)
+        self.out_opp = nn.Conv2d(c0, 3, 1)
+        nn.init.zeros_(self.out_rgb.weight)
+        nn.init.zeros_(self.out_rgb.bias)
+        nn.init.zeros_(self.out_opp.weight)
+        nn.init.zeros_(self.out_opp.bias)
+
+    def forward(self, img: torch.Tensor):
+        j_base, log_gain, water_feat, water_vec, aux = self.physics(img, self.tt_offset)
+        j_lut = self.lut(j_base, aux["z"], water_feat, water_vec)
+        aux["j_lut"] = j_lut
+        if self.training:
+            aux["reg_loss"] = 1e-3 * self.lut.tv_loss()
+
+        opp_lut = rgb_to_opponent(j_lut)
+        opp_img = rgb_to_opponent(img)
+        ref_in = torch.cat([j_lut, j_base, img, opp_lut, opp_img, log_gain], dim=1)
+        ref_pad, orig_h, orig_w = _pad_to_mult(ref_in, mult=8)
+        lg0, _, _ = _pad_to_mult(log_gain, mult=8)
+        lg1 = F.avg_pool2d(lg0, 2, 2)
+        lg2 = F.avg_pool2d(lg1, 2, 2)
+        lg3 = F.avg_pool2d(lg2, 2, 2)
+
+        x0 = self.enc0(self.intro(ref_pad), lg0)
+
+        # Level 1 (H/2)
+        ll1, lh1, hl1, hh1 = haar_dwt(x0)
+        ll1 = self.enc1_ll(self.ll1_proj(ll1), lg1)
+        hf1 = self.hf1_enc(self.hf1_proj(torch.cat([lh1, hl1, hh1], dim=1)), ll1)
+
+        # Level 2 (H/4)
+        ll2, lh2, hl2, hh2 = haar_dwt(ll1)
+        x2 = self.enc2(self.ll2_proj(torch.cat([ll2, lh2, hl2, hh2], dim=1)), lg2)
+
+        # Level 3 (H/8)
+        ll3, lh3, hl3, hh3 = haar_dwt(x2)
+        x3 = self.ll3_proj(torch.cat([ll3, lh3, hl3, hh3], dim=1))
+        x3 = x3 + self.ctx_proj(F.interpolate(water_feat, size=x3.shape[-2:], mode="bilinear", align_corners=False))
+        x3 = self.mid_blocks[0](x3)
+        x3 = self.mid_blocks[1](x3, lg3)
+        x3 = self.mid_blocks[2](x3)
+        x3 = self.mid_blocks[3](x3, lg3)
+
+        # IDWT Level 3 -> Level 2
+        dll3, dlh3, dhl3, dhh3 = self.ll3_to_sub(x3).chunk(4, dim=1)
+        y2 = self.dec2(x2 + haar_idwt(ll3 + dll3, lh3 + dlh3, hl3 + dhl3, hh3 + dhh3), lg2)
+
+        # IDWT Level 2 -> Level 1
+        dll2, dlh2, dhl2, dhh2 = self.ll2_to_sub(y2).chunk(4, dim=1)
+        y_ll1 = self.dec1_ll(ll1 + haar_idwt(ll2 + dll2, lh2 + dlh2, hl2 + dhl2, hh2 + dhh2), lg1)
+        y_hf1 = self.hf1_dec(hf1, y_ll1)
+
+        # IDWT Level 1 -> Level 0
+        rec_ll1 = self.ll1_unproj(y_ll1)
+        rec_lh1, rec_hl1, rec_hh1 = self.hf1_unproj(y_hf1).chunk(3, dim=1)
+        y0 = self.dec0(x0 + haar_idwt(rec_ll1, rec_lh1, rec_hl1, rec_hh1), lg0)
+
+        res_rgb = self.out_rgb(y0)[:, :, :orig_h, :orig_w]
+        res_opp = opponent_to_rgb(self.out_opp(y0)[:, :, :orig_h, :orig_w])
+        j_raw = j_lut + res_rgb + res_opp
+        aux["j_raw"] = j_raw
+        out = j_raw if self.training else j_raw.clamp(0.0, 1.0)
+        return out, aux
+
