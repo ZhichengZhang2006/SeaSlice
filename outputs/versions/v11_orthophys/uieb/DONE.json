@@ -1,0 +1,13 @@
+{
+  "run": "uieb",
+  "model": "v11_orthophys",
+  "dataset": "uieb",
+  "params": 290933,
+  "best_epoch": 100,
+  "best_val_psnr": 22.39,
+  "best_val_ssim": 0.8945,
+  "test_psnr": 22.669,
+  "test_ssim": 0.8977,
+  "test_mse": 529.843,
+  "total_min": 95.83
+}

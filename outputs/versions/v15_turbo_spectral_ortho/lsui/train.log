@@ -1,0 +1,35 @@
+=== Run: lsui | model=v15_turbo_spectral_ortho | ds=lsui | params=287.47K | train=3423 val=428 | epochs=160 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/160] loss=0.2248 l1=0.0829 lr=4.20e-04 dt=87.0s | val_PSNR=20.26 val_SSIM=0.8368 phys=18.86 | best=20.26@1
+[Ep 005/160] loss=0.1518 l1=0.0536 lr=1.50e-03 dt=63.7s | val_PSNR=24.89 val_SSIM=0.8945 phys=21.70 | best=24.89@5
+[Ep 010/160] loss=0.1355 l1=0.0471 lr=1.50e-03 dt=63.1s | val_PSNR=26.19 val_SSIM=0.9048 phys=22.93 | best=26.19@10
+[Ep 015/160] loss=0.1282 l1=0.0441 lr=1.48e-03 dt=62.5s | val_PSNR=26.80 val_SSIM=0.9089 phys=23.41 | best=26.80@15
+[Ep 020/160] loss=0.1219 l1=0.0416 lr=1.47e-03 dt=62.8s | val_PSNR=27.36 val_SSIM=0.9131 phys=23.69 | best=27.36@20
+[Ep 025/160] loss=0.1169 l1=0.0395 lr=1.44e-03 dt=62.3s | val_PSNR=27.71 val_SSIM=0.9157 phys=23.89 | best=27.71@25
+[Ep 030/160] loss=0.1143 l1=0.0384 lr=1.41e-03 dt=62.1s | val_PSNR=27.88 val_SSIM=0.9171 phys=24.04 | best=27.88@30
+[Ep 035/160] loss=0.1116 l1=0.0373 lr=1.37e-03 dt=62.8s | val_PSNR=28.23 val_SSIM=0.9184 phys=24.16 | best=28.23@35
+[Ep 040/160] loss=0.1093 l1=0.0363 lr=1.32e-03 dt=62.9s | val_PSNR=28.34 val_SSIM=0.9189 phys=24.26 | best=28.34@40
+[Ep 045/160] loss=0.1073 l1=0.0355 lr=1.27e-03 dt=62.8s | val_PSNR=28.52 val_SSIM=0.9198 phys=24.36 | best=28.52@45
+[Ep 050/160] loss=0.1053 l1=0.0347 lr=1.21e-03 dt=62.6s | val_PSNR=28.58 val_SSIM=0.9199 phys=24.40 | best=28.58@50
+[Ep 055/160] loss=0.1036 l1=0.0338 lr=1.15e-03 dt=62.6s | val_PSNR=28.69 val_SSIM=0.9205 phys=24.51 | best=28.69@55
+[Ep 060/160] loss=0.1030 l1=0.0337 lr=1.08e-03 dt=62.2s | val_PSNR=28.78 val_SSIM=0.9211 phys=24.54 | best=28.78@60
+[Ep 065/160] loss=0.1006 l1=0.0326 lr=1.01e-03 dt=63.5s | val_PSNR=28.80 val_SSIM=0.9212 phys=24.60 | best=28.80@65
+[Ep 070/160] loss=0.0982 l1=0.0316 lr=9.38e-04 dt=63.6s | val_PSNR=28.90 val_SSIM=0.9219 phys=24.63 | best=28.90@70
+[Ep 075/160] loss=0.0969 l1=0.0310 lr=8.64e-04 dt=64.2s | val_PSNR=28.94 val_SSIM=0.9222 phys=24.77 | best=28.94@75
+[Ep 080/160] loss=0.0955 l1=0.0303 lr=7.88e-04 dt=63.9s | val_PSNR=29.06 val_SSIM=0.9225 phys=24.85 | best=29.06@80
+[Ep 085/160] loss=0.0938 l1=0.0296 lr=7.13e-04 dt=64.1s | val_PSNR=29.01 val_SSIM=0.9229 phys=24.86 | best=29.06@80
+[Ep 090/160] loss=0.0919 l1=0.0287 lr=6.37e-04 dt=63.6s | val_PSNR=29.07 val_SSIM=0.9230 phys=24.99 | best=29.07@90
+[Ep 095/160] loss=0.0903 l1=0.0280 lr=5.63e-04 dt=63.1s | val_PSNR=29.19 val_SSIM=0.9230 phys=25.06 | best=29.19@95
+[Ep 100/160] loss=0.0890 l1=0.0274 lr=4.90e-04 dt=63.2s | val_PSNR=29.12 val_SSIM=0.9236 phys=25.08 | best=29.19@95
+[Ep 105/160] loss=0.0881 l1=0.0270 lr=4.20e-04 dt=63.1s | val_PSNR=29.27 val_SSIM=0.9236 phys=25.15 | best=29.27@105
+[Ep 110/160] loss=0.0866 l1=0.0264 lr=3.54e-04 dt=63.4s | val_PSNR=29.29 val_SSIM=0.9237 phys=25.18 | best=29.29@110
+[Ep 115/160] loss=0.0852 l1=0.0257 lr=2.92e-04 dt=63.2s | val_PSNR=29.32 val_SSIM=0.9238 phys=25.22 | best=29.32@115
+[Ep 120/160] loss=0.0844 l1=0.0253 lr=2.34e-04 dt=62.9s | val_PSNR=29.33 val_SSIM=0.9239 phys=25.26 | best=29.33@120
+[Ep 125/160] loss=0.0833 l1=0.0248 lr=1.82e-04 dt=63.0s | val_PSNR=29.37 val_SSIM=0.9240 phys=25.28 | best=29.37@125
+[Ep 130/160] loss=0.0825 l1=0.0245 lr=1.35e-04 dt=62.9s | val_PSNR=29.39 val_SSIM=0.9241 phys=25.32 | best=29.39@130
+[Ep 135/160] loss=0.0820 l1=0.0242 lr=9.52e-05 dt=63.0s | val_PSNR=29.41 val_SSIM=0.9240 phys=25.36 | best=29.41@135
+[Ep 140/160] loss=0.0812 l1=0.0239 lr=6.17e-05 dt=62.0s | val_PSNR=29.40 val_SSIM=0.9241 phys=25.36 | best=29.41@135
+[Ep 145/160] loss=0.0808 l1=0.0237 lr=3.54e-05 dt=61.8s | val_PSNR=29.43 val_SSIM=0.9240 phys=25.36 | best=29.43@145
+[Ep 150/160] loss=0.0807 l1=0.0236 lr=1.63e-05 dt=61.9s | val_PSNR=29.41 val_SSIM=0.9240 phys=25.38 | best=29.43@145
+[Ep 155/160] loss=0.0805 l1=0.0235 lr=4.85e-06 dt=61.9s | val_PSNR=29.42 val_SSIM=0.9241 phys=25.38 | best=29.43@145
+[Ep 160/160] loss=0.0804 l1=0.0235 lr=1.00e-06 dt=61.5s | val_PSNR=29.42 val_SSIM=0.9241 phys=25.38 | best=29.43@145
+=== DONE lsui: test_PSNR=29.55 test_SSIM=0.9259 test_MSE=130.55 (164.5 min) ===

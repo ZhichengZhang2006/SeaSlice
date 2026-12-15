@@ -1,0 +1,13 @@
+{
+  "run": "uieb",
+  "model": "v15_turbo_spectral_ortho",
+  "dataset": "uieb",
+  "params": 287474,
+  "best_epoch": 45,
+  "best_val_psnr": 23.625,
+  "best_val_ssim": 0.9101,
+  "test_psnr": 24.175,
+  "test_ssim": 0.9168,
+  "test_mse": 427.567,
+  "total_min": 31.05
+}

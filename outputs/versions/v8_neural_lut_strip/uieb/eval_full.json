@@ -1,0 +1,92 @@
+{
+  "ckpt": "outputs\\versions\\v8_neural_lut_strip\\uieb\\best.pt",
+  "model_args": {
+    "model": "v8_neural_lut_strip",
+    "dataset": "uieb",
+    "c": 32,
+    "c_ref": 32,
+    "n_steps": 1,
+    "grid_size": 16,
+    "grid_depth": 8,
+    "scan_mode": "none",
+    "no_residual": false,
+    "no_gain_gate": false,
+    "use_vgg": true,
+    "vgg_half": true,
+    "warmup_epochs": 5,
+    "drop_path": 0.08,
+    "weight_decay": 0.0003,
+    "mixup_prob": 0.0,
+    "epochs": 80,
+    "batch_size": 10,
+    "val_bs": 16,
+    "grad_accum": 1,
+    "lr": 0.002,
+    "size": 256,
+    "aug_size": 288,
+    "eval_size": 256,
+    "gpu_aug": true,
+    "amp_dtype": "bf16",
+    "resume": null,
+    "val_every": 10,
+    "patience": 0,
+    "seed": 42,
+    "num_workers": 0,
+    "no_cache": false,
+    "out_dir": "outputs\\versions\\v8_neural_lut_strip\\uieb"
+  },
+  "tta": false,
+  "eval_size": 256,
+  "paired": {
+    "uieb": {
+      "n": 89,
+      "psnr": 23.8864,
+      "ssim": 0.9158,
+      "mse": 445.206,
+      "uiqm": 2.9814,
+      "uciqe": 0.4026,
+      "lpips": 0.1046
+    },
+    "lsui": {
+      "n": 428,
+      "psnr": 21.6216,
+      "ssim": 0.8487,
+      "mse": 759.609,
+      "uiqm": 2.9706,
+      "uciqe": 0.3979,
+      "lpips": 0.2124
+    },
+    "euvp_s": {
+      "n": 219,
+      "psnr": 19.3948,
+      "ssim": 0.7746,
+      "mse": 968.636,
+      "uiqm": 2.9996,
+      "uciqe": 0.4262,
+      "lpips": 0.31
+    }
+  },
+  "unpaired": {
+    "u45": {
+      "n": 45,
+      "uiqm": 3.1532,
+      "uciqe": 0.4195,
+      "entropy": 7.5475,
+      "niqe": 4.0307
+    },
+    "ch60": {
+      "n": 60,
+      "uiqm": 2.1075,
+      "uciqe": 0.3919,
+      "entropy": 7.3432,
+      "niqe": 5.277
+    },
+    "euvp_unpaired": {
+      "n": 330,
+      "uiqm": 2.7953,
+      "uciqe": 0.3812,
+      "entropy": 7.2867,
+      "niqe": 4.2371
+    }
+  }
+}

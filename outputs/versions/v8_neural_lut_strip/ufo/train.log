@@ -1,0 +1,11 @@
+=== Run: ufo | model=v8_neural_lut_strip | ds=ufo | params=285.08K | train=1200 val=300 | epochs=80 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/80] loss=0.1779 l1=0.0483 lr=5.60e-04 dt=94.4s | val_PSNR=22.35 val_SSIM=0.8148 phys=21.23 | best=22.35@1
+[Ep 010/80] loss=0.1426 l1=0.0388 lr=1.98e-03 dt=67.6s | val_PSNR=26.31 val_SSIM=0.8573 phys=24.81 | best=26.31@10
+[Ep 020/80] loss=0.1339 l1=0.0363 lr=1.81e-03 dt=61.8s | val_PSNR=26.94 val_SSIM=0.8684 phys=25.29 | best=26.94@20
+[Ep 030/80] loss=0.1283 l1=0.0344 lr=1.50e-03 dt=58.9s | val_PSNR=27.37 val_SSIM=0.8731 phys=25.57 | best=27.37@30
+[Ep 040/80] loss=0.1238 l1=0.0326 lr=1.10e-03 dt=56.4s | val_PSNR=27.64 val_SSIM=0.8753 phys=25.70 | best=27.64@40
+[Ep 050/80] loss=0.1197 l1=0.0309 lr=6.92e-04 dt=56.8s | val_PSNR=27.81 val_SSIM=0.8768 phys=25.84 | best=27.81@50
+[Ep 060/80] loss=0.1157 l1=0.0289 lr=3.32e-04 dt=56.3s | val_PSNR=27.87 val_SSIM=0.8774 phys=25.91 | best=27.87@60
+[Ep 070/80] loss=0.1129 l1=0.0274 lr=8.74e-05 dt=56.1s | val_PSNR=27.88 val_SSIM=0.8776 phys=25.96 | best=27.88@70
+[Ep 080/80] loss=0.1120 l1=0.0269 lr=1.00e-06 dt=73.0s | val_PSNR=27.89 val_SSIM=0.8777 phys=25.97 | best=27.89@80
+=== DONE ufo: test_PSNR=27.79 test_SSIM=0.8758 test_MSE=140.16 (74.8 min) ===

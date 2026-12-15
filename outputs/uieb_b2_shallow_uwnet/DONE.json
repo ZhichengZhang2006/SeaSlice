@@ -1,0 +1,12 @@
+{
+  "run": "uieb_b2_shallow_uwnet",
+  "model": "shallow_uwnet",
+  "dataset": "uieb",
+  "params": 339412,
+  "best_epoch": 170,
+  "best_val_psnr": 19.05,
+  "best_val_ssim": 0.8498,
+  "test_psnr": 18.879,
+  "test_ssim": 0.8483,
+  "total_min": 77.94
+}

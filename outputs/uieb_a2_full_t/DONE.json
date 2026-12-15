@@ -1,0 +1,12 @@
+{
+  "run": "uieb_a2_full_t",
+  "model": "full_t",
+  "dataset": "uieb",
+  "params": 23724,
+  "best_epoch": 140,
+  "best_val_psnr": 22.224,
+  "best_val_ssim": 0.8976,
+  "test_psnr": 22.645,
+  "test_ssim": 0.9029,
+  "total_min": 11.81
+}

@@ -1,0 +1,63 @@
+{
+  "ckpt": "outputs\\versions\\v13b_fast_closedloop_ortho\\lsui\\best.pt",
+  "model_args": {
+    "model": "v13_fast_closedloop_ortho",
+    "dataset": "lsui",
+    "samples_per_domain": 1200,
+    "c": 32,
+    "c_ref": 32,
+    "n_steps": 1,
+    "grid_size": 16,
+    "grid_depth": 8,
+    "scan_mode": "none",
+    "no_residual": false,
+    "no_gain_gate": false,
+    "use_vgg": true,
+    "vgg_half": false,
+    "warmup_epochs": 5,
+    "drop_path": 0.05,
+    "weight_decay": 0.0002,
+    "mixup_prob": 0.0,
+    "epochs": 160,
+    "batch_size": 8,
+    "val_bs": 16,
+    "grad_accum": 1,
+    "lr": 0.0015,
+    "size": 256,
+    "aug_size": 272,
+    "eval_size": 256,
+    "gpu_aug": true,
+    "amp_dtype": "bf16",
+    "resume": null,
+    "val_every": 10,
+    "patience": 0,
+    "seed": 42,
+    "num_workers": 0,
+    "no_cache": false,
+    "out_dir": "outputs\\versions\\v13b_fast_closedloop_ortho\\lsui"
+  },
+  "tta": false,
+  "tta_mode": "auto",
+  "eval_size": 256,
+  "paired": {
+    "lsui": {
+      "n": 428,
+      "psnr": 30.0453,
+      "ssim": 0.9274,
+      "mse": 137.463,
+      "uiqm": 2.8399,
+      "uciqe": 0.3898,
+      "lpips": 0.0864
+    },
+    "euvp_s": {
+      "n": 219,
+      "psnr": 27.2239,
+      "ssim": 0.8744,
+      "mse": 170.76,
+      "uiqm": 2.8931,
+      "uciqe": 0.4037,
+      "lpips": 0.1413
+    }
+  },
+  "unpaired": {}
+}

@@ -1,0 +1,13 @@
+{
+  "run": "euvp_d",
+  "model": "v12_closedloop_ortho",
+  "dataset": "euvp_d",
+  "params": 292966,
+  "best_epoch": 50,
+  "best_val_psnr": 22.691,
+  "best_val_ssim": 0.9145,
+  "test_psnr": 22.713,
+  "test_ssim": 0.9114,
+  "test_mse": 526.735,
+  "total_min": 198.55
+}

@@ -1,0 +1,13 @@
+{
+  "run": "uieb",
+  "model": "v6_wavelet_hvi",
+  "dataset": "uieb",
+  "params": 290920,
+  "best_epoch": 40,
+  "best_val_psnr": 23.542,
+  "best_val_ssim": 0.9122,
+  "test_psnr": 23.848,
+  "test_ssim": 0.9158,
+  "test_mse": 448.506,
+  "total_min": 42.71
+}

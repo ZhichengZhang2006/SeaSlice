@@ -1,0 +1,13 @@
+{
+  "run": "uieb",
+  "model": "v10_recurrent_unshuffle",
+  "dataset": "uieb",
+  "params": 290270,
+  "best_epoch": 70,
+  "best_val_psnr": 23.895,
+  "best_val_ssim": 0.9082,
+  "test_psnr": 24.62,
+  "test_ssim": 0.9181,
+  "test_mse": 381.286,
+  "total_min": 80.8
+}

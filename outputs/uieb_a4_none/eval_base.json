@@ -1,0 +1,86 @@
+{
+  "ckpt": "outputs\\uieb_a4_none\\best.pt",
+  "model_args": {
+    "model": "seaslice",
+    "dataset": "uieb",
+    "c": 32,
+    "grid_size": 16,
+    "grid_depth": 8,
+    "scan_mode": "none",
+    "no_residual": false,
+    "no_gain_gate": false,
+    "epochs": 200,
+    "batch_size": 16,
+    "lr": 0.002,
+    "size": 256,
+    "val_every": 10,
+    "seed": 42,
+    "num_workers": 0,
+    "no_cache": false,
+    "out_dir": "outputs\\uieb_a4_none"
+  },
+  "tta": false,
+  "eval_size": 256,
+  "paired": {
+    "uieb": {
+      "n": 89,
+      "psnr": 23.3951,
+      "ssim": 0.9069,
+      "mse": 496.528,
+      "uiqm": 2.8574,
+      "uciqe": 0.4029
+    },
+    "lsui": {
+      "n": 428,
+      "psnr": 21.5259,
+      "ssim": 0.8511,
+      "mse": 783.163,
+      "uiqm": 2.8819,
+      "uciqe": 0.3968
+    },
+    "ufo": {
+      "n": 120,
+      "psnr": 19.4423,
+      "ssim": 0.7733,
+      "mse": 981.958,
+      "uiqm": 2.8255,
+      "uciqe": 0.4282
+    },
+    "euvp_s": {
+      "n": 219,
+      "psnr": 19.4914,
+      "ssim": 0.7817,
+      "mse": 965.401,
+      "uiqm": 2.9156,
+      "uciqe": 0.4211
+    },
+    "euvp_d": {
+      "n": 555,
+      "psnr": 17.9874,
+      "ssim": 0.8347,
+      "mse": 1307.06,
+      "uiqm": 2.7385,
+      "uciqe": 0.3893
+    }
+  },
+  "unpaired": {
+    "u45": {
+      "n": 45,
+      "uiqm": 3.0632,
+      "uciqe": 0.4157,
+      "entropy": 7.5563
+    },
+    "ch60": {
+      "n": 60,
+      "uiqm": 1.9579,
+      "uciqe": 0.3937,
+      "entropy": 7.2989
+    },
+    "euvp_unpaired": {
+      "n": 330,
+      "uiqm": 2.6424,
+      "uciqe": 0.377,
+      "entropy": 7.2712
+    }
+  }
+}

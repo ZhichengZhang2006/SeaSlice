@@ -1,0 +1,30 @@
+{
+  "method": "original",
+  "best_pt": "C:\\Users\\Zhingcheng Zhang\\Desktop\\SeaSlice\\outputs\\versions\\v13b_fast_closedloop_ortho\\downstream\\yolo_runs\\duo_original_yolov5s\\weights\\best.pt",
+  "epochs": 300,
+  "batch": 16,
+  "imgsz": 640,
+  "train_min": 22.63,
+  "precision": 0.8388,
+  "recall": 0.6797,
+  "map50": 0.752,
+  "map50_95": 0.5464,
+  "per_class": {
+    "holothurian": {
+      "ap50": 0.748,
+      "ap50_95": 0.515
+    },
+    "echinus": {
+      "ap50": 0.9032,
+      "ap50_95": 0.7083
+    },
+    "scallop": {
+      "ap50": 0.4803,
+      "ap50_95": 0.3188
+    },
+    "starfish": {
+      "ap50": 0.8765,
+      "ap50_95": 0.6435
+    }
+  }
+}

@@ -1,0 +1,776 @@
+[
+  {
+    "name": "SeaSlice-Tiny",
+    "params": 21381,
+    "macs_256_G": 0.0723,
+    "resolutions": {
+      "fp32": {
+        "256x256": {
+          "ms": 4.4,
+          "fps": 227.2,
+          "vram_mb": 21.8
+        },
+        "1280x720": {
+          "ms": 4.67,
+          "fps": 214.2,
+          "vram_mb": 199.9
+        },
+        "1920x1080": {
+          "ms": 10.23,
+          "fps": 97.8,
+          "vram_mb": 436.8
+        },
+        "3840x2160": {
+          "ms": 42.3,
+          "fps": 23.6,
+          "vram_mb": 1718.5
+        }
+      },
+      "fp16": {
+        "256x256": {
+          "ms": 6.29,
+          "fps": 158.9,
+          "vram_mb": 18.9
+        },
+        "1280x720": {
+          "ms": 6.13,
+          "fps": 163.1,
+          "vram_mb": 160.4
+        },
+        "1920x1080": {
+          "ms": 9.08,
+          "fps": 110.1,
+          "vram_mb": 348.1
+        },
+        "3840x2160": {
+          "ms": 35.87,
+          "fps": 27.9,
+          "vram_mb": 1353.5
+        }
+      }
+    }
+  },
+  {
+    "name": "SeaSlice-Base",
+    "params": 42533,
+    "macs_256_G": 0.1088,
+    "resolutions": {
+      "fp32": {
+        "256x256": {
+          "ms": 4.28,
+          "fps": 233.9,
+          "vram_mb": 21.8
+        },
+        "1280x720": {
+          "ms": 4.13,
+          "fps": 241.9,
+          "vram_mb": 200.0
+        },
+        "1920x1080": {
+          "ms": 10.18,
+          "fps": 98.3,
+          "vram_mb": 436.8
+        },
+        "3840x2160": {
+          "ms": 42.36,
+          "fps": 23.6,
+          "vram_mb": 1718.6
+        }
+      },
+      "fp16": {
+        "256x256": {
+          "ms": 6.38,
+          "fps": 156.9,
+          "vram_mb": 19.0
+        },
+        "1280x720": {
+          "ms": 6.04,
+          "fps": 165.5,
+          "vram_mb": 160.5
+        },
+        "1920x1080": {
+          "ms": 9.05,
+          "fps": 110.5,
+          "vram_mb": 348.2
+        },
+        "3840x2160": {
+          "ms": 35.93,
+          "fps": 27.8,
+          "vram_mb": 1353.6
+        }
+      }
+    }
+  },
+  {
+    "name": "SeaSlice-Pro",
+    "params": 295749,
+    "macs_256_G": 3.7444,
+    "resolutions": {
+      "fp32": {
+        "256x256": {
+          "ms": 17.95,
+          "fps": 55.7,
+          "vram_mb": 101.9
+        },
+        "1280x720": {
+          "ms": 252.87,
+          "fps": 4.0,
+          "vram_mb": 1311.5
+        },
+        "1920x1080": {
+          "ms": 553.34,
+          "fps": 1.8,
+          "vram_mb": 2933.1
+        },
+        "3840x2160": {
+          "error": "CUDA out of memory. Tried to allocate 1014.00 MiB. GPU 0 has a total capacity of 7.93 GiB of which 1"
+        }
+      },
+      "fp16": {
+        "256x256": {
+          "ms": 22.95,
+          "fps": 43.6,
+          "vram_mb": 89.5
+        },
+        "1280x720": {
+          "ms": 198.55,
+          "fps": 5.0,
+          "vram_mb": 1132.3
+        },
+        "1920x1080": {
+          "ms": 464.68,
+          "fps": 2.2,
+          "vram_mb": 2532.4
+        },
+        "3840x2160": {
+          "error": "CUDA out of memory. Tried to allocate 1014.00 MiB. GPU 0 has a total capacity of 7.93 GiB of which 0"
+        }
+      }
+    }
+  },
+  {
+    "name": "SeaSlice-Pro-v5",
+    "params": 297957,
+    "macs_256_G": 7.5576,
+    "resolutions": {
+      "fp32": {
+        "256x256": {
+          "ms": 35.44,
+          "fps": 28.2,
+          "vram_mb": 110.6
+        },
+        "1280x720": {
+          "ms": 471.9,
+          "fps": 2.1,
+          "vram_mb": 1435.4
+        },
+        "1920x1080": {
+          "ms": 1078.97,
+          "fps": 0.9,
+          "vram_mb": 3210.3
+        },
+        "3840x2160": {
+          "error": "CUDA out of memory. Tried to allocate 1014.00 MiB. GPU 0 has a total capacity of 7.93 GiB of which 1"
+        }
+      },
+      "fp16": {
+        "256x256": {
+          "ms": 37.19,
+          "fps": 26.9,
+          "vram_mb": 99.2
+        },
+        "1280x720": {
+          "ms": 411.8,
+          "fps": 2.4,
+          "vram_mb": 1256.3
+        },
+        "1920x1080": {
+          "ms": 909.23,
+          "fps": 1.1,
+          "vram_mb": 2811.0
+        },
+        "3840x2160": {
+          "error": "CUDA out of memory. Tried to allocate 1014.00 MiB. GPU 0 has a total capacity of 7.93 GiB of which 2"
+        }
+      }
+    }
+  },
+  {
+    "name": "v6-Wavelet-HVI",
+    "params": 290920,
+    "macs_256_G": 3.5179,
+    "resolutions": {
+      "fp32": {
+        "256x256": {
+          "ms": 20.81,
+          "fps": 48.1,
+          "vram_mb": 122.4
+        },
+        "1280x720": {
+          "ms": 293.56,
+          "fps": 3.4,
+          "vram_mb": 1576.7
+        },
+        "1920x1080": {
+          "ms": 646.84,
+          "fps": 1.5,
+          "vram_mb": 3538.7
+        },
+        "3840x2160": {
+          "error": "CUDA out of memory. Tried to allocate 1.48 GiB. GPU 0 has a total capacity of 7.93 GiB of which 663."
+        }
+      },
+      "fp16": {
+        "256x256": {
+          "ms": 32.53,
+          "fps": 30.7,
+          "vram_mb": 99.2
+        },
+        "1280x720": {
+          "ms": 249.01,
+          "fps": 4.0,
+          "vram_mb": 1253.0
+        },
+        "1920x1080": {
+          "ms": 517.5,
+          "fps": 1.9,
+          "vram_mb": 2804.6
+        },
+        "3840x2160": {
+          "error": "CUDA out of memory. Tried to allocate 1.11 GiB. GPU 0 has a total capacity of 7.93 GiB of which 279."
+        }
+      }
+    }
+  },
+  {
+    "name": "v7-Implicit-Spec",
+    "params": 259101,
+    "macs_256_G": 2.696,
+    "resolutions": {
+      "fp32": {
+        "256x256": {
+          "ms": 23.76,
+          "fps": 42.1,
+          "vram_mb": 89.3
+        },
+        "1280x720": {
+          "ms": 291.48,
+          "fps": 3.4,
+          "vram_mb": 1122.2
+        },
+        "1920x1080": {
+          "ms": 602.63,
+          "fps": 1.7,
+          "vram_mb": 2515.9
+        },
+        "3840x2160": {
+          "error": "CUDA out of memory. Tried to allocate 1.73 GiB. GPU 0 has a total capacity of 7.93 GiB of which 97.0"
+        }
+      },
+      "fp16": {
+        "256x256": {
+          "ms": 34.76,
+          "fps": 28.8,
+          "vram_mb": 78.5
+        },
+        "1280x720": {
+          "ms": 263.18,
+          "fps": 3.8,
+          "vram_mb": 967.9
+        },
+        "1920x1080": {
+          "ms": 531.88,
+          "fps": 1.9,
+          "vram_mb": 2161.2
+        },
+        "3840x2160": {
+          "error": "CUDA out of memory. Tried to allocate 886.00 MiB. GPU 0 has a total capacity of 7.93 GiB of which 0 "
+        }
+      }
+    }
+  },
+  {
+    "name": "v8-NeuralLUT-Strip",
+    "params": 285081,
+    "macs_256_G": 3.009,
+    "resolutions": {
+      "fp32": {
+        "256x256": {
+          "ms": 20.39,
+          "fps": 49.0,
+          "vram_mb": 91.8
+        },
+        "1280x720": {
+          "ms": 326.46,
+          "fps": 3.1,
+          "vram_mb": 1143.4
+        },
+        "1920x1080": {
+          "ms": 723.0,
+          "fps": 1.4,
+          "vram_mb": 2562.9
+        },
+        "3840x2160": {
+          "error": "CUDA out of memory. Tried to allocate 886.00 MiB. GPU 0 has a total capacity of 7.93 GiB of which 25"
+        }
+      },
+      "fp16": {
+        "256x256": {
+          "ms": 23.99,
+          "fps": 41.7,
+          "vram_mb": 80.3
+        },
+        "1280x720": {
+          "ms": 294.32,
+          "fps": 3.4,
+          "vram_mb": 988.0
+        },
+        "1920x1080": {
+          "ms": 602.87,
+          "fps": 1.7,
+          "vram_mb": 2208.5
+        },
+        "3840x2160": {
+          "error": "CUDA out of memory. Tried to allocate 886.00 MiB. GPU 0 has a total capacity of 7.93 GiB of which 0 "
+        }
+      }
+    }
+  },
+  {
+    "name": "v9-Omni-WaveletLUT",
+    "params": 294406,
+    "macs_256_G": 2.0311,
+    "resolutions": {
+      "fp32": {
+        "256x256": {
+          "ms": 22.7,
+          "fps": 44.0,
+          "vram_mb": 105.7
+        },
+        "1280x720": {
+          "ms": 251.17,
+          "fps": 4.0,
+          "vram_mb": 1333.9
+        },
+        "1920x1080": {
+          "ms": 564.32,
+          "fps": 1.8,
+          "vram_mb": 2984.9
+        },
+        "3840x2160": {
+          "error": "CUDA out of memory. Tried to allocate 1.24 GiB. GPU 0 has a total capacity of 7.93 GiB of which 0 by"
+        }
+      },
+      "fp16": {
+        "256x256": {
+          "ms": 33.4,
+          "fps": 29.9,
+          "vram_mb": 86.0
+        },
+        "1280x720": {
+          "ms": 198.52,
+          "fps": 5.0,
+          "vram_mb": 1068.9
+        },
+        "1920x1080": {
+          "ms": 432.22,
+          "fps": 2.3,
+          "vram_mb": 2385.3
+        },
+        "3840x2160": {
+          "error": "CUDA out of memory. Tried to allocate 856.00 MiB. GPU 0 has a total capacity of 7.93 GiB of which 28"
+        }
+      }
+    }
+  },
+  {
+    "name": "v10-Recurrent-Unshuffle",
+    "params": 290270,
+    "macs_256_G": 4.7121,
+    "resolutions": {
+      "fp32": {
+        "256x256": {
+          "ms": 37.5,
+          "fps": 26.7,
+          "vram_mb": 64.0
+        },
+        "1280x720": {
+          "ms": 319.57,
+          "fps": 3.1,
+          "vram_mb": 770.5
+        },
+        "1920x1080": {
+          "ms": 751.56,
+          "fps": 1.3,
+          "vram_mb": 1713.6
+        },
+        "3840x2160": {
+          "error": "CUDA out of memory. Tried to allocate 698.00 MiB. GPU 0 has a total capacity of 7.93 GiB of which 49"
+        }
+      },
+      "fp16": {
+        "256x256": {
+          "ms": 48.92,
+          "fps": 20.4,
+          "vram_mb": 56.7
+        },
+        "1280x720": {
+          "ms": 267.05,
+          "fps": 3.7,
+          "vram_mb": 673.1
+        },
+        "1920x1080": {
+          "ms": 621.25,
+          "fps": 1.6,
+          "vram_mb": 1497.6
+        },
+        "3840x2160": {
+          "ms": 2740.96,
+          "fps": 0.4,
+          "vram_mb": 5939.2
+        }
+      }
+    }
+  },
+  {
+    "name": "v11-OrthoPhys",
+    "params": 290933,
+    "macs_256_G": 4.7521,
+    "resolutions": {
+      "fp32": {
+        "256x256": {
+          "ms": 51.66,
+          "fps": 19.4,
+          "vram_mb": 68.5
+        },
+        "1280x720": {
+          "ms": 304.26,
+          "fps": 3.3,
+          "vram_mb": 833.7
+        },
+        "1920x1080": {
+          "ms": 762.76,
+          "fps": 1.3,
+          "vram_mb": 1783.1
+        },
+        "3840x2160": {
+          "error": "CUDA out of memory. Tried to allocate 698.00 MiB. GPU 0 has a total capacity of 7.93 GiB of which 0 "
+        }
+      },
+      "fp16": {
+        "256x256": {
+          "ms": 59.25,
+          "fps": 16.9,
+          "vram_mb": 60.8
+        },
+        "1280x720": {
+          "ms": 248.07,
+          "fps": 4.0,
+          "vram_mb": 730.0
+        },
+        "1920x1080": {
+          "ms": 633.0,
+          "fps": 1.6,
+          "vram_mb": 1558.5
+        },
+        "3840x2160": {
+          "ms": 3611.72,
+          "fps": 0.3,
+          "vram_mb": 6176.8
+        }
+      }
+    }
+  },
+  {
+    "name": "v12-ClosedLoopOrtho",
+    "params": 292966,
+    "macs_256_G": 3.6441,
+    "resolutions": {
+      "fp32": {
+        "256x256": {
+          "ms": 65.36,
+          "fps": 15.3,
+          "vram_mb": 59.6
+        },
+        "1280x720": {
+          "ms": 255.31,
+          "fps": 3.9,
+          "vram_mb": 704.6
+        },
+        "1920x1080": {
+          "ms": 637.66,
+          "fps": 1.6,
+          "vram_mb": 1563.4
+        },
+        "3840x2160": {
+          "error": "CUDA out of memory. Tried to allocate 570.00 MiB. GPU 0 has a total capacity of 7.93 GiB of which 0 "
+        }
+      },
+      "fp16": {
+        "256x256": {
+          "ms": 84.48,
+          "fps": 11.8,
+          "vram_mb": 53.8
+        },
+        "1280x720": {
+          "ms": 214.53,
+          "fps": 4.7,
+          "vram_mb": 603.7
+        },
+        "1920x1080": {
+          "ms": 509.79,
+          "fps": 2.0,
+          "vram_mb": 1341.0
+        },
+        "3840x2160": {
+          "ms": 2244.03,
+          "fps": 0.4,
+          "vram_mb": 5295.5
+        }
+      }
+    }
+  },
+  {
+    "name": "v13-FastClosedLoopOrtho",
+    "params": 296674,
+    "macs_256_G": 2.597,
+    "resolutions": {
+      "fp16": {
+        "256x256": {
+          "ms": 24.23,
+          "fps": 41.3,
+          "vram_mb": 54.2
+        },
+        "1280x720": {
+          "ms": 151.89,
+          "fps": 6.6,
+          "vram_mb": 626.8
+        },
+        "1920x1080": {
+          "ms": 351.66,
+          "fps": 2.8,
+          "vram_mb": 1408.3
+        },
+        "3840x2160": {
+          "error": "CUDA out of memory. Tried to allocate 760.00 MiB. GPU 0 has a total capacity of 7.93 GiB of which 0 "
+        }
+      },
+      "fp32": {
+        "256x256": {
+          "ms": 11.16,
+          "fps": 89.6,
+          "vram_mb": 162.0
+        },
+        "1280x720": {
+          "ms": 184.94,
+          "fps": 5.4,
+          "vram_mb": 805.7
+        },
+        "1920x1080": {
+          "ms": 416.62,
+          "fps": 2.4,
+          "vram_mb": 1811.1
+        },
+        "3840x2160": {
+          "error": "CUDA out of memory. Tried to allocate 1.48 GiB. GPU 0 has a total capacity of 7.93 GiB of which 0 by"
+        }
+      }
+    }
+  },
+  {
+    "name": "TinyUNet",
+    "params": 33059,
+    "macs_256_G": 0.3611,
+    "resolutions": {
+      "fp32": {
+        "256x256": {
+          "ms": 2.65,
+          "fps": 376.9,
+          "vram_mb": 30.0
+        },
+        "1280x720": {
+          "ms": 19.02,
+          "fps": 52.6,
+          "vram_mb": 314.1
+        },
+        "1920x1080": {
+          "ms": 42.58,
+          "fps": 23.5,
+          "vram_mb": 728.1
+        },
+        "3840x2160": {
+          "ms": 161.42,
+          "fps": 6.2,
+          "vram_mb": 2761.9
+        }
+      },
+      "fp16": {
+        "256x256": {
+          "ms": 5.08,
+          "fps": 196.8,
+          "vram_mb": 24.6
+        },
+        "1280x720": {
+          "ms": 14.76,
+          "fps": 67.8,
+          "vram_mb": 236.9
+        },
+        "1920x1080": {
+          "ms": 32.55,
+          "fps": 30.7,
+          "vram_mb": 551.9
+        },
+        "3840x2160": {
+          "ms": 127.06,
+          "fps": 7.9,
+          "vram_mb": 2067.6
+        }
+      }
+    }
+  },
+  {
+    "name": "ShallowUWnet",
+    "params": 339412,
+    "macs_256_G": 22.2016,
+    "resolutions": {
+      "fp32": {
+        "256x256": {
+          "ms": 7.84,
+          "fps": 127.6,
+          "vram_mb": 139.1
+        },
+        "1280x720": {
+          "ms": 127.16,
+          "fps": 7.9,
+          "vram_mb": 1832.7
+        },
+        "1920x1080": {
+          "ms": 281.14,
+          "fps": 3.6,
+          "vram_mb": 4107.0
+        },
+        "3840x2160": {
+          "error": "CUDA out of memory. Tried to allocate 1.98 GiB. GPU 0 has a total capacity of 7.93 GiB of which 537."
+        }
+      },
+      "fp16": {
+        "256x256": {
+          "ms": 4.31,
+          "fps": 232.0,
+          "vram_mb": 84.9
+        },
+        "1280x720": {
+          "ms": 74.65,
+          "fps": 13.4,
+          "vram_mb": 1065.5
+        },
+        "1920x1080": {
+          "ms": 166.16,
+          "fps": 6.0,
+          "vram_mb": 2380.0
+        },
+        "3840x2160": {
+          "error": "CUDA out of memory. Tried to allocate 1.04 GiB. GPU 0 has a total capacity of 7.93 GiB of which 461."
+        }
+      }
+    }
+  },
+  {
+    "name": "v14-SpectralClosedLoopOrtho",
+    "params": 286304,
+    "macs_256_G": 2.2997,
+    "resolutions": {
+      "fp16": {
+        "256x256": {
+          "ms": 37.32,
+          "fps": 26.8,
+          "vram_mb": 54.7
+        },
+        "1280x720": {
+          "ms": 118.55,
+          "fps": 8.4,
+          "vram_mb": 626.7
+        },
+        "1920x1080": {
+          "ms": 285.97,
+          "fps": 3.5,
+          "vram_mb": 1407.8
+        },
+        "3840x2160": {
+          "ms": 5970.63,
+          "fps": 0.2,
+          "vram_mb": 5573.2
+        }
+      },
+      "fp32": {
+        "256x256": {
+          "ms": 27.32,
+          "fps": 36.6,
+          "vram_mb": 162.1
+        },
+        "1280x720": {
+          "ms": 138.61,
+          "fps": 7.2,
+          "vram_mb": 805.2
+        },
+        "1920x1080": {
+          "ms": 323.05,
+          "fps": 3.1,
+          "vram_mb": 1811.0
+        },
+        "3840x2160": {
+          "error": "CUDA out of memory. Tried to allocate 1.48 GiB. GPU 0 has a total capacity of 7.93 GiB of which 0 by"
+        }
+      }
+    }
+  },
+  {
+    "name": "v15-TurboSpectralOrtho",
+    "params": 287474,
+    "macs_256_G": 2.1763,
+    "resolutions": {
+      "fp16": {
+        "256x256": {
+          "ms": 25.13,
+          "fps": 39.8,
+          "vram_mb": 55.6
+        },
+        "1280x720": {
+          "ms": 53.79,
+          "fps": 18.6,
+          "vram_mb": 514.8
+        },
+        "1920x1080": {
+          "ms": 122.7,
+          "fps": 8.1,
+          "vram_mb": 1159.9
+        },
+        "3840x2160": {
+          "ms": 1409.68,
+          "fps": 0.7,
+          "vram_mb": 4583.3
+        }
+      },
+      "fp32": {
+        "256x256": {
+          "ms": 14.04,
+          "fps": 71.2,
+          "vram_mb": 255.5
+        },
+        "1280x720": {
+          "ms": 147.14,
+          "fps": 6.8,
+          "vram_mb": 1004.5
+        },
+        "1920x1080": {
+          "ms": 199.6,
+          "fps": 5.0,
+          "vram_mb": 2149.3
+        },
+        "3840x2160": {
+          "error": "CUDA out of memory. Tried to allocate 2.97 GiB. GPU 0 has a total capacity of 7.93 GiB of which 0 by"
+        }
+      }
+    }
+  }
+]

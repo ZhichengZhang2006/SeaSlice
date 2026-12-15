@@ -1,0 +1,13 @@
+{
+  "run": "uieb",
+  "model": "v7_implicit_spectral_hyper",
+  "dataset": "uieb",
+  "params": 259101,
+  "best_epoch": 50,
+  "best_val_psnr": 23.253,
+  "best_val_ssim": 0.9098,
+  "test_psnr": 23.633,
+  "test_ssim": 0.9131,
+  "test_mse": 484.08,
+  "total_min": 45.21
+}

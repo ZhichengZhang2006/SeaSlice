@@ -1,0 +1,12 @@
+{
+  "run": "uieb_a5_no_gate",
+  "model": "seaslice",
+  "dataset": "uieb",
+  "params": 24537,
+  "best_epoch": 70,
+  "best_val_psnr": 22.469,
+  "best_val_ssim": 0.8987,
+  "test_psnr": 22.943,
+  "test_ssim": 0.898,
+  "total_min": 11.9
+}

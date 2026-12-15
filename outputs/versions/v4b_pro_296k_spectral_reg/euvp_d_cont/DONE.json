@@ -1,0 +1,13 @@
+{
+  "run": "euvp_d_cont",
+  "model": "seaslice_pro",
+  "dataset": "euvp_d",
+  "params": 295749,
+  "best_epoch": 35,
+  "best_val_psnr": 22.781,
+  "best_val_ssim": 0.9151,
+  "test_psnr": 22.923,
+  "test_ssim": 0.9144,
+  "test_mse": 501.164,
+  "total_min": 139.74
+}

@@ -1,0 +1,12 @@
+{
+  "run": "uieb_a3_simplified",
+  "model": "simplified",
+  "dataset": "uieb",
+  "params": 24450,
+  "best_epoch": 80,
+  "best_val_psnr": 22.708,
+  "best_val_ssim": 0.8988,
+  "test_psnr": 22.99,
+  "test_ssim": 0.9006,
+  "total_min": 12.75
+}

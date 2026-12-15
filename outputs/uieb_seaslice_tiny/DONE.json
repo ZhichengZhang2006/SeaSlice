@@ -1,0 +1,12 @@
+{
+  "run": "uieb_seaslice_tiny",
+  "model": "seaslice",
+  "dataset": "uieb",
+  "params": 24549,
+  "best_epoch": 140,
+  "best_val_psnr": 22.733,
+  "best_val_ssim": 0.8955,
+  "test_psnr": 22.846,
+  "test_ssim": 0.8997,
+  "total_min": 65.47
+}

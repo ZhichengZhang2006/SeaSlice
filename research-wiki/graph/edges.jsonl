@@ -1,0 +1,79 @@
+{"from": "idea:rank1-bilateral-physics", "to": "gap:G1", "type": "addresses_gap", "evidence": "idea rank1-bilateral-physics addresses gap", "added": "2026-12-06T08:49:16Z"}
+{"from": "idea:rank1-bilateral-physics", "to": "gap:G2", "type": "addresses_gap", "evidence": "idea rank1-bilateral-physics addresses gap", "added": "2026-12-06T08:49:16Z"}
+{"from": "idea:rank1-bilateral-physics", "to": "gap:G5", "type": "addresses_gap", "evidence": "idea rank1-bilateral-physics addresses gap", "added": "2026-12-06T08:49:16Z"}
+{"from": "idea:to-scan-1d", "to": "gap:G2", "type": "addresses_gap", "evidence": "idea to-scan-1d addresses gap", "added": "2026-12-06T08:49:16Z"}
+{"from": "idea:mixup-and-bigcrop", "to": "gap:G3", "type": "addresses_gap", "evidence": "idea mixup-and-bigcrop addresses gap", "added": "2026-12-06T08:49:16Z"}
+{"from": "idea:pro-spectral-spatial", "to": "gap:G1", "type": "addresses_gap", "evidence": "idea pro-spectral-spatial addresses gap", "added": "2026-12-06T08:49:17Z"}
+{"from": "idea:pro-spectral-spatial", "to": "gap:G3", "type": "addresses_gap", "evidence": "idea pro-spectral-spatial addresses gap", "added": "2026-12-06T08:49:17Z"}
+{"from": "idea:pro-spectral-spatial", "to": "gap:G4", "type": "addresses_gap", "evidence": "idea pro-spectral-spatial addresses gap", "added": "2026-12-06T08:49:17Z"}
+{"from": "idea:pro-spectral-spatial", "to": "gap:G5", "type": "addresses_gap", "evidence": "idea pro-spectral-spatial addresses gap", "added": "2026-12-06T08:49:17Z"}
+{"from": "idea:wavelet-hvi-mdta", "to": "gap:G1", "type": "addresses_gap", "evidence": "idea wavelet-hvi-mdta addresses gap", "added": "2026-12-06T08:49:17Z"}
+{"from": "idea:wavelet-hvi-mdta", "to": "gap:G3", "type": "addresses_gap", "evidence": "idea wavelet-hvi-mdta addresses gap", "added": "2026-12-06T08:49:17Z"}
+{"from": "idea:wavelet-hvi-mdta", "to": "gap:G4", "type": "addresses_gap", "evidence": "idea wavelet-hvi-mdta addresses gap", "added": "2026-12-06T08:49:17Z"}
+{"from": "idea:implicit-spectral-hyper", "to": "gap:G1", "type": "addresses_gap", "evidence": "idea implicit-spectral-hyper addresses gap", "added": "2026-12-06T08:49:17Z"}
+{"from": "idea:implicit-spectral-hyper", "to": "gap:G2", "type": "addresses_gap", "evidence": "idea implicit-spectral-hyper addresses gap", "added": "2026-12-06T08:49:17Z"}
+{"from": "idea:implicit-spectral-hyper", "to": "gap:G4", "type": "addresses_gap", "evidence": "idea implicit-spectral-hyper addresses gap", "added": "2026-12-06T08:49:17Z"}
+{"from": "idea:spatial-3dlut-strip", "to": "gap:G1", "type": "addresses_gap", "evidence": "idea spatial-3dlut-strip addresses gap", "added": "2026-12-06T08:49:17Z"}
+{"from": "idea:spatial-3dlut-strip", "to": "gap:G3", "type": "addresses_gap", "evidence": "idea spatial-3dlut-strip addresses gap", "added": "2026-12-06T08:49:17Z"}
+{"from": "idea:spatial-3dlut-strip", "to": "gap:G4", "type": "addresses_gap", "evidence": "idea spatial-3dlut-strip addresses gap", "added": "2026-12-06T08:49:18Z"}
+{"from": "idea:rank1-bilateral-physics", "to": "exp:exp-pilot-p1-p2", "type": "tested_by", "evidence": "exp exp-pilot-p1-p2 tests idea", "added": "2026-12-06T08:49:18Z"}
+{"from": "idea:rank1-bilateral-physics", "to": "exp:exp-v0-tiny-ablations", "type": "tested_by", "evidence": "exp exp-v0-tiny-ablations tests idea", "added": "2026-12-06T08:49:18Z"}
+{"from": "idea:rank1-bilateral-physics", "to": "exp:exp-speed-4k-1080p", "type": "tested_by", "evidence": "exp exp-speed-4k-1080p tests idea", "added": "2026-12-06T08:49:18Z"}
+{"from": "idea:mixup-and-bigcrop", "to": "exp:exp-v1-v3-iterations", "type": "tested_by", "evidence": "exp exp-v1-v3-iterations tests idea", "added": "2026-12-06T08:49:19Z"}
+{"from": "idea:pro-spectral-spatial", "to": "exp:exp-v4a-v4b-5datasets", "type": "tested_by", "evidence": "exp exp-v4a-v4b-5datasets tests idea", "added": "2026-12-06T08:49:19Z"}
+{"from": "idea:pro-spectral-spatial", "to": "exp:exp-v5-unrolled-ufo", "type": "tested_by", "evidence": "exp exp-v5-unrolled-ufo tests idea", "added": "2026-12-06T08:49:19Z"}
+{"from": "idea:wavelet-hvi-mdta", "to": "exp:exp-v6-wavelet-hvi", "type": "tested_by", "evidence": "exp exp-v6-wavelet-hvi tests idea", "added": "2026-12-06T08:49:20Z"}
+{"from": "idea:implicit-spectral-hyper", "to": "exp:exp-v7-implicit-spectral", "type": "tested_by", "evidence": "exp exp-v7-implicit-spectral tests idea", "added": "2026-12-06T08:49:20Z"}
+{"from": "idea:spatial-3dlut-strip", "to": "exp:exp-v8-neural-lut-strip", "type": "tested_by", "evidence": "exp exp-v8-neural-lut-strip tests idea", "added": "2026-12-06T08:49:21Z"}
+{"from": "claim:c1-lowfreq-rank1-physics", "to": "gap:G2", "type": "addresses_gap", "evidence": "claim c1-lowfreq-rank1-physics addresses gap", "added": "2026-12-06T08:49:21Z"}
+{"from": "claim:c2-tiny-21k-realtime-4k", "to": "gap:G1", "type": "addresses_gap", "evidence": "claim c2-tiny-21k-realtime-4k addresses gap", "added": "2026-12-06T08:49:21Z"}
+{"from": "claim:c2-tiny-21k-realtime-4k", "to": "gap:G5", "type": "addresses_gap", "evidence": "claim c2-tiny-21k-realtime-4k addresses gap", "added": "2026-12-06T08:49:21Z"}
+{"from": "claim:c3-toscan-improves-bilateral", "to": "gap:G2", "type": "addresses_gap", "evidence": "claim c3-toscan-improves-bilateral addresses gap", "added": "2026-12-06T08:49:22Z"}
+{"from": "claim:c4-pro-euvp-crossdomain", "to": "gap:G1", "type": "addresses_gap", "evidence": "claim c4-pro-euvp-crossdomain addresses gap", "added": "2026-12-06T08:49:22Z"}
+{"from": "claim:c4-pro-euvp-crossdomain", "to": "gap:G3", "type": "addresses_gap", "evidence": "claim c4-pro-euvp-crossdomain addresses gap", "added": "2026-12-06T08:49:22Z"}
+{"from": "claim:c5-9scalar-tta-generalization", "to": "gap:G3", "type": "addresses_gap", "evidence": "claim c5-9scalar-tta-generalization addresses gap", "added": "2026-12-06T08:49:22Z"}
+{"from": "claim:c6-gain-gate-ablation", "to": "gap:G2", "type": "addresses_gap", "evidence": "claim c6-gain-gate-ablation addresses gap", "added": "2026-12-06T08:49:23Z"}
+{"from": "claim:c7-pro-uieb-and-noref", "to": "gap:G3", "type": "addresses_gap", "evidence": "claim c7-pro-uieb-and-noref addresses gap", "added": "2026-12-06T08:49:23Z"}
+{"from": "claim:c7-pro-uieb-and-noref", "to": "gap:G4", "type": "addresses_gap", "evidence": "claim c7-pro-uieb-and-noref addresses gap", "added": "2026-12-06T08:49:23Z"}
+{"from": "claim:c8-v6-v8-surpass-v4b", "to": "gap:G3", "type": "addresses_gap", "evidence": "claim c8-v6-v8-surpass-v4b addresses gap", "added": "2026-12-06T08:49:23Z"}
+{"from": "claim:c8-v6-v8-surpass-v4b", "to": "gap:G4", "type": "addresses_gap", "evidence": "claim c8-v6-v8-surpass-v4b addresses gap", "added": "2026-12-06T08:49:23Z"}
+{"from": "claim:c9-pro-realtime-4k", "to": "gap:G5", "type": "addresses_gap", "evidence": "claim c9-pro-realtime-4k addresses gap", "added": "2026-12-06T08:49:24Z"}
+{"from": "claim:c10-v4-spectral-freq-selective", "to": "gap:G2", "type": "addresses_gap", "evidence": "claim c10-v4-spectral-freq-selective addresses gap", "added": "2026-12-06T08:49:24Z"}
+{"from": "claim:c11-v5-unrolled-multidataset", "to": "gap:G4", "type": "addresses_gap", "evidence": "claim c11-v5-unrolled-multidataset addresses gap", "added": "2026-12-06T08:49:24Z"}
+{"from": "claim:c11-v5-unrolled-multidataset", "to": "gap:G5", "type": "addresses_gap", "evidence": "claim c11-v5-unrolled-multidataset addresses gap", "added": "2026-12-06T08:49:24Z"}
+{"from": "claim:c12-beat-mambacue-80pct", "to": "gap:G1", "type": "addresses_gap", "evidence": "claim c12-beat-mambacue-80pct addresses gap", "added": "2026-12-06T08:49:25Z"}
+{"from": "claim:c12-beat-mambacue-80pct", "to": "gap:G4", "type": "addresses_gap", "evidence": "claim c12-beat-mambacue-80pct addresses gap", "added": "2026-12-06T08:49:25Z"}
+{"from": "exp:exp-pilot-p1-p2", "to": "claim:c1-lowfreq-rank1-physics", "type": "supports", "evidence": "P1 eliminates 75.4-93.6% MSE via 1/16 low-freq swap; P2 shows 99.02-99.05% rank-1 SVD energy", "added": "2026-12-06T08:49:25Z"}
+{"from": "exp:exp-v0-tiny-ablations", "to": "claim:c1-lowfreq-rank1-physics", "type": "supports", "evidence": "a4_none 23.205 beats unconstrained full_t 22.645 & affine 22.582", "added": "2026-12-06T08:49:26Z"}
+{"from": "exp:exp-v0-tiny-ablations", "to": "claim:c2-tiny-21k-realtime-4k", "type": "supports", "evidence": "uieb_a4_none 21.38K reaches 23.205 / 0.9037 (+3.92 dB vs TinyUNet, +4.33 dB vs ShallowUWnet)", "added": "2026-12-06T08:49:26Z"}
+{"from": "exp:exp-speed-4k-1080p", "to": "claim:c2-tiny-21k-realtime-4k", "type": "supports", "evidence": "speed_benchmark.json: SeaSlice-Tiny 1.81ms@256 fp32, 129.4 fps@1080p fp16, 30.4 fps@4K fp16", "added": "2026-12-06T08:49:26Z"}
+{"from": "exp:exp-v0-tiny-ablations", "to": "claim:c3-toscan-improves-bilateral", "type": "invalidates", "evidence": "All 1D TO-Scan runs (22.846-23.006) lose to pure 2D conv a4_none (23.205)", "added": "2026-12-06T08:49:26Z"}
+{"from": "exp:exp-v0-tiny-ablations", "to": "idea:to-scan-1d", "type": "invalidates", "evidence": "1D TO-Scan falsified cleanly on UIEB", "added": "2026-12-06T08:49:27Z"}
+{"from": "exp:exp-v1-v3-iterations", "to": "idea:mixup-and-bigcrop", "type": "invalidates", "evidence": "MixUp (v2 22.91) and 50% 256px crop (v1 23.24) degrade color/context", "added": "2026-12-06T08:49:27Z"}
+{"from": "exp:exp-v4a-v4b-5datasets", "to": "claim:c4-pro-euvp-crossdomain", "type": "supports", "evidence": "v4b wins 4/5 on EUVP-s (27.74/0.8876) & EUVP-d (22.93/0.9144), LSUI->EUVP-s zero-shot 27.751", "added": "2026-12-06T08:49:27Z"}
+{"from": "exp:exp-v4a-v4b-5datasets", "to": "claim:c5-9scalar-tta-generalization", "type": "supports", "evidence": "partial: v4b TTA helps EUVP-d (+0.036 dB) & CH60 NIQE (6.036->6.029), hurts UIEB/UFO/EUVP-s (-0.05~-0.10 dB)", "added": "2026-12-06T08:49:27Z"}
+{"from": "exp:exp-v8-neural-lut-strip", "to": "claim:c5-9scalar-tta-generalization", "type": "supports", "evidence": "partial: v8 TTA improves all 3 local no-ref sets (U45/CH60/EUVP_unpaired) NIQE & UCIQE", "added": "2026-12-06T08:49:28Z"}
+{"from": "exp:exp-v0-tiny-ablations", "to": "claim:c6-gain-gate-ablation", "type": "invalidates", "evidence": "a5_no_gate (24.54K TO-Scan, 22.943) beats TO-Scan baseline (22.846) and confounds comparison with a4_none (21.38K)", "added": "2026-12-06T08:49:28Z"}
+{"from": "exp:exp-v4a-v4b-5datasets", "to": "claim:c7-pro-uieb-and-noref", "type": "supports", "evidence": "partial: v4b best_ssim hits 24.529 on UIEB (best.pt 24.057) and wins U45 NIQE/UCIQE", "added": "2026-12-06T08:49:29Z"}
+{"from": "exp:exp-v6-wavelet-hvi", "to": "claim:c7-pro-uieb-and-noref", "type": "supports", "evidence": "partial: v6 sets U45 NIQE 4.0028, Ent 7.5649, UIQM 3.1661 (beats MambaCue 3/4)", "added": "2026-12-06T08:49:29Z"}
+{"from": "exp:exp-v8-neural-lut-strip", "to": "claim:c7-pro-uieb-and-noref", "type": "supports", "evidence": "partial: v8 reaches CH60 NIQE 5.2770, Ent 7.3432, U45 UCIQE 0.4195", "added": "2026-12-06T08:49:29Z"}
+{"from": "exp:exp-v6-wavelet-hvi", "to": "claim:c8-v6-v8-surpass-v4b", "type": "supports", "evidence": "partial: v6 beats v4b on U45 no-ref and zero-shot UIEB->LSUI, trails v4b on paired UIEB/UFO (80ep scratch)", "added": "2026-12-06T08:49:30Z"}
+{"from": "exp:exp-v8-neural-lut-strip", "to": "claim:c8-v6-v8-surpass-v4b", "type": "supports", "evidence": "partial: v8 beats v4b on CH60 NIQE & U45 UCIQE, trails on UIEB 23.886 vs 24.529; UFO/LSUI pending", "added": "2026-12-06T08:49:30Z"}
+{"from": "exp:exp-v7-implicit-spectral", "to": "claim:c8-v6-v8-surpass-v4b", "type": "invalidates", "evidence": "v7 trails both v4b and v6/v8 on UIEB (23.632) and UFO (27.565)", "added": "2026-12-06T08:49:30Z"}
+{"from": "exp:exp-v7-implicit-spectral", "to": "idea:implicit-spectral-hyper", "type": "invalidates", "evidence": "Weakest across paired UIEB/UFO, zero-shot LSUI/EUVP-s, and U45/CH60 no-ref", "added": "2026-12-06T08:49:30Z"}
+{"from": "exp:exp-speed-4k-1080p", "to": "claim:c9-pro-realtime-4k", "type": "invalidates", "evidence": "v4b runs 2.5 fps @1080p and OOMs at 4K; v5 runs 1.2 fps @1080p and OOMs at 4K", "added": "2026-12-06T08:49:31Z"}
+{"from": "exp:exp-v4a-v4b-5datasets", "to": "claim:c10-v4-spectral-freq-selective", "type": "invalidates", "evidence": "pro_model.py SpectralBlock shares 1x1 weights across frequencies (collapses linearly to 1x1 spatial)", "added": "2026-12-06T08:49:31Z"}
+{"from": "exp:exp-v5-unrolled-ufo", "to": "claim:c11-v5-unrolled-multidataset", "type": "supports", "evidence": "partial: single dataset UFO +0.0004 SSIM (27.859 PSNR) at 2x MACs (~15.1G FLOPs)", "added": "2026-12-06T08:49:31Z"}
+{"from": "exp:exp-v4a-v4b-5datasets", "to": "claim:c12-beat-mambacue-80pct", "type": "invalidates", "evidence": "scorecard.json verifies 15 WIN / 1 TIE / 14 LOSS (50.0% overall, 57.7% ex-UIQM)", "added": "2026-12-06T08:49:31Z"}
+{"from": "idea:omni-wavelet-lut", "to": "gap:G1", "type": "addresses_gap", "evidence": "idea omni-wavelet-lut addresses gap", "added": "2026-12-07T06:23:30Z"}
+{"from": "idea:omni-wavelet-lut", "to": "gap:G3", "type": "addresses_gap", "evidence": "idea omni-wavelet-lut addresses gap", "added": "2026-12-07T06:23:30Z"}
+{"from": "idea:recurrent-unshuffle", "to": "gap:G1", "type": "addresses_gap", "evidence": "idea recurrent-unshuffle addresses gap", "added": "2026-12-07T06:23:30Z"}
+{"from": "idea:recurrent-unshuffle", "to": "gap:G4", "type": "addresses_gap", "evidence": "idea recurrent-unshuffle addresses gap", "added": "2026-12-07T06:23:30Z"}
+{"from": "idea:recurrent-unshuffle", "to": "gap:G5", "type": "addresses_gap", "evidence": "idea recurrent-unshuffle addresses gap", "added": "2026-12-07T06:23:30Z"}
+{"from": "idea:omni-wavelet-lut", "to": "exp:exp-v9-omni-uieb", "type": "tested_by", "evidence": "exp exp-v9-omni-uieb tests idea", "added": "2026-12-07T06:23:31Z"}
+{"from": "idea:recurrent-unshuffle", "to": "exp:exp-v10-recurrent-uieb", "type": "tested_by", "evidence": "exp exp-v10-recurrent-uieb tests idea", "added": "2026-12-07T06:23:31Z"}
+{"from": "exp:exp-v9-omni-uieb", "to": "claim:c7-pro-uieb-and-noref", "type": "supports", "evidence": "All-time project NIQE records on U45 (3.9761), CH60 (5.2133), EUVP_unp (4.1976)", "added": "2026-12-07T06:23:31Z"}
+{"from": "exp:exp-v9-omni-uieb", "to": "claim:c5-9scalar-tta-generalization", "type": "supports", "evidence": "9-scalar TTA improves CH60 NIQE (5.2234->5.2133) & UCIQE across all 3 no-ref sets", "added": "2026-12-07T06:23:32Z"}
+{"from": "exp:exp-v10-recurrent-uieb", "to": "claim:c7-pro-uieb-and-noref", "type": "supports", "evidence": "All-time UIEB PSNR 24.6175 (best==best_ssim), MSE 381.32, U45 Ent 7.5879, CH60 Ent 7.3570", "added": "2026-12-07T06:23:32Z"}
+{"from": "exp:exp-v10-recurrent-uieb", "to": "claim:c5-9scalar-tta-generalization", "type": "supports", "evidence": "9-scalar TTA reduces NIQE on all 3 no-ref sets (U45/CH60/EUVP_unpaired)", "added": "2026-12-07T06:23:32Z"}
+{"from": "exp:exp-v10-recurrent-uieb", "to": "claim:c8-v6-v8-surpass-v4b", "type": "supports", "evidence": "partial: v10 UIEB 24.6175 / MSE 381.32 beats v4b (24.06 best.pt / 24.53 best_ssim); UFO/LSUI/EUVP running", "added": "2026-12-07T06:23:32Z"}

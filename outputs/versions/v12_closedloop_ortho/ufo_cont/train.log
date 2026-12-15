@@ -1,0 +1,11 @@
+=== Run: ufo_cont | model=v12_closedloop_ortho | ds=ufo | params=292.97K | train=1200 val=300 | epochs=80 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/80] loss=0.1477 l1=0.0281 lr=4.00e-04 dt=88.2s | val_PSNR=27.72 val_SSIM=0.8747 phys=26.66 | best=27.72@1
+[Ep 010/80] loss=0.1535 l1=0.0300 lr=9.80e-04 dt=69.6s | val_PSNR=27.75 val_SSIM=0.8745 phys=26.67 | best=27.75@10
+[Ep 020/80] loss=0.1497 l1=0.0288 lr=8.85e-04 dt=57.0s | val_PSNR=27.79 val_SSIM=0.8755 phys=26.75 | best=27.79@20
+[Ep 030/80] loss=0.1467 l1=0.0280 lr=7.26e-04 dt=55.9s | val_PSNR=27.87 val_SSIM=0.8763 phys=26.85 | best=27.87@30
+[Ep 040/80] loss=0.1442 l1=0.0273 lr=5.31e-04 dt=55.3s | val_PSNR=27.92 val_SSIM=0.8773 phys=26.93 | best=27.92@40
+[Ep 050/80] loss=0.1408 l1=0.0263 lr=3.31e-04 dt=55.7s | val_PSNR=27.95 val_SSIM=0.8778 phys=26.96 | best=27.95@50
+[Ep 060/80] loss=0.1390 l1=0.0258 lr=1.58e-04 dt=55.7s | val_PSNR=27.98 val_SSIM=0.8784 phys=27.00 | best=27.98@60
+[Ep 070/80] loss=0.1381 l1=0.0255 lr=4.20e-05 dt=57.0s | val_PSNR=28.02 val_SSIM=0.8787 phys=27.04 | best=28.02@70
+[Ep 080/80] loss=0.1376 l1=0.0253 lr=1.00e-06 dt=56.2s | val_PSNR=28.02 val_SSIM=0.8787 phys=27.04 | best=28.02@70
+=== DONE ufo_cont: test_PSNR=28.00 test_SSIM=0.8779 test_MSE=125.59 (79.5 min) ===

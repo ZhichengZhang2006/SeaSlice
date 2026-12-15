@@ -1,0 +1,13 @@
+{
+  "run": "lsui",
+  "model": "v13_fast_closedloop_ortho",
+  "dataset": "lsui",
+  "params": 296674,
+  "best_epoch": 120,
+  "best_val_psnr": 29.994,
+  "best_val_ssim": 0.9256,
+  "test_psnr": 30.045,
+  "test_ssim": 0.9274,
+  "test_mse": 137.462,
+  "total_min": 346.27
+}

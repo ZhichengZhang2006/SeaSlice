@@ -1,0 +1,21 @@
+=== Run: ufo | model=v13_fast_closedloop_ortho | ds=ufo | params=296.67K | train=1200 val=300 | epochs=180 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/180] loss=0.1441 l1=0.0467 lr=4.20e-04 dt=85.1s | val_PSNR=22.70 val_SSIM=0.8188 phys=21.56 | best=22.70@1
+[Ep 010/180] loss=0.1121 l1=0.0354 lr=1.50e-03 dt=48.7s | val_PSNR=26.31 val_SSIM=0.8572 phys=25.36 | best=26.31@10
+[Ep 020/180] loss=0.1031 l1=0.0321 lr=1.47e-03 dt=48.0s | val_PSNR=26.94 val_SSIM=0.8668 phys=25.83 | best=26.94@20
+[Ep 030/180] loss=0.0994 l1=0.0305 lr=1.43e-03 dt=47.6s | val_PSNR=27.19 val_SSIM=0.8703 phys=26.00 | best=27.19@30
+[Ep 040/180] loss=0.0957 l1=0.0291 lr=1.36e-03 dt=48.7s | val_PSNR=27.31 val_SSIM=0.8721 phys=26.14 | best=27.31@40
+[Ep 050/180] loss=0.0929 l1=0.0278 lr=1.27e-03 dt=49.2s | val_PSNR=27.40 val_SSIM=0.8734 phys=26.23 | best=27.40@50
+[Ep 060/180] loss=0.0901 l1=0.0265 lr=1.16e-03 dt=45.7s | val_PSNR=27.51 val_SSIM=0.8746 phys=26.35 | best=27.51@60
+[Ep 070/180] loss=0.0878 l1=0.0257 lr=1.05e-03 dt=47.8s | val_PSNR=27.65 val_SSIM=0.8755 phys=26.48 | best=27.65@70
+[Ep 080/180] loss=0.0849 l1=0.0245 lr=9.17e-04 dt=47.8s | val_PSNR=27.70 val_SSIM=0.8762 phys=26.54 | best=27.70@80
+[Ep 090/180] loss=0.0821 l1=0.0233 lr=7.84e-04 dt=50.3s | val_PSNR=27.72 val_SSIM=0.8765 phys=26.60 | best=27.72@90
+[Ep 100/180] loss=0.0810 l1=0.0226 lr=6.50e-04 dt=49.0s | val_PSNR=27.76 val_SSIM=0.8769 phys=26.66 | best=27.76@100
+[Ep 110/180] loss=0.0791 l1=0.0219 lr=5.19e-04 dt=48.8s | val_PSNR=27.79 val_SSIM=0.8774 phys=26.71 | best=27.79@110
+[Ep 120/180] loss=0.0777 l1=0.0213 lr=3.95e-04 dt=49.0s | val_PSNR=27.81 val_SSIM=0.8777 phys=26.73 | best=27.81@120
+[Ep 130/180] loss=0.0768 l1=0.0210 lr=2.83e-04 dt=49.6s | val_PSNR=27.83 val_SSIM=0.8781 phys=26.76 | best=27.83@130
+[Ep 140/180] loss=0.0756 l1=0.0205 lr=1.86e-04 dt=46.8s | val_PSNR=27.86 val_SSIM=0.8782 phys=26.79 | best=27.86@140
+[Ep 150/180] loss=0.0751 l1=0.0202 lr=1.07e-04 dt=46.9s | val_PSNR=27.86 val_SSIM=0.8783 phys=26.80 | best=27.86@150
+[Ep 160/180] loss=0.0743 l1=0.0199 lr=4.88e-05 dt=47.6s | val_PSNR=27.85 val_SSIM=0.8784 phys=26.81 | best=27.86@150
+[Ep 170/180] loss=0.0744 l1=0.0199 lr=1.30e-05 dt=48.0s | val_PSNR=27.86 val_SSIM=0.8784 phys=26.82 | best=27.86@170
+[Ep 180/180] loss=0.0743 l1=0.0199 lr=1.00e-06 dt=52.5s | val_PSNR=27.86 val_SSIM=0.8785 phys=26.82 | best=27.86@180
+=== DONE ufo: test_PSNR=27.63 test_SSIM=0.8776 test_MSE=142.41 (144.4 min) ===

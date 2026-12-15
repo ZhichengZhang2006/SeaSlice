@@ -1,0 +1,13 @@
+{
+  "run": "uieb",
+  "model": "v8_neural_lut_strip",
+  "dataset": "uieb",
+  "params": 285081,
+  "best_epoch": 60,
+  "best_val_psnr": 23.315,
+  "best_val_ssim": 0.9054,
+  "test_psnr": 23.886,
+  "test_ssim": 0.9158,
+  "test_mse": 445.254,
+  "total_min": 44.5
+}

@@ -1,0 +1,8 @@
+path: C:\Users\Zhingcheng Zhang\Desktop\SeaSlice\outputs\versions\v13b_fast_closedloop_ortho\downstream\duo_data\original
+train: images/train
+val: images/val
+names:
+  0: holothurian
+  1: echinus
+  2: scallop
+  3: starfish

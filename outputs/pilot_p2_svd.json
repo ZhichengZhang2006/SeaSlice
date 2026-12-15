@@ -1,0 +1,16 @@
+{
+  "uieb": {
+    "n_images": 89,
+    "sigma1_over_sum_mean": 0.9066,
+    "sigma1_over_sum_std": 0.0397,
+    "energy_rank1_sq_mean": 0.9905,
+    "energy_rank1_sq_std": 0.0095
+  },
+  "lsui": {
+    "n_images": 428,
+    "sigma1_over_sum_mean": 0.9053,
+    "sigma1_over_sum_std": 0.0417,
+    "energy_rank1_sq_mean": 0.9902,
+    "energy_rank1_sq_std": 0.0105
+  }
+}

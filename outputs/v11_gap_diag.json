@@ -1,0 +1,32 @@
+{
+  "v4b": {
+    "j_phys": 21.4852,
+    "j_base": 21.4416,
+    "j_out": 23.1532,
+    "j_out_drop_opt": 21.4272,
+    "j_out_plus_dc": 26.2376,
+    "j_out_plus_12dof": 29.6235
+  },
+  "v10": {
+    "j_phys": 20.0441,
+    "j_base": 19.1974,
+    "j_out": 23.8956,
+    "j_out_drop_opt": 19.4045,
+    "j_out_plus_dc": 26.8009,
+    "j_out_plus_12dof": 29.5525
+  },
+  "v11_orthophys": {
+    "j_phys": 21.1279,
+    "j_base": 21.9127,
+    "j_out": 22.3902,
+    "j_out_drop_opt": 22.3833,
+    "j_out_plus_dc": 25.7063,
+    "j_out_plus_12dof": 29.311
+  },
+  "v11_oracle_9scalar_25": {
+    "n": 25,
+    "base_psnr": 21.8707,
+    "oracle_9scalar_psnr": 27.2225,
+    "gain_db": 5.3518
+  }
+}

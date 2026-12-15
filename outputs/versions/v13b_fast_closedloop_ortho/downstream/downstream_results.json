@@ -1,0 +1,247 @@
+{
+  "ckpt": "C:\\Users\\Zhingcheng Zhang\\Desktop\\SeaSlice\\outputs\\versions\\v13b_fast_closedloop_ortho\\uieb\\best.pt",
+  "model": "v13_fast_closedloop_ortho",
+  "params": 296674,
+  "total_min": 128.57,
+  "canny_sift": {
+    "native": {
+      "datasets": {
+        "U45": {
+          "n": 45,
+          "canny": {
+            "original_edge_pixels": 2847.89,
+            "v13b_edge_pixels": 7408.82,
+            "edge_pixels_gain_pct": 160.15,
+            "original_edge_density_pct": 4.346,
+            "v13b_edge_density_pct": 11.305
+          },
+          "sift": {
+            "original_keypoints": 330.64,
+            "v13b_keypoints": 729.11,
+            "delta": 398.47,
+            "gain_pct": 120.51
+          }
+        },
+        "CH60": {
+          "n": 60,
+          "canny": {
+            "original_edge_pixels": 13296.15,
+            "v13b_edge_pixels": 33130.1,
+            "edge_pixels_gain_pct": 149.17,
+            "original_edge_density_pct": 1.645,
+            "v13b_edge_density_pct": 4.04
+          },
+          "sift": {
+            "original_keypoints": 1813.35,
+            "v13b_keypoints": 3780.52,
+            "delta": 1967.17,
+            "gain_pct": 108.48
+          }
+        },
+        "EUVP": {
+          "n": 330,
+          "canny": {
+            "original_edge_pixels": 4114.79,
+            "v13b_edge_pixels": 13072.16,
+            "edge_pixels_gain_pct": 217.69,
+            "original_edge_density_pct": 4.781,
+            "v13b_edge_density_pct": 8.22
+          },
+          "sift": {
+            "original_keypoints": 568.61,
+            "v13b_keypoints": 1532.22,
+            "delta": 963.6,
+            "gain_pct": 169.47
+          }
+        }
+      },
+      "summary": {
+        "unweighted_3dataset_mean": {
+          "canny_edge_density_orig_pct": 3.591,
+          "canny_edge_density_v13b_pct": 7.855,
+          "sift_kps_orig": 904.2,
+          "sift_kps_v13b": 2013.95,
+          "sift_gain_pct": 122.73
+        },
+        "pooled_all_images": {
+          "n": 435,
+          "canny_edge_pixels_orig": 5250.13,
+          "canny_edge_pixels_v13b": 15252.91,
+          "canny_edge_pixels_gain_pct": 190.52,
+          "sift_kps_orig": 715.68,
+          "sift_kps_v13b": 1759.25,
+          "sift_gain_pct": 145.81
+        }
+      }
+    },
+    "256x256": {
+      "datasets": {
+        "U45": {
+          "n": 45,
+          "canny": {
+            "original_edge_pixels": 2847.89,
+            "v13b_edge_pixels": 7408.82,
+            "edge_pixels_gain_pct": 160.15,
+            "original_edge_density_pct": 4.346,
+            "v13b_edge_density_pct": 11.305
+          },
+          "sift": {
+            "original_keypoints": 330.64,
+            "v13b_keypoints": 729.11,
+            "delta": 398.47,
+            "gain_pct": 120.51
+          }
+        },
+        "CH60": {
+          "n": 60,
+          "canny": {
+            "original_edge_pixels": 1870.92,
+            "v13b_edge_pixels": 5105.17,
+            "edge_pixels_gain_pct": 172.87,
+            "original_edge_density_pct": 2.855,
+            "v13b_edge_density_pct": 7.79
+          },
+          "sift": {
+            "original_keypoints": 201.25,
+            "v13b_keypoints": 477.33,
+            "delta": 276.08,
+            "gain_pct": 137.18
+          }
+        },
+        "EUVP": {
+          "n": 330,
+          "canny": {
+            "original_edge_pixels": 3485.45,
+            "v13b_edge_pixels": 6350.31,
+            "edge_pixels_gain_pct": 82.19,
+            "original_edge_density_pct": 5.318,
+            "v13b_edge_density_pct": 9.69
+          },
+          "sift": {
+            "original_keypoints": 479.21,
+            "v13b_keypoints": 805.6,
+            "delta": 326.39,
+            "gain_pct": 68.11
+          }
+        }
+      },
+      "summary": {
+        "unweighted_3dataset_mean": {
+          "canny_edge_density_orig_pct": 4.173,
+          "canny_edge_density_v13b_pct": 9.595,
+          "sift_kps_orig": 337.03,
+          "sift_kps_v13b": 670.68,
+          "sift_gain_pct": 99.0
+        },
+        "pooled_all_images": {
+          "n": 435,
+          "canny_edge_pixels_orig": 3196.8,
+          "canny_edge_pixels_v13b": 6288.06,
+          "canny_edge_pixels_gain_pct": 96.7,
+          "sift_kps_orig": 425.5,
+          "sift_kps_v13b": 752.41,
+          "sift_gain_pct": 76.83
+        }
+      }
+    }
+  },
+  "duo_detection": {
+    "protocol": {
+      "detector": "yolov5su.pt",
+      "train_images": 320,
+      "test_images": 80,
+      "epochs": 300,
+      "batch_size": 16,
+      "imgsz": 640,
+      "seed": 42,
+      "classes": {
+        "0": "holothurian",
+        "1": "echinus",
+        "2": "scallop",
+        "3": "starfish"
+      },
+      "class_box_counts": {
+        "train": {
+          "holothurian": 330,
+          "echinus": 2090,
+          "scallop": 68,
+          "starfish": 636
+        },
+        "val": {
+          "holothurian": 74,
+          "echinus": 375,
+          "scallop": 35,
+          "starfish": 154
+        }
+      },
+      "zero_hash_overlap": true
+    },
+    "original": {
+      "method": "original",
+      "best_pt": "C:\\Users\\Zhingcheng Zhang\\Desktop\\SeaSlice\\outputs\\versions\\v13b_fast_closedloop_ortho\\downstream\\yolo_runs\\duo_original_yolov5s\\weights\\best.pt",
+      "epochs": 300,
+      "batch": 16,
+      "imgsz": 640,
+      "train_min": 22.63,
+      "precision": 0.8388,
+      "recall": 0.6797,
+      "map50": 0.752,
+      "map50_95": 0.5464,
+      "per_class": {
+        "holothurian": {
+          "ap50": 0.748,
+          "ap50_95": 0.515
+        },
+        "echinus": {
+          "ap50": 0.9032,
+          "ap50_95": 0.7083
+        },
+        "scallop": {
+          "ap50": 0.4803,
+          "ap50_95": 0.3188
+        },
+        "starfish": {
+          "ap50": 0.8765,
+          "ap50_95": 0.6435
+        }
+      }
+    },
+    "v13b_uieb": {
+      "method": "v13b_uieb",
+      "best_pt": "C:\\Users\\Zhingcheng Zhang\\Desktop\\SeaSlice\\outputs\\versions\\v13b_fast_closedloop_ortho\\downstream\\yolo_runs\\duo_v13b_uieb_yolov5s\\weights\\best.pt",
+      "epochs": 300,
+      "batch": 16,
+      "imgsz": 640,
+      "train_min": 37.94,
+      "precision": 0.8073,
+      "recall": 0.5861,
+      "map50": 0.6775,
+      "map50_95": 0.5179,
+      "per_class": {
+        "holothurian": {
+          "ap50": 0.6511,
+          "ap50_95": 0.483
+        },
+        "echinus": {
+          "ap50": 0.9006,
+          "ap50_95": 0.7148
+        },
+        "scallop": {
+          "ap50": 0.2961,
+          "ap50_95": 0.2181
+        },
+        "starfish": {
+          "ap50": 0.8622,
+          "ap50_95": 0.6555
+        }
+      }
+    },
+    "delta_v13b_minus_orig": {
+      "precision": -0.0315,
+      "recall": -0.0936,
+      "map50": -0.0745,
+      "map50_95": -0.0285
+    }
+  },
+  "sanity_warnings": []
+}

@@ -1,0 +1,67 @@
+{
+  "ckpt": "outputs\\versions\\v7_implicit_spectral_hyper\\uieb\\best.pt",
+  "model_args": {
+    "model": "v7_implicit_spectral_hyper",
+    "dataset": "uieb",
+    "c": 32,
+    "c_ref": 32,
+    "n_steps": 1,
+    "grid_size": 16,
+    "grid_depth": 8,
+    "scan_mode": "none",
+    "no_residual": false,
+    "no_gain_gate": false,
+    "use_vgg": true,
+    "vgg_half": true,
+    "warmup_epochs": 5,
+    "drop_path": 0.08,
+    "weight_decay": 0.0003,
+    "mixup_prob": 0.0,
+    "epochs": 80,
+    "batch_size": 10,
+    "val_bs": 16,
+    "grad_accum": 1,
+    "lr": 0.002,
+    "size": 256,
+    "aug_size": 288,
+    "eval_size": 256,
+    "gpu_aug": true,
+    "amp_dtype": "bf16",
+    "resume": null,
+    "val_every": 10,
+    "patience": 0,
+    "seed": 42,
+    "num_workers": 0,
+    "no_cache": false,
+    "out_dir": "outputs\\versions\\v7_implicit_spectral_hyper\\uieb"
+  },
+  "tta": true,
+  "eval_size": 0,
+  "paired": {},
+  "unpaired": {
+    "u45": {
+      "n": 45,
+      "uiqm": 3.1374,
+      "uciqe": 0.4159,
+      "entropy": 7.5468,
+      "niqe": 4.0755,
+      "tta_ms_per_img": 564.4
+    },
+    "ch60": {
+      "n": 60,
+      "uiqm": 2.146,
+      "uciqe": 0.3825,
+      "entropy": 7.3414,
+      "niqe": 5.35,
+      "tta_ms_per_img": 164.04
+    },
+    "euvp_unpaired": {
+      "n": 330,
+      "uiqm": 2.7932,
+      "uciqe": 0.3789,
+      "entropy": 7.2909,
+      "niqe": 4.2624,
+      "tta_ms_per_img": 167.94
+    }
+  }
+}

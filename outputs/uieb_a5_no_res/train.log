@@ -1,0 +1,23 @@
+=== Run: uieb_a5_no_res | model=seaslice | ds=uieb | params=24.55K | train=712 val=89 | epochs=200 ===
+[Ep 001/200] loss=0.1801 l1=0.1102 lr=2.00e-03 dt=17.1s | val_PSNR=18.08 val_SSIM=0.7728 | best=18.08@1
+[Ep 010/200] loss=0.1180 l1=0.0789 lr=1.99e-03 dt=4.3s | val_PSNR=19.54 val_SSIM=0.8347 | best=19.54@10
+[Ep 020/200] loss=0.1026 l1=0.0698 lr=1.95e-03 dt=4.2s | val_PSNR=21.29 val_SSIM=0.8778 | best=21.29@20
+[Ep 030/200] loss=0.1033 l1=0.0705 lr=1.89e-03 dt=4.5s | val_PSNR=21.95 val_SSIM=0.8884 | best=21.95@30
+[Ep 040/200] loss=0.0957 l1=0.0653 lr=1.81e-03 dt=4.3s | val_PSNR=22.20 val_SSIM=0.8920 | best=22.20@40
+[Ep 050/200] loss=0.0889 l1=0.0609 lr=1.71e-03 dt=4.2s | val_PSNR=22.37 val_SSIM=0.8940 | best=22.37@50
+[Ep 060/200] loss=0.0848 l1=0.0579 lr=1.59e-03 dt=4.3s | val_PSNR=22.40 val_SSIM=0.8946 | best=22.40@60
+[Ep 070/200] loss=0.0837 l1=0.0570 lr=1.46e-03 dt=4.4s | val_PSNR=22.50 val_SSIM=0.8960 | best=22.50@70
+[Ep 080/200] loss=0.0795 l1=0.0537 lr=1.31e-03 dt=4.2s | val_PSNR=22.47 val_SSIM=0.8959 | best=22.50@70
+[Ep 090/200] loss=0.0774 l1=0.0523 lr=1.16e-03 dt=4.9s | val_PSNR=22.45 val_SSIM=0.8951 | best=22.50@70
+[Ep 100/200] loss=0.0763 l1=0.0516 lr=1.00e-03 dt=4.2s | val_PSNR=22.38 val_SSIM=0.8940 | best=22.50@70
+[Ep 110/200] loss=0.0729 l1=0.0492 lr=8.49e-04 dt=4.2s | val_PSNR=22.35 val_SSIM=0.8931 | best=22.50@70
+[Ep 120/200] loss=0.0717 l1=0.0482 lr=6.98e-04 dt=4.4s | val_PSNR=22.32 val_SSIM=0.8919 | best=22.50@70
+[Ep 130/200] loss=0.0699 l1=0.0468 lr=5.53e-04 dt=4.2s | val_PSNR=22.27 val_SSIM=0.8914 | best=22.50@70
+[Ep 140/200] loss=0.0696 l1=0.0468 lr=4.20e-04 dt=4.2s | val_PSNR=22.24 val_SSIM=0.8910 | best=22.50@70
+[Ep 150/200] loss=0.0670 l1=0.0446 lr=3.01e-04 dt=4.2s | val_PSNR=22.20 val_SSIM=0.8904 | best=22.50@70
+[Ep 160/200] loss=0.0665 l1=0.0443 lr=2.00e-04 dt=5.2s | val_PSNR=22.16 val_SSIM=0.8896 | best=22.50@70
+[Ep 170/200] loss=0.0657 l1=0.0437 lr=1.18e-04 dt=4.2s | val_PSNR=22.16 val_SSIM=0.8896 | best=22.50@70
+[Ep 180/200] loss=0.0648 l1=0.0430 lr=5.87e-05 dt=5.0s | val_PSNR=22.15 val_SSIM=0.8891 | best=22.50@70
+[Ep 190/200] loss=0.0645 l1=0.0428 lr=2.23e-05 dt=4.2s | val_PSNR=22.13 val_SSIM=0.8889 | best=22.50@70
+[Ep 200/200] loss=0.0642 l1=0.0426 lr=1.00e-05 dt=4.1s | val_PSNR=22.12 val_SSIM=0.8887 | best=22.50@70
+=== DONE uieb_a5_no_res: test_PSNR=22.90 test_SSIM=0.8979 (11.8 min) ===

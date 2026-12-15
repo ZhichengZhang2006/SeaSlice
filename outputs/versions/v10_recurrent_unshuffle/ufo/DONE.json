@@ -1,0 +1,13 @@
+{
+  "run": "ufo",
+  "model": "v10_recurrent_unshuffle",
+  "dataset": "ufo",
+  "params": 290270,
+  "best_epoch": 110,
+  "best_val_psnr": 27.888,
+  "best_val_ssim": 0.8764,
+  "test_psnr": 27.718,
+  "test_ssim": 0.8757,
+  "test_mse": 129.988,
+  "total_min": 122.42
+}

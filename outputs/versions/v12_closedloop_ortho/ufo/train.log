@@ -1,0 +1,8 @@
+=== Run: ufo | model=v12_closedloop_ortho | ds=ufo | params=292.97K | train=1200 val=300 | epochs=140 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/140] loss=0.2290 l1=0.0502 lr=4.20e-04 dt=90.3s | val_PSNR=22.81 val_SSIM=0.8192 phys=21.80 | best=22.81@1
+[Ep 010/140] loss=0.1851 l1=0.0388 lr=1.49e-03 dt=60.4s | val_PSNR=26.47 val_SSIM=0.8569 phys=25.54 | best=26.47@10
+[Ep 020/140] loss=0.1736 l1=0.0359 lr=1.45e-03 dt=59.4s | val_PSNR=27.02 val_SSIM=0.8667 phys=25.99 | best=27.02@20
+[Ep 030/140] loss=0.1669 l1=0.0340 lr=1.38e-03 dt=59.1s | val_PSNR=27.33 val_SSIM=0.8701 phys=26.23 | best=27.33@30
+[Ep 040/140] loss=0.1638 l1=0.0329 lr=1.26e-03 dt=59.8s | val_PSNR=27.47 val_SSIM=0.8716 phys=26.36 | best=27.47@40
+[Ep 050/140] loss=0.1582 l1=0.0313 lr=1.13e-03 dt=59.3s | val_PSNR=27.60 val_SSIM=0.8734 phys=26.50 | best=27.60@50
+[Ep 060/140] loss=0.1540 l1=0.0301 lr=9.65e-04 dt=59.5s | val_PSNR=27.71 val_SSIM=0.8746 phys=26.63 | best=27.71@60

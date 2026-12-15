@@ -1,0 +1,13 @@
+{
+  "run": "ufo",
+  "model": "v13_fast_closedloop_ortho",
+  "dataset": "ufo",
+  "params": 296674,
+  "best_epoch": 180,
+  "best_val_psnr": 27.865,
+  "best_val_ssim": 0.8785,
+  "test_psnr": 27.627,
+  "test_ssim": 0.8776,
+  "test_mse": 142.411,
+  "total_min": 144.41
+}

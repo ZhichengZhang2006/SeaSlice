@@ -1,0 +1,4 @@
+=== Run: lsui | model=v7_implicit_spectral_hyper | ds=lsui | params=259.10K | train=3423 val=428 | epochs=50 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/50] loss=0.2126 l1=0.0786 lr=5.60e-04 dt=170.2s | val_PSNR=20.24 val_SSIM=0.8267 phys=18.82 | best=20.24@1
+[Ep 010/50] loss=0.1411 l1=0.0515 lr=1.94e-03 dt=143.6s | val_PSNR=25.09 val_SSIM=0.8978 phys=22.21 | best=25.09@10
+[Ep 020/50] loss=0.1185 l1=0.0413 lr=1.50e-03 dt=140.2s | val_PSNR=26.79 val_SSIM=0.9099 phys=23.05 | best=26.79@20

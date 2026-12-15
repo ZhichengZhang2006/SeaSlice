@@ -1,0 +1,39 @@
+# Research Wiki Log
+
+_Append-only timeline._
+- `2026-12-06T08:47:16Z` Wiki initialized
+- `2026-12-06T08:49:16Z` upsert_idea: added idea:rank1-bilateral-physics [stage=piloted outcome=positive]
+- `2026-12-06T08:49:16Z` upsert_idea: added idea:to-scan-1d [stage=archived outcome=negative]
+- `2026-12-06T08:49:16Z` upsert_idea: added idea:mixup-and-bigcrop [stage=archived outcome=negative]
+- `2026-12-06T08:49:17Z` upsert_idea: added idea:pro-spectral-spatial [stage=piloted outcome=mixed]
+- `2026-12-06T08:49:17Z` upsert_idea: added idea:wavelet-hvi-mdta [stage=active outcome=pending]
+- `2026-12-06T08:49:17Z` upsert_idea: added idea:implicit-spectral-hyper [stage=active outcome=pending]
+- `2026-12-06T08:49:18Z` upsert_idea: added idea:spatial-3dlut-strip [stage=active outcome=pending]
+- `2026-12-06T08:49:18Z` add_experiment: added exp:exp-pilot-p1-p2 [verdict=yes confidence=high]
+- `2026-12-06T08:49:18Z` add_experiment: added exp:exp-v0-tiny-ablations [verdict=yes confidence=medium]
+- `2026-12-06T08:49:18Z` add_experiment: added exp:exp-speed-4k-1080p [verdict=partial confidence=high]
+- `2026-12-06T08:49:19Z` add_experiment: added exp:exp-v1-v3-iterations [verdict=no confidence=high]
+- `2026-12-06T08:49:19Z` add_experiment: added exp:exp-v4a-v4b-5datasets [verdict=partial confidence=medium]
+- `2026-12-06T08:49:19Z` add_experiment: added exp:exp-v5-unrolled-ufo [verdict=partial confidence=low]
+- `2026-12-06T08:49:20Z` add_experiment: added exp:exp-v6-wavelet-hvi [verdict=partial confidence=medium]
+- `2026-12-06T08:49:20Z` add_experiment: added exp:exp-v7-implicit-spectral [verdict=no confidence=medium]
+- `2026-12-06T08:49:21Z` add_experiment: added exp:exp-v8-neural-lut-strip [verdict=partial confidence=medium]
+- `2026-12-06T08:49:21Z` add_claim: added claim:c1-lowfreq-rank1-physics [status=drafted] prov=outputs/pilot_p1_lowfreq.json, outputs/pilot_p2_svd.json, outputs/uieb_a4_none/DONE.json
+- `2026-12-06T08:49:21Z` add_claim: added claim:c2-tiny-21k-realtime-4k [status=drafted] prov=outputs/uieb_a4_none/DONE.json, outputs/speed_benchmark.json
+- `2026-12-06T08:49:22Z` add_claim: added claim:c3-toscan-improves-bilateral [status=refuted] prov=outputs/uieb_a4_none/DONE.json, outputs/uieb_seaslice_tiny/DONE.json
+- `2026-12-06T08:49:22Z` add_claim: added claim:c4-pro-euvp-crossdomain [status=drafted] prov=outputs/versions/v4b_pro_296k_spectral_reg/eval_256.json, eval_tta.json
+- `2026-12-06T08:49:22Z` add_claim: added claim:c5-9scalar-tta-generalization [status=drafted] prov=outputs/versions/v4b_pro_296k_spectral_reg/eval_tta.json, v8_neural_lut_strip/uieb/eval_unpaired_tta.json
+- `2026-12-06T08:49:23Z` add_claim: added claim:c6-gain-gate-ablation [status=unproven] prov=outputs/uieb_a5_no_gate/DONE.json, outputs/uieb_seaslice_tiny/DONE.json
+- `2026-12-06T08:49:23Z` add_claim: added claim:c7-pro-uieb-and-noref [status=drafted] prov=outputs/versions/v4b_pro_296k_spectral_reg/eval_256.json, v6_wavelet_hvi/uieb/eval_full.json, v8_neural_lut_strip/uieb/eval_full.json
+- `2026-12-06T08:49:23Z` add_claim: added claim:c8-v6-v8-surpass-v4b [status=unproven] prov=outputs/versions/v6_wavelet_hvi, v7_implicit_spectral_hyper, v8_neural_lut_strip
+- `2026-12-06T08:49:24Z` add_claim: added claim:c9-pro-realtime-4k [status=refuted] prov=outputs/speed_benchmark.json
+- `2026-12-06T08:49:24Z` add_claim: added claim:c10-v4-spectral-freq-selective [status=refuted] prov=seaslice/pro_model.py
+- `2026-12-06T08:49:25Z` add_claim: added claim:c11-v5-unrolled-multidataset [status=unproven] prov=outputs/versions/v5_pro_298k_unrolled/ufo/eval_256.json, outputs/speed_benchmark.json
+- `2026-12-06T08:49:25Z` add_claim: added claim:c12-beat-mambacue-80pct [status=refuted] prov=outputs/versions/v4b_pro_296k_spectral_reg/scorecard.json
+- `2026-12-07T06:23:30Z` upsert_idea: added idea:omni-wavelet-lut [stage=piloted outcome=positive]
+- `2026-12-07T06:23:30Z` upsert_idea: added idea:recurrent-unshuffle [stage=active outcome=positive]
+- `2026-12-07T06:23:30Z` add_experiment: updated exp:exp-v0-tiny-ablations [verdict=yes confidence=high]
+- `2026-12-07T06:23:31Z` add_experiment: updated exp:exp-speed-4k-1080p [verdict=partial confidence=high]
+- `2026-12-07T06:23:31Z` add_experiment: updated exp:exp-v6-wavelet-hvi [verdict=partial confidence=medium]
+- `2026-12-07T06:23:31Z` add_experiment: added exp:exp-v9-omni-uieb [verdict=partial confidence=medium]
+- `2026-12-07T06:23:31Z` add_experiment: added exp:exp-v10-recurrent-uieb [verdict=yes confidence=medium]

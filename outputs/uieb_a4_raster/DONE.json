@@ -1,0 +1,12 @@
+{
+  "run": "uieb_a4_raster",
+  "model": "seaslice",
+  "dataset": "uieb",
+  "params": 24549,
+  "best_epoch": 110,
+  "best_val_psnr": 22.679,
+  "best_val_ssim": 0.8995,
+  "test_psnr": 22.924,
+  "test_ssim": 0.9003,
+  "total_min": 12.01
+}

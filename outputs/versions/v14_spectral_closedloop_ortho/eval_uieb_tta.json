@@ -1,0 +1,122 @@
+{
+  "ckpt": "outputs\\versions\\v14_spectral_closedloop_ortho\\uieb\\best.pt",
+  "model_args": {
+    "model": "v14_spectral_closedloop_ortho",
+    "dataset": "uieb",
+    "samples_per_domain": 1200,
+    "c": 32,
+    "c_ref": 32,
+    "n_steps": 1,
+    "grid_size": 16,
+    "grid_depth": 8,
+    "scan_mode": "none",
+    "no_residual": false,
+    "no_gain_gate": false,
+    "use_vgg": true,
+    "vgg_half": false,
+    "warmup_epochs": 5,
+    "drop_path": 0.08,
+    "weight_decay": 0.0003,
+    "mixup_prob": 0.0,
+    "epochs": 120,
+    "batch_size": 8,
+    "val_bs": 16,
+    "grad_accum": 1,
+    "lr": 0.0015,
+    "size": 256,
+    "aug_size": 256,
+    "eval_size": 256,
+    "gpu_aug": true,
+    "amp_dtype": "bf16",
+    "resume": null,
+    "auto_resume": true,
+    "save_ckpt_every": 5,
+    "val_every": 5,
+    "patience": 0,
+    "seed": 42,
+    "num_workers": 0,
+    "no_cache": false,
+    "out_dir": "outputs\\versions\\v14_spectral_closedloop_ortho\\uieb"
+  },
+  "tta": true,
+  "tta_mode": "stage1",
+  "eval_size": 256,
+  "paired": {
+    "uieb": {
+      "n": 89,
+      "psnr": 24.1805,
+      "ssim": 0.918,
+      "mse": 438.402,
+      "uiqm": 2.8159,
+      "uciqe": 0.4125,
+      "lpips": 0.0984,
+      "tta_ms_per_img": 166.91
+    },
+    "lsui": {
+      "n": 428,
+      "psnr": 22.2239,
+      "ssim": 0.8544,
+      "mse": 684.685,
+      "uiqm": 2.8467,
+      "uciqe": 0.4044,
+      "lpips": 0.2079,
+      "tta_ms_per_img": 36.7
+    },
+    "ufo": {
+      "n": 120,
+      "psnr": 19.2198,
+      "ssim": 0.7641,
+      "mse": 995.029,
+      "uiqm": 2.7897,
+      "uciqe": 0.4345,
+      "lpips": 0.2705,
+      "tta_ms_per_img": 59.56
+    },
+    "euvp_s": {
+      "n": 219,
+      "psnr": 19.5081,
+      "ssim": 0.7799,
+      "mse": 952.737,
+      "uiqm": 2.8945,
+      "uciqe": 0.4303,
+      "lpips": 0.3117,
+      "tta_ms_per_img": 58.83
+    },
+    "euvp_d": {
+      "n": 555,
+      "psnr": 17.912,
+      "ssim": 0.8338,
+      "mse": 1283.662,
+      "uiqm": 2.6354,
+      "uciqe": 0.3895,
+      "lpips": 0.2911,
+      "tta_ms_per_img": 59.95
+    }
+  },
+  "unpaired": {
+    "u45": {
+      "n": 45,
+      "uiqm": 3.0032,
+      "uciqe": 0.425,
+      "entropy": 7.5455,
+      "niqe": 3.9757,
+      "tta_ms_per_img": 60.75
+    },
+    "ch60": {
+      "n": 60,
+      "uiqm": 2.0408,
+      "uciqe": 0.4043,
+      "entropy": 7.3049,
+      "niqe": 5.3307,
+      "tta_ms_per_img": 59.19
+    },
+    "euvp_unpaired": {
+      "n": 330,
+      "uiqm": 2.6844,
+      "uciqe": 0.3917,
+      "entropy": 7.3077,
+      "niqe": 4.1282,
+      "tta_ms_per_img": 59.82
+    }
+  }
+}

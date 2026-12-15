@@ -1,0 +1,42 @@
+{
+  "uieb": {
+    "n": 89,
+    "psnr": 23.9475,
+    "ssim": 0.9107,
+    "mse": 475.577,
+    "uiqm": 2.6922,
+    "uciqe": 0.4056,
+    "lpips": 0.1236,
+    "ckpt": "C:\\Users\\Zhingcheng Zhang\\Desktop\\SeaSlice\\outputs\\versions\\v4b_pro_296k_spectral_reg\\uieb\\best_ssim.pt"
+  },
+  "euvp_s": {
+    "n": 219,
+    "psnr": 26.8362,
+    "ssim": 0.8564,
+    "mse": 162.069,
+    "uiqm": 2.921,
+    "uciqe": 0.4025,
+    "lpips": 0.1669,
+    "ckpt": "C:\\Users\\Zhingcheng Zhang\\Desktop\\SeaSlice\\outputs\\versions\\v4b_pro_296k_spectral_reg\\euvp_s\\best.pt"
+  },
+  "lsui": {
+    "n": 428,
+    "psnr": 29.6525,
+    "ssim": 0.9159,
+    "mse": 129.687,
+    "uiqm": 2.8016,
+    "uciqe": 0.3907,
+    "lpips": 0.1024,
+    "ckpt": "C:\\Users\\Zhingcheng Zhang\\Desktop\\SeaSlice\\outputs\\versions\\v4b_pro_296k_spectral_reg\\lsui_cont\\best.pt"
+  },
+  "euvp_d": {
+    "n": 555,
+    "psnr": 22.9233,
+    "ssim": 0.9144,
+    "mse": 501.164,
+    "uiqm": 3.1158,
+    "uciqe": 0.3444,
+    "lpips": 0.2333,
+    "ckpt": "C:\\Users\\Zhingcheng Zhang\\Desktop\\SeaSlice\\outputs\\versions\\v4b_pro_296k_spectral_reg\\euvp_d_cont\\best.pt"
+  }
+}

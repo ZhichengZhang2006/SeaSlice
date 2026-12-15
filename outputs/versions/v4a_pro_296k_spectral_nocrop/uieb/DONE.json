@@ -1,0 +1,13 @@
+{
+  "run": "pro_uieb",
+  "model": "seaslice_pro",
+  "dataset": "uieb",
+  "params": 295749,
+  "best_epoch": 70,
+  "best_val_psnr": 23.647,
+  "best_val_ssim": 0.9104,
+  "test_psnr": 24.172,
+  "test_ssim": 0.9195,
+  "test_mse": 425.3,
+  "total_min": 94.01
+}

@@ -1,0 +1,19 @@
+=== Run: lsui | model=v13_fast_closedloop_ortho | ds=lsui | params=296.67K | train=3423 val=428 | epochs=160 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/160] loss=0.1950 l1=0.0771 lr=4.20e-04 dt=176.6s | val_PSNR=20.72 val_SSIM=0.8381 phys=20.02 | best=20.72@1
+[Ep 010/160] loss=0.1103 l1=0.0420 lr=1.50e-03 dt=140.0s | val_PSNR=26.53 val_SSIM=0.9083 phys=24.74 | best=26.53@10
+[Ep 020/160] loss=0.0994 l1=0.0375 lr=1.47e-03 dt=130.8s | val_PSNR=27.71 val_SSIM=0.9146 phys=25.45 | best=27.71@20
+[Ep 030/160] loss=0.0933 l1=0.0349 lr=1.41e-03 dt=129.2s | val_PSNR=28.17 val_SSIM=0.9179 phys=25.93 | best=28.17@30
+[Ep 040/160] loss=0.0869 l1=0.0321 lr=1.32e-03 dt=130.5s | val_PSNR=28.62 val_SSIM=0.9201 phys=26.42 | best=28.62@40
+[Ep 050/160] loss=0.0823 l1=0.0301 lr=1.21e-03 dt=131.4s | val_PSNR=28.89 val_SSIM=0.9220 phys=26.70 | best=28.89@50
+[Ep 060/160] loss=0.0795 l1=0.0290 lr=1.08e-03 dt=131.3s | val_PSNR=29.13 val_SSIM=0.9231 phys=26.92 | best=29.13@60
+[Ep 070/160] loss=0.0752 l1=0.0270 lr=9.38e-04 dt=130.5s | val_PSNR=29.39 val_SSIM=0.9243 phys=27.20 | best=29.39@70
+[Ep 080/160] loss=0.0712 l1=0.0252 lr=7.88e-04 dt=130.6s | val_PSNR=29.57 val_SSIM=0.9247 phys=27.36 | best=29.57@80
+[Ep 090/160] loss=0.0676 l1=0.0234 lr=6.37e-04 dt=129.5s | val_PSNR=29.79 val_SSIM=0.9251 phys=27.47 | best=29.79@90
+[Ep 100/160] loss=0.0645 l1=0.0220 lr=4.90e-04 dt=139.0s | val_PSNR=29.84 val_SSIM=0.9253 phys=27.60 | best=29.84@100
+[Ep 110/160] loss=0.0616 l1=0.0205 lr=3.54e-04 dt=139.3s | val_PSNR=29.93 val_SSIM=0.9256 phys=27.65 | best=29.93@110
+[Ep 120/160] loss=0.0587 l1=0.0192 lr=2.34e-04 dt=140.9s | val_PSNR=29.99 val_SSIM=0.9256 phys=27.73 | best=29.99@120
+[Ep 130/160] loss=0.0571 l1=0.0184 lr=1.35e-04 dt=138.0s | val_PSNR=29.93 val_SSIM=0.9256 phys=27.71 | best=29.99@120
+[Ep 140/160] loss=0.0554 l1=0.0176 lr=6.17e-05 dt=134.8s | val_PSNR=29.97 val_SSIM=0.9255 phys=27.73 | best=29.99@120
+[Ep 150/160] loss=0.0549 l1=0.0173 lr=1.63e-05 dt=134.8s | val_PSNR=29.95 val_SSIM=0.9255 phys=27.72 | best=29.99@120
+[Ep 160/160] loss=0.0544 l1=0.0170 lr=1.00e-06 dt=154.2s | val_PSNR=29.96 val_SSIM=0.9256 phys=27.72 | best=29.99@120
+=== DONE lsui: test_PSNR=30.05 test_SSIM=0.9274 test_MSE=137.46 (346.3 min) ===

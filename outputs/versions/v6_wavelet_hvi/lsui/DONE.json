@@ -1,0 +1,13 @@
+{
+  "run": "lsui",
+  "model": "v6_wavelet_hvi",
+  "dataset": "lsui",
+  "params": 290920,
+  "best_epoch": 50,
+  "best_val_psnr": 29.337,
+  "best_val_ssim": 0.9234,
+  "test_psnr": 29.334,
+  "test_ssim": 0.9249,
+  "test_mse": 130.774,
+  "total_min": 108.21
+}

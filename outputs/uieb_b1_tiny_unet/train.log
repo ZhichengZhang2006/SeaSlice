@@ -1,0 +1,23 @@
+=== Run: uieb_b1_tiny_unet | model=tiny_unet | ds=uieb | params=33.06K | train=712 val=89 | epochs=200 ===
+[Ep 001/200] loss=0.1481 l1=0.1086 lr=2.00e-03 dt=21.1s | val_PSNR=18.12 val_SSIM=0.7857 | best=18.12@1
+[Ep 010/200] loss=0.1270 l1=0.0984 lr=1.99e-03 dt=6.1s | val_PSNR=18.49 val_SSIM=0.8248 | best=18.49@10
+[Ep 020/200] loss=0.1179 l1=0.0920 lr=1.95e-03 dt=6.1s | val_PSNR=18.61 val_SSIM=0.8436 | best=18.61@20
+[Ep 030/200] loss=0.1126 l1=0.0886 lr=1.89e-03 dt=5.8s | val_PSNR=18.87 val_SSIM=0.8547 | best=18.87@30
+[Ep 040/200] loss=0.1103 l1=0.0869 lr=1.81e-03 dt=5.6s | val_PSNR=19.03 val_SSIM=0.8588 | best=19.03@40
+[Ep 050/200] loss=0.1080 l1=0.0854 lr=1.71e-03 dt=5.4s | val_PSNR=19.11 val_SSIM=0.8606 | best=19.11@50
+[Ep 060/200] loss=0.1068 l1=0.0844 lr=1.59e-03 dt=5.4s | val_PSNR=19.22 val_SSIM=0.8622 | best=19.22@60
+[Ep 070/200] loss=0.1051 l1=0.0833 lr=1.46e-03 dt=5.6s | val_PSNR=19.25 val_SSIM=0.8628 | best=19.25@70
+[Ep 080/200] loss=0.1040 l1=0.0824 lr=1.31e-03 dt=5.6s | val_PSNR=19.29 val_SSIM=0.8629 | best=19.29@80
+[Ep 090/200] loss=0.1019 l1=0.0807 lr=1.16e-03 dt=5.5s | val_PSNR=19.29 val_SSIM=0.8627 | best=19.29@90
+[Ep 100/200] loss=0.1009 l1=0.0798 lr=1.00e-03 dt=5.5s | val_PSNR=19.32 val_SSIM=0.8632 | best=19.32@100
+[Ep 110/200] loss=0.1003 l1=0.0793 lr=8.49e-04 dt=5.5s | val_PSNR=19.31 val_SSIM=0.8625 | best=19.32@100
+[Ep 120/200] loss=0.0982 l1=0.0778 lr=6.98e-04 dt=5.6s | val_PSNR=19.31 val_SSIM=0.8618 | best=19.32@100
+[Ep 130/200] loss=0.0973 l1=0.0770 lr=5.53e-04 dt=5.4s | val_PSNR=19.28 val_SSIM=0.8608 | best=19.32@100
+[Ep 140/200] loss=0.0965 l1=0.0764 lr=4.20e-04 dt=5.5s | val_PSNR=19.26 val_SSIM=0.8602 | best=19.32@100
+[Ep 150/200] loss=0.0955 l1=0.0756 lr=3.01e-04 dt=6.0s | val_PSNR=19.25 val_SSIM=0.8597 | best=19.32@100
+[Ep 160/200] loss=0.0952 l1=0.0753 lr=2.00e-04 dt=6.1s | val_PSNR=19.24 val_SSIM=0.8593 | best=19.32@100
+[Ep 170/200] loss=0.0947 l1=0.0748 lr=1.18e-04 dt=5.8s | val_PSNR=19.23 val_SSIM=0.8588 | best=19.32@100
+[Ep 180/200] loss=0.0945 l1=0.0747 lr=5.87e-05 dt=5.5s | val_PSNR=19.23 val_SSIM=0.8584 | best=19.32@100
+[Ep 190/200] loss=0.0940 l1=0.0744 lr=2.23e-05 dt=5.5s | val_PSNR=19.21 val_SSIM=0.8579 | best=19.32@100
+[Ep 200/200] loss=0.0941 l1=0.0743 lr=1.00e-05 dt=5.5s | val_PSNR=19.22 val_SSIM=0.8580 | best=19.32@100
+=== DONE uieb_b1_tiny_unet: test_PSNR=19.29 test_SSIM=0.8669 (14.4 min) ===

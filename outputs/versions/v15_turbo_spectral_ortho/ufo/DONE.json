@@ -1,0 +1,13 @@
+{
+  "run": "ufo",
+  "model": "v15_turbo_spectral_ortho",
+  "dataset": "ufo",
+  "params": 287474,
+  "best_epoch": 155,
+  "best_val_psnr": 27.715,
+  "best_val_ssim": 0.8762,
+  "test_psnr": 27.466,
+  "test_ssim": 0.8745,
+  "test_mse": 142.555,
+  "total_min": 72.49
+}

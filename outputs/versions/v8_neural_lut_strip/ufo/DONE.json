@@ -1,0 +1,13 @@
+{
+  "run": "ufo",
+  "model": "v8_neural_lut_strip",
+  "dataset": "ufo",
+  "params": 285081,
+  "best_epoch": 80,
+  "best_val_psnr": 27.885,
+  "best_val_ssim": 0.8777,
+  "test_psnr": 27.794,
+  "test_ssim": 0.8758,
+  "test_mse": 140.164,
+  "total_min": 74.84
+}

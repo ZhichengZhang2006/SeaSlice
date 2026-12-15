@@ -1,0 +1,98 @@
+[
+  {
+    "dataset": "uieb",
+    "n_images": 89,
+    "factors": {
+      "8": {
+        "psnr_raw": 16.92,
+        "psnr_swap_low": 30.74,
+        "psnr_swap_high": 17.46,
+        "mse_removed_pct": 92.8
+      },
+      "16": {
+        "psnr_raw": 16.92,
+        "psnr_swap_low": 28.45,
+        "psnr_swap_high": 17.72,
+        "mse_removed_pct": 89.2
+      },
+      "32": {
+        "psnr_raw": 16.92,
+        "psnr_swap_low": 26.51,
+        "psnr_swap_high": 18.07,
+        "mse_removed_pct": 84.1
+      }
+    }
+  },
+  {
+    "dataset": "lsui",
+    "n_images": 428,
+    "factors": {
+      "8": {
+        "psnr_raw": 17.7,
+        "psnr_swap_low": 30.13,
+        "psnr_swap_high": 18.47,
+        "mse_removed_pct": 87.1
+      },
+      "16": {
+        "psnr_raw": 17.7,
+        "psnr_swap_low": 28.61,
+        "psnr_swap_high": 18.61,
+        "mse_removed_pct": 85.1
+      },
+      "32": {
+        "psnr_raw": 17.7,
+        "psnr_swap_low": 27.31,
+        "psnr_swap_high": 18.79,
+        "mse_removed_pct": 82.6
+      }
+    }
+  },
+  {
+    "dataset": "euvp_d",
+    "n_images": 555,
+    "factors": {
+      "8": {
+        "psnr_raw": 15.82,
+        "psnr_swap_low": 31.96,
+        "psnr_swap_high": 16.08,
+        "mse_removed_pct": 96.8
+      },
+      "16": {
+        "psnr_raw": 15.82,
+        "psnr_swap_low": 28.7,
+        "psnr_swap_high": 16.31,
+        "mse_removed_pct": 93.6
+      },
+      "32": {
+        "psnr_raw": 15.82,
+        "psnr_swap_low": 26.37,
+        "psnr_swap_high": 16.61,
+        "mse_removed_pct": 89.3
+      }
+    }
+  },
+  {
+    "dataset": "ufo",
+    "n_images": 120,
+    "factors": {
+      "8": {
+        "psnr_raw": 20.41,
+        "psnr_swap_low": 28.07,
+        "psnr_swap_high": 21.66,
+        "mse_removed_pct": 77.5
+      },
+      "16": {
+        "psnr_raw": 20.41,
+        "psnr_swap_low": 27.59,
+        "psnr_swap_high": 21.82,
+        "mse_removed_pct": 75.4
+      },
+      "32": {
+        "psnr_raw": 20.41,
+        "psnr_swap_low": 27.11,
+        "psnr_swap_high": 22.01,
+        "mse_removed_pct": 73.2
+      }
+    }
+  }
+]

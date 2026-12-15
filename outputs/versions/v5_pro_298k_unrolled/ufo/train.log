@@ -1,0 +1,4 @@
+=== Run: ufo | model=seaslice_pro | ds=ufo | params=297.96K | train=1200 val=300 | epochs=60 ===
+[Ep 001/60] loss=0.1276 l1=0.0276 lr=2.40e-04 dt=116.1s | val_PSNR=26.84 val_SSIM=0.8736 phys=26.05 | best=26.84@1
+[Ep 005/60] loss=0.1280 l1=0.0279 lr=5.98e-04 dt=96.7s | val_PSNR=28.05 val_SSIM=0.8809 phys=26.00 | best=28.05@5
+[Ep 010/60] loss=0.1266 l1=0.0274 lr=5.78e-04 dt=94.6s | val_PSNR=28.07 val_SSIM=0.8814 phys=25.95 | best=28.07@10

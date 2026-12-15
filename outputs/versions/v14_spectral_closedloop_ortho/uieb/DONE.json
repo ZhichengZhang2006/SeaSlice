@@ -1,0 +1,13 @@
+{
+  "run": "uieb",
+  "model": "v14_spectral_closedloop_ortho",
+  "dataset": "uieb",
+  "params": 286304,
+  "best_epoch": 55,
+  "best_val_psnr": 23.886,
+  "best_val_ssim": 0.9153,
+  "test_psnr": 24.294,
+  "test_ssim": 0.9195,
+  "test_mse": 431.919,
+  "total_min": 48.13
+}

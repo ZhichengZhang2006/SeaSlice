@@ -1,0 +1,10 @@
+{
+  "n": 120,
+  "psnr": 27.8586,
+  "ssim": 0.8798,
+  "mse": 129.5,
+  "uiqm": 2.8186,
+  "uciqe": 0.4157,
+  "lpips": 0.1116,
+  "ckpt": "outputs\\versions\\v5_pro_298k_unrolled\\ufo\\best.pt"
+}

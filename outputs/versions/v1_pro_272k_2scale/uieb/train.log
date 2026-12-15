@@ -1,0 +1,20 @@
+=== Run: pro_uieb | model=seaslice_pro | ds=uieb | params=272.28K | train=712 val=89 | epochs=300 ===
+[Ep 001/300] loss=0.2326 l1=0.1138 lr=4.20e-04 dt=67.4s | val_PSNR=17.98 val_SSIM=0.7694 | best=17.98@1
+[Ep 010/300] loss=0.1512 l1=0.0753 lr=1.50e-03 dt=26.0s | val_PSNR=19.64 val_SSIM=0.8351 | best=19.64@10
+[Ep 020/300] loss=0.1408 l1=0.0693 lr=1.49e-03 dt=24.0s | val_PSNR=22.12 val_SSIM=0.8881 | best=22.12@20
+[Ep 030/300] loss=0.1357 l1=0.0669 lr=1.47e-03 dt=23.8s | val_PSNR=22.57 val_SSIM=0.8989 | best=22.57@30
+[Ep 040/300] loss=0.1320 l1=0.0645 lr=1.45e-03 dt=25.5s | val_PSNR=22.83 val_SSIM=0.9016 | best=22.83@40
+[Ep 050/300] loss=0.1243 l1=0.0599 lr=1.42e-03 dt=27.1s | val_PSNR=23.00 val_SSIM=0.9047 | best=23.00@50
+[Ep 060/300] loss=0.1196 l1=0.0569 lr=1.38e-03 dt=29.3s | val_PSNR=23.12 val_SSIM=0.9058 | best=23.12@60
+[Ep 070/300] loss=0.1170 l1=0.0555 lr=1.33e-03 dt=29.2s | val_PSNR=23.17 val_SSIM=0.9055 | best=23.17@70
+[Ep 080/300] loss=0.1116 l1=0.0522 lr=1.27e-03 dt=27.8s | val_PSNR=23.19 val_SSIM=0.9060 | best=23.19@80
+[Ep 090/300] loss=0.1097 l1=0.0508 lr=1.21e-03 dt=26.0s | val_PSNR=23.24 val_SSIM=0.9062 | best=23.24@90
+[Ep 100/300] loss=0.1043 l1=0.0477 lr=1.15e-03 dt=38.7s | val_PSNR=23.12 val_SSIM=0.9043 | best=23.24@90
+[Ep 110/300] loss=0.1030 l1=0.0467 lr=1.08e-03 dt=27.6s | val_PSNR=23.08 val_SSIM=0.9033 | best=23.24@90
+[Ep 120/300] loss=0.0960 l1=0.0424 lr=1.00e-03 dt=27.2s | val_PSNR=23.01 val_SSIM=0.9019 | best=23.24@90
+[Ep 130/300] loss=0.0912 l1=0.0398 lr=9.28e-04 dt=26.5s | val_PSNR=22.83 val_SSIM=0.9010 | best=23.24@90
+[Ep 140/300] loss=0.0903 l1=0.0392 lr=8.50e-04 dt=26.9s | val_PSNR=22.78 val_SSIM=0.8996 | best=23.24@90
+[Ep 150/300] loss=0.0854 l1=0.0360 lr=7.70e-04 dt=27.3s | val_PSNR=22.69 val_SSIM=0.8997 | best=23.24@90
+[Ep 160/300] loss=0.0814 l1=0.0339 lr=6.91e-04 dt=29.6s | val_PSNR=22.67 val_SSIM=0.8988 | best=23.24@90
+[Ep 170/300] loss=0.0770 l1=0.0313 lr=6.12e-04 dt=31.1s | val_PSNR=22.73 val_SSIM=0.8989 | best=23.24@90
+[Ep 180/300] loss=0.0758 l1=0.0306 lr=5.34e-04 dt=30.8s | val_PSNR=22.71 val_SSIM=0.8993 | best=23.24@90

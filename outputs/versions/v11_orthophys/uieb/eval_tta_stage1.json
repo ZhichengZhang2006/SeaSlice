@@ -1,0 +1,115 @@
+{
+  "ckpt": "outputs\\versions\\v11_orthophys\\uieb\\best.pt",
+  "model_args": {
+    "model": "v11_orthophys",
+    "dataset": "uieb",
+    "samples_per_domain": 1200,
+    "c": 32,
+    "c_ref": 32,
+    "n_steps": 1,
+    "grid_size": 16,
+    "grid_depth": 8,
+    "scan_mode": "none",
+    "no_residual": false,
+    "no_gain_gate": false,
+    "use_vgg": true,
+    "vgg_half": false,
+    "warmup_epochs": 5,
+    "drop_path": 0.08,
+    "weight_decay": 0.0003,
+    "mixup_prob": 0.0,
+    "epochs": 140,
+    "batch_size": 8,
+    "val_bs": 16,
+    "grad_accum": 1,
+    "lr": 0.0015,
+    "size": 256,
+    "aug_size": 288,
+    "eval_size": 256,
+    "gpu_aug": true,
+    "amp_dtype": "bf16",
+    "resume": null,
+    "val_every": 10,
+    "patience": 0,
+    "seed": 42,
+    "num_workers": 0,
+    "no_cache": false,
+    "out_dir": "outputs\\versions\\v11_orthophys\\uieb"
+  },
+  "tta": true,
+  "tta_mode": "stage1",
+  "eval_size": 256,
+  "paired": {
+    "uieb": {
+      "n": 89,
+      "psnr": 22.793,
+      "ssim": 0.8989,
+      "mse": 521.793,
+      "uiqm": 2.8491,
+      "uciqe": 0.4147,
+      "tta_ms_per_img": 130.93
+    },
+    "lsui": {
+      "n": 428,
+      "psnr": 21.1004,
+      "ssim": 0.8397,
+      "mse": 794.84,
+      "uiqm": 2.8888,
+      "uciqe": 0.4056,
+      "tta_ms_per_img": 35.33
+    },
+    "ufo": {
+      "n": 120,
+      "psnr": 19.4044,
+      "ssim": 0.7656,
+      "mse": 953.882,
+      "uiqm": 2.7551,
+      "uciqe": 0.4322,
+      "tta_ms_per_img": 35.43
+    },
+    "euvp_s": {
+      "n": 219,
+      "psnr": 19.6113,
+      "ssim": 0.7754,
+      "mse": 860.317,
+      "uiqm": 2.8415,
+      "uciqe": 0.431,
+      "tta_ms_per_img": 35.25
+    },
+    "euvp_d": {
+      "n": 555,
+      "psnr": 17.847,
+      "ssim": 0.8253,
+      "mse": 1328.686,
+      "uiqm": 2.6294,
+      "uciqe": 0.3954,
+      "tta_ms_per_img": 37.81
+    }
+  },
+  "unpaired": {
+    "u45": {
+      "n": 45,
+      "uiqm": 2.882,
+      "uciqe": 0.4331,
+      "entropy": 7.5232,
+      "niqe": 4.144,
+      "tta_ms_per_img": 43.41
+    },
+    "ch60": {
+      "n": 60,
+      "uiqm": 2.0932,
+      "uciqe": 0.4026,
+      "entropy": 7.2433,
+      "niqe": 5.4375,
+      "tta_ms_per_img": 46.01
+    },
+    "euvp_unpaired": {
+      "n": 330,
+      "uiqm": 2.734,
+      "uciqe": 0.3821,
+      "entropy": 7.2659,
+      "niqe": 4.2872,
+      "tta_ms_per_img": 34.69
+    }
+  }
+}

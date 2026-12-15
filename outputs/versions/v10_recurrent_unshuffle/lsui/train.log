@@ -1,0 +1,4 @@
+=== Run: lsui | model=v10_recurrent_unshuffle | ds=lsui | params=290.27K | train=3423 val=428 | epochs=100 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/100] loss=0.2526 l1=0.0770 lr=4.20e-04 dt=229.8s | val_PSNR=20.81 val_SSIM=0.8376 phys=18.26 | best=20.81@1
+[Ep 010/100] loss=0.1851 l1=0.0542 lr=1.49e-03 dt=211.1s | val_PSNR=24.65 val_SSIM=0.8924 phys=20.34 | best=24.65@10
+[Ep 020/100] loss=0.1482 l1=0.0422 lr=1.41e-03 dt=218.3s | val_PSNR=26.71 val_SSIM=0.9066 phys=20.87 | best=26.71@20

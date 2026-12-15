@@ -1,0 +1,2 @@
+=== Run: all5 | model=v9_omni_wavelet_lut | ds=all5 | params=294.41K | train=6000 val=1590 | epochs=60 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/60] loss=0.2088 l1=0.0707 lr=5.60e-04 dt=248.8s | val_PSNR=21.58 val_SSIM=0.8491 phys=20.17 | best=21.58@1

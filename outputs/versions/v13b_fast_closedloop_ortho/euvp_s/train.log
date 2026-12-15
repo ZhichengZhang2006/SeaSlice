@@ -1,0 +1,41 @@
+=== Run: euvp_s | model=v13_fast_closedloop_ortho | ds=euvp_s | params=296.67K | train=1748 val=218 | epochs=120 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/120] loss=0.1367 l1=0.0447 lr=4.20e-04 dt=111.3s | val_PSNR=22.91 val_SSIM=0.8142 phys=21.76 | best=22.91@1
+[Ep 010/120] loss=0.1008 l1=0.0322 lr=1.49e-03 dt=69.0s | val_PSNR=26.44 val_SSIM=0.8639 phys=25.32 | best=26.44@10
+[Ep 020/120] loss=0.0933 l1=0.0296 lr=1.44e-03 dt=67.1s | val_PSNR=26.85 val_SSIM=0.8726 phys=25.63 | best=26.85@20
+[Ep 030/120] loss=0.0889 l1=0.0279 lr=1.33e-03 dt=67.0s | val_PSNR=27.04 val_SSIM=0.8753 phys=25.80 | best=27.04@30
+[Ep 040/120] loss=0.0856 l1=0.0264 lr=1.18e-03 dt=67.2s | val_PSNR=27.21 val_SSIM=0.8768 phys=25.94 | best=27.21@40
+[Ep 050/120] loss=0.0828 l1=0.0251 lr=1.00e-03 dt=66.9s | val_PSNR=27.28 val_SSIM=0.8779 phys=26.04 | best=27.28@50
+[Ep 060/120] loss=0.0794 l1=0.0236 lr=8.02e-04 dt=67.0s | val_PSNR=27.38 val_SSIM=0.8791 phys=26.11 | best=27.38@60
+[Ep 070/120] loss=0.0759 l1=0.0222 lr=5.98e-04 dt=66.9s | val_PSNR=27.44 val_SSIM=0.8796 phys=26.19 | best=27.44@70
+[Ep 080/120] loss=0.0738 l1=0.0212 lr=4.06e-04 dt=72.0s | val_PSNR=27.43 val_SSIM=0.8799 phys=26.20 | best=27.44@70
+=== Run: euvp_s | model=v13_fast_closedloop_ortho | ds=euvp_s | params=296.67K | train=1748 val=218 | epochs=120 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/120] loss=0.1367 l1=0.0447 lr=4.20e-04 dt=97.6s | val_PSNR=22.91 val_SSIM=0.8142 phys=21.76 | best=22.91@1
+=== Run: euvp_s | model=v13_fast_closedloop_ortho | ds=euvp_s | params=296.67K | train=1748 val=218 | epochs=120 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/120] loss=0.1367 l1=0.0447 lr=4.20e-04 dt=111.8s | val_PSNR=22.91 val_SSIM=0.8142 phys=21.76 | best=22.91@1
+[Ep 010/120] loss=0.1003 l1=0.0320 lr=1.49e-03 dt=73.0s | val_PSNR=26.45 val_SSIM=0.8639 phys=25.31 | best=26.45@10
+[Ep 020/120] loss=0.0927 l1=0.0294 lr=1.44e-03 dt=67.6s | val_PSNR=26.85 val_SSIM=0.8726 phys=25.64 | best=26.85@20
+[Ep 030/120] loss=0.0882 l1=0.0275 lr=1.33e-03 dt=114.3s | val_PSNR=27.08 val_SSIM=0.8753 phys=25.79 | best=27.08@30
+[Ep 040/120] loss=0.0858 l1=0.0265 lr=1.18e-03 dt=88.4s | val_PSNR=27.25 val_SSIM=0.8771 phys=25.92 | best=27.25@40
+[Ep 050/120] loss=0.0826 l1=0.0251 lr=1.00e-03 dt=107.6s | val_PSNR=27.31 val_SSIM=0.8780 phys=26.03 | best=27.31@50
+[Ep 060/120] loss=0.0796 l1=0.0237 lr=8.02e-04 dt=130.3s | val_PSNR=27.33 val_SSIM=0.8789 phys=26.06 | best=27.33@60
+[Ep 070/120] loss=0.0761 l1=0.0223 lr=5.98e-04 dt=127.9s | val_PSNR=27.37 val_SSIM=0.8796 phys=26.11 | best=27.37@70
+[Ep 080/120] loss=0.0735 l1=0.0210 lr=4.06e-04 dt=89.6s | val_PSNR=27.44 val_SSIM=0.8800 phys=26.18 | best=27.44@80
+=== Run: euvp_s | model=v13_fast_closedloop_ortho | ds=euvp_s | params=296.67K | train=1748 val=218 | epochs=120 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/120] loss=0.1367 l1=0.0447 lr=4.20e-04 dt=105.4s | val_PSNR=22.91 val_SSIM=0.8142 phys=21.76 | best=22.91@1
+[Ep 010/120] loss=0.1006 l1=0.0321 lr=1.49e-03 dt=68.1s | val_PSNR=26.45 val_SSIM=0.8640 phys=25.30 | best=26.45@10
+[Ep 020/120] loss=0.0931 l1=0.0294 lr=1.44e-03 dt=69.2s | val_PSNR=26.85 val_SSIM=0.8723 phys=25.61 | best=26.85@20
+[Ep 030/120] loss=0.0886 l1=0.0276 lr=1.33e-03 dt=83.0s | val_PSNR=27.09 val_SSIM=0.8755 phys=25.83 | best=27.09@30
+[Ep 040/120] loss=0.0855 l1=0.0264 lr=1.18e-03 dt=83.2s | val_PSNR=27.24 val_SSIM=0.8771 phys=25.95 | best=27.24@40
+[Ep 050/120] loss=0.0823 l1=0.0249 lr=1.00e-03 dt=63.6s | val_PSNR=27.32 val_SSIM=0.8775 phys=26.04 | best=27.32@50
+=== Run: euvp_s | model=v13_fast_closedloop_ortho | ds=euvp_s | params=296.67K | train=1748 val=218 | epochs=120 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+=== AUTO-RESUMED from outputs\versions\v13b_fast_closedloop_ortho\euvp_s\checkpoint.pt at Ep 56/120 (best=27.32@50) ===
+[Ep 060/120] loss=0.0798 l1=0.0239 lr=8.02e-04 dt=69.7s | val_PSNR=27.38 val_SSIM=0.8785 phys=26.10 | best=27.38@60
+[Ep 070/120] loss=0.0759 l1=0.0221 lr=5.98e-04 dt=63.1s | val_PSNR=27.40 val_SSIM=0.8786 phys=26.14 | best=27.40@70
+[Ep 080/120] loss=0.0734 l1=0.0210 lr=4.06e-04 dt=62.4s | val_PSNR=27.43 val_SSIM=0.8791 phys=26.19 | best=27.43@80
+=== Run: euvp_s | model=v13_fast_closedloop_ortho | ds=euvp_s | params=296.67K | train=1748 val=218 | epochs=120 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+=== AUTO-RESUMED from outputs\versions\v13b_fast_closedloop_ortho\euvp_s\checkpoint.pt at Ep 81/120 (best=27.43@80) ===
+[Ep 090/120] loss=0.0715 l1=0.0202 lr=2.39e-04 dt=73.3s | val_PSNR=27.44 val_SSIM=0.8798 phys=26.21 | best=27.44@90
+[Ep 100/120] loss=0.0703 l1=0.0196 lr=1.10e-04 dt=67.6s | val_PSNR=27.47 val_SSIM=0.8800 phys=26.25 | best=27.47@100
+[Ep 110/120] loss=0.0694 l1=0.0192 lr=2.88e-05 dt=66.5s | val_PSNR=27.45 val_SSIM=0.8800 phys=26.24 | best=27.47@100
+[Ep 120/120] loss=0.0693 l1=0.0192 lr=1.00e-06 dt=80.9s | val_PSNR=27.46 val_SSIM=0.8801 phys=26.25 | best=27.47@100
+=== DONE euvp_s: test_PSNR=27.25 test_SSIM=0.8827 test_MSE=142.59 (135.3 min) ===

@@ -1,0 +1,13 @@
+{
+  "run": "euvp_s",
+  "model": "v15_turbo_spectral_ortho",
+  "dataset": "euvp_s",
+  "params": 287474,
+  "best_epoch": 105,
+  "best_val_psnr": 27.478,
+  "best_val_ssim": 0.8792,
+  "test_psnr": 27.393,
+  "test_ssim": 0.8819,
+  "test_mse": 136.459,
+  "total_min": 62.93
+}

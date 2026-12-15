@@ -1,0 +1,92 @@
+{
+  "ckpt": "outputs\\versions\\v6_wavelet_hvi\\uieb\\best_ssim.pt",
+  "model_args": {
+    "model": "v6_wavelet_hvi",
+    "dataset": "uieb",
+    "c": 32,
+    "c_ref": 32,
+    "n_steps": 1,
+    "grid_size": 16,
+    "grid_depth": 8,
+    "scan_mode": "none",
+    "no_residual": false,
+    "no_gain_gate": false,
+    "use_vgg": true,
+    "vgg_half": true,
+    "warmup_epochs": 5,
+    "drop_path": 0.08,
+    "weight_decay": 0.0003,
+    "mixup_prob": 0.0,
+    "epochs": 80,
+    "batch_size": 10,
+    "val_bs": 16,
+    "grad_accum": 1,
+    "lr": 0.002,
+    "size": 256,
+    "aug_size": 288,
+    "eval_size": 256,
+    "gpu_aug": true,
+    "amp_dtype": "bf16",
+    "resume": null,
+    "val_every": 10,
+    "patience": 0,
+    "seed": 42,
+    "num_workers": 0,
+    "no_cache": false,
+    "out_dir": "outputs\\versions\\v6_wavelet_hvi\\uieb"
+  },
+  "tta": false,
+  "eval_size": 256,
+  "paired": {
+    "uieb": {
+      "n": 89,
+      "psnr": 23.8481,
+      "ssim": 0.9158,
+      "mse": 448.493,
+      "uiqm": 3.0095,
+      "uciqe": 0.3993,
+      "lpips": 0.1059
+    },
+    "lsui": {
+      "n": 428,
+      "psnr": 21.8899,
+      "ssim": 0.8512,
+      "mse": 713.209,
+      "uiqm": 2.9744,
+      "uciqe": 0.3955,
+      "lpips": 0.2094
+    },
+    "euvp_s": {
+      "n": 219,
+      "psnr": 19.6332,
+      "ssim": 0.7793,
+      "mse": 910.082,
+      "uiqm": 2.966,
+      "uciqe": 0.4255,
+      "lpips": 0.3127
+    }
+  },
+  "unpaired": {
+    "u45": {
+      "n": 45,
+      "uiqm": 3.1661,
+      "uciqe": 0.4106,
+      "entropy": 7.5649,
+      "niqe": 4.0028
+    },
+    "ch60": {
+      "n": 60,
+      "uiqm": 2.1998,
+      "uciqe": 0.3818,
+      "entropy": 7.3265,
+      "niqe": 5.3026
+    },
+    "euvp_unpaired": {
+      "n": 330,
+      "uiqm": 2.841,
+      "uciqe": 0.3789,
+      "entropy": 7.3053,
+      "niqe": 4.2336
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "run": "ufo",
+  "model": "v6_wavelet_hvi",
+  "dataset": "ufo",
+  "params": 290920,
+  "best_epoch": 80,
+  "best_val_psnr": 27.907,
+  "best_val_ssim": 0.8789,
+  "test_psnr": 27.737,
+  "test_ssim": 0.8775,
+  "test_mse": 139.937,
+  "total_min": 61.51
+}

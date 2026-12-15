@@ -1,0 +1,19 @@
+{
+  "model": "tiny_unet",
+  "dataset": "uieb",
+  "c": 32,
+  "grid_size": 16,
+  "grid_depth": 8,
+  "scan_mode": "mip_desc",
+  "no_residual": false,
+  "no_gain_gate": false,
+  "epochs": 200,
+  "batch_size": 16,
+  "lr": 0.002,
+  "size": 256,
+  "val_every": 10,
+  "seed": 42,
+  "num_workers": 0,
+  "no_cache": false,
+  "out_dir": "outputs\\uieb_b1_tiny_unet"
+}

@@ -1,0 +1,166 @@
+{
+  "paired": {
+    "uieb_best_ssim": {
+      "n": 89,
+      "psnr": 24.5286,
+      "ssim": 0.9195,
+      "mse": 425.58,
+      "uiqm": 2.9539,
+      "uciqe": 0.4001,
+      "lpips": 0.0997,
+      "ckpt": "C:\\Users\\Zhingcheng Zhang\\Desktop\\SeaSlice\\outputs\\versions\\v4b_pro_296k_spectral_reg\\uieb\\best_ssim.pt"
+    },
+    "uieb_best_psnr": {
+      "n": 89,
+      "psnr": 24.0574,
+      "ssim": 0.9167,
+      "mse": 439.295,
+      "uiqm": 2.9459,
+      "uciqe": 0.4004,
+      "lpips": 0.1005,
+      "ckpt": "C:\\Users\\Zhingcheng Zhang\\Desktop\\SeaSlice\\outputs\\versions\\v4b_pro_296k_spectral_reg\\uieb\\best.pt"
+    },
+    "ufo_best": {
+      "n": 120,
+      "psnr": 27.8666,
+      "ssim": 0.8794,
+      "mse": 130.027,
+      "uiqm": 2.8163,
+      "uciqe": 0.4158,
+      "lpips": 0.1121,
+      "ckpt": "C:\\Users\\Zhingcheng Zhang\\Desktop\\SeaSlice\\outputs\\versions\\v4b_pro_296k_spectral_reg\\ufo\\best.pt"
+    },
+    "euvp_s_best": {
+      "n": 219,
+      "psnr": 27.7352,
+      "ssim": 0.8876,
+      "mse": 127.012,
+      "uiqm": 2.9212,
+      "uciqe": 0.4049,
+      "lpips": 0.1148,
+      "ckpt": "C:\\Users\\Zhingcheng Zhang\\Desktop\\SeaSlice\\outputs\\versions\\v4b_pro_296k_spectral_reg\\euvp_s\\best.pt"
+    },
+    "lsui_cont_best": {
+      "n": 428,
+      "psnr": 30.4931,
+      "ssim": 0.9295,
+      "mse": 113.52,
+      "uiqm": 2.8894,
+      "uciqe": 0.3889,
+      "lpips": 0.0814,
+      "ckpt": "C:\\Users\\Zhingcheng Zhang\\Desktop\\SeaSlice\\outputs\\versions\\v4b_pro_296k_spectral_reg\\lsui_cont\\best.pt"
+    },
+    "lsui_cont_best_ssim": {
+      "n": 428,
+      "psnr": 30.4962,
+      "ssim": 0.9295,
+      "mse": 112.926,
+      "uiqm": 2.8891,
+      "uciqe": 0.3891,
+      "lpips": 0.0812,
+      "ckpt": "C:\\Users\\Zhingcheng Zhang\\Desktop\\SeaSlice\\outputs\\versions\\v4b_pro_296k_spectral_reg\\lsui_cont\\best_ssim.pt"
+    },
+    "euvp_d_cont_best": {
+      "n": 555,
+      "psnr": 22.9233,
+      "ssim": 0.9144,
+      "mse": 501.164,
+      "uiqm": 3.1158,
+      "uciqe": 0.3444,
+      "lpips": 0.2333,
+      "ckpt": "C:\\Users\\Zhingcheng Zhang\\Desktop\\SeaSlice\\outputs\\versions\\v4b_pro_296k_spectral_reg\\euvp_d_cont\\best.pt"
+    },
+    "euvp_d_cont_best_ssim": {
+      "n": 555,
+      "psnr": 22.9335,
+      "ssim": 0.9144,
+      "mse": 500.406,
+      "uiqm": 3.1283,
+      "uciqe": 0.3417,
+      "lpips": 0.2346,
+      "ckpt": "C:\\Users\\Zhingcheng Zhang\\Desktop\\SeaSlice\\outputs\\versions\\v4b_pro_296k_spectral_reg\\euvp_d_cont\\best_ssim.pt"
+    }
+  },
+  "unpaired": {
+    "uieb_best_psnr": {
+      "ch60": {
+        "n": 60,
+        "uiqm": 2.1741,
+        "uciqe": 0.3929,
+        "entropy": 7.3286,
+        "niqe": 5.3219
+      },
+      "u45": {
+        "n": 45,
+        "uiqm": 3.1069,
+        "uciqe": 0.4114,
+        "entropy": 7.5412,
+        "niqe": 4.08
+      }
+    },
+    "uieb_best_ssim": {
+      "ch60": {
+        "n": 60,
+        "uiqm": 2.1623,
+        "uciqe": 0.3919,
+        "entropy": 7.3406,
+        "niqe": 5.3841
+      },
+      "u45": {
+        "n": 45,
+        "uiqm": 3.1214,
+        "uciqe": 0.4134,
+        "entropy": 7.5488,
+        "niqe": 4.0677
+      }
+    },
+    "lsui_cont_best": {
+      "ch60": {
+        "n": 60,
+        "uiqm": 1.9617,
+        "uciqe": 0.3782,
+        "entropy": 6.8856,
+        "niqe": 6.0362
+      },
+      "u45": {
+        "n": 45,
+        "uiqm": 3.0574,
+        "uciqe": 0.4029,
+        "entropy": 7.4322,
+        "niqe": 4.2814
+      }
+    },
+    "euvp_s_best": {
+      "ch60": {
+        "n": 60,
+        "uiqm": 1.7952,
+        "uciqe": 0.3634,
+        "entropy": 6.3876,
+        "niqe": 6.8609
+      },
+      "u45": {
+        "n": 45,
+        "uiqm": 2.4441,
+        "uciqe": 0.3768,
+        "entropy": 6.7685,
+        "niqe": 7.1965
+      }
+    },
+    "euvp_d_cont_best": {
+      "ch60": {
+        "n": 60,
+        "uiqm": 1.6964,
+        "uciqe": 0.3465,
+        "entropy": 6.5047,
+        "niqe": 6.6723
+      },
+      "u45": {
+        "n": 45,
+        "uiqm": 2.8999,
+        "uciqe": 0.3049,
+        "entropy": 6.8974,
+        "niqe": 4.4306
+      }
+    }
+  }
+}

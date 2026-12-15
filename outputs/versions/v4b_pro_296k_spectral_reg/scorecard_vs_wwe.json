@@ -1,0 +1,337 @@
+{
+  "model": "v4b_pro_296k_spectral_reg",
+  "checkpoint_policy": "v4b historical baseline (uieb_best_ssim for UIEB, best.pt for others; match eval_256.json)",
+  "target_baseline": "WWE-UIE(WACV-2026) [734,051 params, 6.2507G FLOPs, 17.583 ms/img]",
+  "wins": 19,
+  "ties": 0,
+  "total": 30,
+  "win_rate": 0.6333,
+  "wins_ex_uiqm": 19,
+  "total_ex_uiqm": 26,
+  "win_rate_ex_uiqm": 0.7308,
+  "checks": [
+    [
+      "UIEB",
+      "SSIM",
+      0.9195,
+      0.9159,
+      true,
+      "WIN"
+    ],
+    [
+      "UIEB",
+      "PSNR",
+      24.5286,
+      24.3306,
+      true,
+      "WIN"
+    ],
+    [
+      "UIEB",
+      "MSE",
+      425.58,
+      431.041656,
+      false,
+      "WIN"
+    ],
+    [
+      "LSUI",
+      "SSIM",
+      0.9295,
+      0.9287,
+      true,
+      "WIN"
+    ],
+    [
+      "LSUI",
+      "PSNR",
+      30.4931,
+      30.7335,
+      true,
+      "LOSS"
+    ],
+    [
+      "LSUI",
+      "MSE",
+      113.52,
+      108.66,
+      false,
+      "LOSS"
+    ],
+    [
+      "UFO",
+      "SSIM",
+      0.8794,
+      0.8646,
+      true,
+      "WIN"
+    ],
+    [
+      "UFO",
+      "PSNR",
+      27.8666,
+      28.3005,
+      true,
+      "LOSS"
+    ],
+    [
+      "UFO",
+      "MSE",
+      130.027,
+      115.043864,
+      false,
+      "LOSS"
+    ],
+    [
+      "EUVP_S",
+      "SSIM",
+      0.8876,
+      0.8455,
+      true,
+      "WIN"
+    ],
+    [
+      "EUVP_S",
+      "PSNR",
+      27.7352,
+      27.4393,
+      true,
+      "WIN"
+    ],
+    [
+      "EUVP_S",
+      "MSE",
+      127.012,
+      145.39512,
+      false,
+      "WIN"
+    ],
+    [
+      "EUVP_S",
+      "UIQM",
+      2.9212,
+      3.2708,
+      true,
+      "LOSS"
+    ],
+    [
+      "EUVP_S",
+      "UCIQE",
+      0.4049,
+      0.3895,
+      true,
+      "WIN"
+    ],
+    [
+      "EUVP_D",
+      "SSIM",
+      0.9144,
+      0.9117,
+      true,
+      "WIN"
+    ],
+    [
+      "EUVP_D",
+      "PSNR",
+      22.9233,
+      22.4881,
+      true,
+      "WIN"
+    ],
+    [
+      "EUVP_D",
+      "MSE",
+      501.164,
+      568.251565,
+      false,
+      "WIN"
+    ],
+    [
+      "EUVP_D",
+      "UIQM",
+      3.1158,
+      3.3239,
+      true,
+      "LOSS"
+    ],
+    [
+      "EUVP_D",
+      "UCIQE",
+      0.3444,
+      0.337,
+      true,
+      "WIN"
+    ],
+    [
+      "CH60",
+      "UCIQE",
+      0.3919,
+      0.3278,
+      true,
+      "WIN"
+    ],
+    [
+      "CH60",
+      "NIQE",
+      5.3841,
+      5.0298,
+      false,
+      "LOSS"
+    ],
+    [
+      "CH60",
+      "Entropy",
+      7.3406,
+      7.2933,
+      true,
+      "WIN"
+    ],
+    [
+      "CH60",
+      "UIQM",
+      2.1623,
+      3.5334,
+      true,
+      "LOSS"
+    ],
+    [
+      "U45",
+      "UCIQE",
+      0.4134,
+      0.3424,
+      true,
+      "WIN"
+    ],
+    [
+      "U45",
+      "NIQE",
+      4.0677,
+      4.3083,
+      false,
+      "WIN"
+    ],
+    [
+      "U45",
+      "Entropy",
+      7.5488,
+      7.4331,
+      true,
+      "WIN"
+    ],
+    [
+      "U45",
+      "UIQM",
+      3.1214,
+      3.4547,
+      true,
+      "LOSS"
+    ],
+    [
+      "EFF",
+      "Params",
+      295749,
+      734051,
+      false,
+      "WIN"
+    ],
+    [
+      "EFF",
+      "FLOPs(G=2xMACs)",
+      7.4888,
+      6.250692608,
+      false,
+      "LOSS"
+    ],
+    [
+      "EFF",
+      "Runtime(s/img@256fp32)",
+      0.01795,
+      0.017582957,
+      false,
+      "LOSS"
+    ]
+  ],
+  "vs_all_published": {
+    "WWE-UIE(WACV-2026)": {
+      "wins": 19,
+      "ties": 0,
+      "total": 30,
+      "win_rate": 0.6333,
+      "wins_ex_uiqm": 19,
+      "total_ex_uiqm": 26,
+      "win_rate_ex_uiqm": 0.7308
+    },
+    "Phaseformer(WACV-2025)": {
+      "wins": 22,
+      "ties": 0,
+      "total": 28,
+      "win_rate": 0.7857,
+      "wins_ex_uiqm": 21,
+      "total_ex_uiqm": 24,
+      "win_rate_ex_uiqm": 0.875
+    },
+    "CDF-UIE(TGRS-2025)": {
+      "wins": 24,
+      "ties": 0,
+      "total": 30,
+      "win_rate": 0.8,
+      "wins_ex_uiqm": 22,
+      "total_ex_uiqm": 26,
+      "win_rate_ex_uiqm": 0.8462
+    },
+    "SS-UIE(AAAI-2025)": {
+      "wins": 25,
+      "ties": 0,
+      "total": 30,
+      "win_rate": 0.8333,
+      "wins_ex_uiqm": 24,
+      "total_ex_uiqm": 26,
+      "win_rate_ex_uiqm": 0.9231
+    },
+    "AquaClarity(TCE-2026)": {
+      "wins": 22,
+      "ties": 0,
+      "total": 30,
+      "win_rate": 0.7333,
+      "wins_ex_uiqm": 20,
+      "total_ex_uiqm": 26,
+      "win_rate_ex_uiqm": 0.7692
+    },
+    "CCL-Net(TMM-2025)": {
+      "wins": 23,
+      "ties": 0,
+      "total": 30,
+      "win_rate": 0.7667,
+      "wins_ex_uiqm": 21,
+      "total_ex_uiqm": 26,
+      "win_rate_ex_uiqm": 0.8077
+    },
+    "FDCE-Net(TCVST-2025)": {
+      "wins": 26,
+      "ties": 0,
+      "total": 28,
+      "win_rate": 0.9286,
+      "wins_ex_uiqm": 24,
+      "total_ex_uiqm": 24,
+      "win_rate_ex_uiqm": 1.0
+    },
+    "WaterNet(TIP-2020)": {
+      "wins": 26,
+      "ties": 0,
+      "total": 30,
+      "win_rate": 0.8667,
+      "wins_ex_uiqm": 26,
+      "total_ex_uiqm": 26,
+      "win_rate_ex_uiqm": 1.0
+    },
+    "SFG-Net(ICASSP-2024)": {
+      "wins": 25,
+      "ties": 0,
+      "total": 26,
+      "win_rate": 0.9615,
+      "wins_ex_uiqm": 23,
+      "total_ex_uiqm": 23,
+      "win_rate_ex_uiqm": 1.0
+    }
+  }
+}

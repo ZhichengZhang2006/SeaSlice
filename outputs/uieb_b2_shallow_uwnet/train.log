@@ -1,0 +1,23 @@
+=== Run: uieb_b2_shallow_uwnet | model=shallow_uwnet | ds=uieb | params=339.41K | train=712 val=89 | epochs=200 ===
+[Ep 001/200] loss=0.1722 l1=0.1221 lr=2.00e-03 dt=131.2s | val_PSNR=8.33 val_SSIM=0.2773 | best=8.33@1
+[Ep 010/200] loss=0.1285 l1=0.0996 lr=1.99e-03 dt=118.5s | val_PSNR=18.07 val_SSIM=0.8303 | best=18.07@10
+[Ep 020/200] loss=0.1215 l1=0.0950 lr=1.95e-03 dt=119.6s | val_PSNR=18.74 val_SSIM=0.8470 | best=18.74@20
+[Ep 030/200] loss=0.1202 l1=0.0939 lr=1.89e-03 dt=117.4s | val_PSNR=18.89 val_SSIM=0.8512 | best=18.89@30
+[Ep 040/200] loss=0.1214 l1=0.0951 lr=1.81e-03 dt=120.6s | val_PSNR=18.91 val_SSIM=0.8517 | best=18.91@40
+[Ep 050/200] loss=0.1195 l1=0.0934 lr=1.71e-03 dt=119.0s | val_PSNR=18.96 val_SSIM=0.8519 | best=18.96@50
+[Ep 060/200] loss=0.1177 l1=0.0921 lr=1.59e-03 dt=118.3s | val_PSNR=18.96 val_SSIM=0.8517 | best=18.96@60
+[Ep 070/200] loss=0.1176 l1=0.0921 lr=1.46e-03 dt=117.9s | val_PSNR=18.97 val_SSIM=0.8517 | best=18.97@70
+[Ep 080/200] loss=0.1180 l1=0.0926 lr=1.31e-03 dt=118.0s | val_PSNR=19.01 val_SSIM=0.8526 | best=19.01@80
+[Ep 090/200] loss=0.1156 l1=0.0907 lr=1.16e-03 dt=119.2s | val_PSNR=18.99 val_SSIM=0.8518 | best=19.01@80
+[Ep 100/200] loss=0.1149 l1=0.0901 lr=1.00e-03 dt=118.0s | val_PSNR=18.99 val_SSIM=0.8514 | best=19.01@80
+[Ep 110/200] loss=0.1144 l1=0.0896 lr=8.49e-04 dt=118.3s | val_PSNR=18.97 val_SSIM=0.8506 | best=19.01@80
+[Ep 120/200] loss=0.1116 l1=0.0875 lr=6.98e-04 dt=116.6s | val_PSNR=19.00 val_SSIM=0.8511 | best=19.01@80
+[Ep 130/200] loss=0.1116 l1=0.0875 lr=5.53e-04 dt=118.4s | val_PSNR=19.00 val_SSIM=0.8507 | best=19.01@80
+[Ep 140/200] loss=0.1104 l1=0.0865 lr=4.20e-04 dt=118.3s | val_PSNR=19.01 val_SSIM=0.8502 | best=19.01@80
+[Ep 150/200] loss=0.1101 l1=0.0862 lr=3.01e-04 dt=120.2s | val_PSNR=19.04 val_SSIM=0.8505 | best=19.04@150
+[Ep 160/200] loss=0.1095 l1=0.0857 lr=2.00e-04 dt=119.3s | val_PSNR=19.04 val_SSIM=0.8501 | best=19.04@160
+[Ep 170/200] loss=0.1087 l1=0.0851 lr=1.18e-04 dt=118.3s | val_PSNR=19.05 val_SSIM=0.8498 | best=19.05@170
+[Ep 180/200] loss=0.1078 l1=0.0843 lr=5.87e-05 dt=118.7s | val_PSNR=19.04 val_SSIM=0.8496 | best=19.05@170
+[Ep 190/200] loss=0.1077 l1=0.0843 lr=2.23e-05 dt=117.8s | val_PSNR=19.04 val_SSIM=0.8493 | best=19.05@170
+[Ep 200/200] loss=0.1077 l1=0.0843 lr=1.00e-05 dt=118.1s | val_PSNR=19.03 val_SSIM=0.8491 | best=19.05@170
+=== DONE uieb_b2_shallow_uwnet: test_PSNR=18.88 test_SSIM=0.8483 (77.9 min) ===

@@ -1,0 +1,13 @@
+=== Run: lsui_cont | model=seaslice_pro | ds=lsui | params=295.75K | train=3423 val=428 | epochs=100 ===
+[Ep 001/100] loss=0.0965 l1=0.0274 lr=4.00e-04 dt=250.0s | val_PSNR=29.50 val_SSIM=0.9232 phys=24.50 | best=29.50@1
+[Ep 010/100] loss=0.1094 l1=0.0338 lr=9.87e-04 dt=173.5s | val_PSNR=29.06 val_SSIM=0.9224 phys=24.37 | best=29.50@1
+[Ep 020/100] loss=0.1090 l1=0.0337 lr=9.26e-04 dt=176.8s | val_PSNR=29.14 val_SSIM=0.9225 phys=24.50 | best=29.50@1
+[Ep 030/100] loss=0.1051 l1=0.0319 lr=8.21e-04 dt=172.0s | val_PSNR=29.39 val_SSIM=0.9241 phys=24.66 | best=29.50@1
+[Ep 040/100] loss=0.1005 l1=0.0299 lr=6.82e-04 dt=169.8s | val_PSNR=29.64 val_SSIM=0.9250 phys=24.75 | best=29.64@40
+[Ep 050/100] loss=0.0961 l1=0.0279 lr=5.25e-04 dt=166.4s | val_PSNR=29.82 val_SSIM=0.9257 phys=24.88 | best=29.82@50
+[Ep 060/100] loss=0.0933 l1=0.0266 lr=3.65e-04 dt=168.9s | val_PSNR=29.95 val_SSIM=0.9261 phys=24.97 | best=29.95@60
+[Ep 070/100] loss=0.0894 l1=0.0247 lr=2.19e-04 dt=164.0s | val_PSNR=30.10 val_SSIM=0.9265 phys=25.03 | best=30.10@70
+[Ep 080/100] loss=0.0865 l1=0.0232 lr=1.02e-04 dt=165.2s | val_PSNR=30.15 val_SSIM=0.9267 phys=25.10 | best=30.15@80
+[Ep 090/100] loss=0.0848 l1=0.0224 lr=2.70e-05 dt=152.5s | val_PSNR=30.17 val_SSIM=0.9268 phys=25.14 | best=30.17@90
+[Ep 100/100] loss=0.0843 l1=0.0221 lr=1.00e-06 dt=168.7s | val_PSNR=30.19 val_SSIM=0.9267 phys=25.15 | best=30.19@100
+=== DONE lsui_cont: test_PSNR=30.49 test_SSIM=0.9295 test_MSE=113.52 (279.5 min) ===

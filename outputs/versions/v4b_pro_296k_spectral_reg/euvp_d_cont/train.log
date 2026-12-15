@@ -1,0 +1,10 @@
+=== Run: euvp_d_cont | model=seaslice_pro | ds=euvp_d | params=295.75K | train=4440 val=555 | epochs=35 ===
+[Ep 001/35] loss=0.1621 l1=0.0582 lr=6.60e-04 dt=224.7s | val_PSNR=22.54 val_SSIM=0.9133 phys=20.83 | best=22.54@1
+[Ep 005/35] loss=0.1657 l1=0.0600 lr=1.18e-03 dt=210.8s | val_PSNR=22.58 val_SSIM=0.9132 phys=20.95 | best=22.58@5
+[Ep 010/35] loss=0.1628 l1=0.0592 lr=1.03e-03 dt=218.8s | val_PSNR=22.61 val_SSIM=0.9140 phys=21.16 | best=22.61@10
+[Ep 015/35] loss=0.1602 l1=0.0582 lr=7.97e-04 dt=207.0s | val_PSNR=22.66 val_SSIM=0.9146 phys=21.29 | best=22.66@15
+[Ep 020/35] loss=0.1576 l1=0.0571 lr=5.15e-04 dt=230.4s | val_PSNR=22.71 val_SSIM=0.9153 phys=21.35 | best=22.71@20
+[Ep 025/35] loss=0.1548 l1=0.0559 lr=2.53e-04 dt=246.9s | val_PSNR=22.75 val_SSIM=0.9155 phys=21.40 | best=22.75@25
+[Ep 030/35] loss=0.1524 l1=0.0548 lr=6.76e-05 dt=198.8s | val_PSNR=22.77 val_SSIM=0.9154 phys=21.41 | best=22.77@30
+[Ep 035/35] loss=0.1514 l1=0.0543 lr=1.00e-06 dt=219.4s | val_PSNR=22.78 val_SSIM=0.9151 phys=21.43 | best=22.78@35
+=== DONE euvp_d_cont: test_PSNR=22.92 test_SSIM=0.9144 test_MSE=501.16 (139.7 min) ===

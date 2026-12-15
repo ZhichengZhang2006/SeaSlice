@@ -1,0 +1,27 @@
+=== Run: euvp_s | model=v14_spectral_closedloop_ortho | ds=euvp_s | params=286.30K | train=1748 val=218 | epochs=120 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/120] loss=0.1757 l1=0.0514 lr=4.20e-04 dt=82.3s | val_PSNR=22.30 val_SSIM=0.8088 phys=21.28 | best=22.30@1
+[Ep 005/120] loss=0.1456 l1=0.0418 lr=1.50e-03 dt=53.8s | val_PSNR=25.77 val_SSIM=0.8535 phys=24.62 | best=25.77@5
+[Ep 010/120] loss=0.1370 l1=0.0391 lr=1.49e-03 dt=54.1s | val_PSNR=26.40 val_SSIM=0.8658 phys=24.99 | best=26.40@10
+[Ep 015/120] loss=0.1319 l1=0.0374 lr=1.47e-03 dt=54.8s | val_PSNR=26.69 val_SSIM=0.8718 phys=25.15 | best=26.69@15
+[Ep 020/120] loss=0.1283 l1=0.0362 lr=1.44e-03 dt=54.3s | val_PSNR=26.88 val_SSIM=0.8749 phys=25.30 | best=26.88@20
+[Ep 025/120] loss=0.1267 l1=0.0357 lr=1.39e-03 dt=55.1s | val_PSNR=27.00 val_SSIM=0.8767 phys=25.41 | best=27.00@25
+[Ep 030/120] loss=0.1248 l1=0.0350 lr=1.33e-03 dt=55.0s | val_PSNR=27.12 val_SSIM=0.8782 phys=25.47 | best=27.12@30
+[Ep 035/120] loss=0.1226 l1=0.0341 lr=1.26e-03 dt=54.3s | val_PSNR=27.21 val_SSIM=0.8791 phys=25.56 | best=27.21@35
+[Ep 040/120] loss=0.1206 l1=0.0334 lr=1.18e-03 dt=54.5s | val_PSNR=27.27 val_SSIM=0.8800 phys=25.54 | best=27.27@40
+[Ep 045/120] loss=0.1209 l1=0.0335 lr=1.10e-03 dt=55.0s | val_PSNR=27.34 val_SSIM=0.8805 phys=25.58 | best=27.34@45
+[Ep 050/120] loss=0.1177 l1=0.0322 lr=1.00e-03 dt=54.6s | val_PSNR=27.38 val_SSIM=0.8813 phys=25.64 | best=27.38@50
+[Ep 055/120] loss=0.1162 l1=0.0316 lr=9.03e-04 dt=54.3s | val_PSNR=27.44 val_SSIM=0.8819 phys=25.63 | best=27.44@55
+[Ep 060/120] loss=0.1143 l1=0.0308 lr=8.02e-04 dt=54.1s | val_PSNR=27.48 val_SSIM=0.8823 phys=25.66 | best=27.48@60
+[Ep 065/120] loss=0.1133 l1=0.0304 lr=6.99e-04 dt=54.0s | val_PSNR=27.51 val_SSIM=0.8826 phys=25.74 | best=27.51@65
+[Ep 070/120] loss=0.1115 l1=0.0296 lr=5.98e-04 dt=55.9s | val_PSNR=27.60 val_SSIM=0.8832 phys=25.77 | best=27.60@70
+[Ep 075/120] loss=0.1104 l1=0.0292 lr=5.00e-04 dt=56.7s | val_PSNR=27.65 val_SSIM=0.8836 phys=25.83 | best=27.65@75
+[Ep 080/120] loss=0.1091 l1=0.0287 lr=4.06e-04 dt=57.6s | val_PSNR=27.69 val_SSIM=0.8841 phys=25.85 | best=27.69@80
+[Ep 085/120] loss=0.1083 l1=0.0283 lr=3.18e-04 dt=59.7s | val_PSNR=27.67 val_SSIM=0.8841 phys=25.86 | best=27.69@80
+[Ep 090/120] loss=0.1074 l1=0.0279 lr=2.39e-04 dt=59.1s | val_PSNR=27.72 val_SSIM=0.8844 phys=25.91 | best=27.72@90
+[Ep 095/120] loss=0.1065 l1=0.0276 lr=1.69e-04 dt=58.3s | val_PSNR=27.75 val_SSIM=0.8846 phys=25.94 | best=27.75@95
+[Ep 100/120] loss=0.1059 l1=0.0273 lr=1.10e-04 dt=56.7s | val_PSNR=27.76 val_SSIM=0.8847 phys=25.95 | best=27.76@100
+[Ep 105/120] loss=0.1056 l1=0.0272 lr=6.31e-05 dt=57.5s | val_PSNR=27.79 val_SSIM=0.8850 phys=25.97 | best=27.79@105
+[Ep 110/120] loss=0.1053 l1=0.0271 lr=2.88e-05 dt=58.1s | val_PSNR=27.80 val_SSIM=0.8850 phys=25.98 | best=27.80@110
+[Ep 115/120] loss=0.1051 l1=0.0270 lr=7.98e-06 dt=61.6s | val_PSNR=27.80 val_SSIM=0.8850 phys=25.98 | best=27.80@110
+[Ep 120/120] loss=0.1052 l1=0.0270 lr=1.00e-06 dt=57.8s | val_PSNR=27.80 val_SSIM=0.8850 phys=25.98 | best=27.80@120
+=== DONE euvp_s: test_PSNR=27.61 test_SSIM=0.8867 test_MSE=131.27 (109.4 min) ===

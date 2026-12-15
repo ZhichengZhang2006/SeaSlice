@@ -1,0 +1,4 @@
+=== Run: euvp_s | model=v13_fast_closedloop_ortho | ds=euvp_s | params=296.67K | train=1748 val=218 | epochs=140 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/140] loss=0.1707 l1=0.0506 lr=4.20e-04 dt=86.8s | val_PSNR=22.92 val_SSIM=0.8154 phys=21.75 | best=22.92@1
+[Ep 010/140] loss=0.1337 l1=0.0388 lr=1.49e-03 dt=59.8s | val_PSNR=26.50 val_SSIM=0.8686 phys=25.32 | best=26.50@10
+[Ep 020/140] loss=0.1256 l1=0.0361 lr=1.45e-03 dt=74.0s | val_PSNR=27.03 val_SSIM=0.8777 phys=25.68 | best=27.03@20

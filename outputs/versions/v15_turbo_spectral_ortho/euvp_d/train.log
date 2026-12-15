@@ -1,0 +1,19 @@
+=== Run: euvp_d | model=v15_turbo_spectral_ortho | ds=euvp_d | params=287.47K | train=4440 val=555 | epochs=80 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/80] loss=0.1946 l1=0.0727 lr=4.20e-04 dt=105.0s | val_PSNR=20.96 val_SSIM=0.8967 phys=18.01 | best=20.96@1
+[Ep 005/80] loss=0.1755 l1=0.0657 lr=1.50e-03 dt=81.5s | val_PSNR=21.93 val_SSIM=0.9055 phys=20.02 | best=21.93@5
+[Ep 010/80] loss=0.1684 l1=0.0630 lr=1.48e-03 dt=81.2s | val_PSNR=22.26 val_SSIM=0.9096 phys=20.65 | best=22.26@10
+[Ep 015/80] loss=0.1652 l1=0.0617 lr=1.44e-03 dt=81.4s | val_PSNR=22.36 val_SSIM=0.9113 phys=20.77 | best=22.36@15
+[Ep 020/80] loss=0.1628 l1=0.0608 lr=1.36e-03 dt=81.2s | val_PSNR=22.41 val_SSIM=0.9121 phys=20.90 | best=22.41@20
+[Ep 025/80] loss=0.1606 l1=0.0599 lr=1.25e-03 dt=81.0s | val_PSNR=22.49 val_SSIM=0.9130 phys=20.98 | best=22.49@25
+[Ep 030/80] loss=0.1591 l1=0.0592 lr=1.13e-03 dt=81.4s | val_PSNR=22.52 val_SSIM=0.9135 phys=21.07 | best=22.52@30
+[Ep 035/80] loss=0.1570 l1=0.0584 lr=9.82e-04 dt=81.8s | val_PSNR=22.57 val_SSIM=0.9143 phys=21.12 | best=22.57@35
+[Ep 040/80] loss=0.1550 l1=0.0575 lr=8.29e-04 dt=88.1s | val_PSNR=22.63 val_SSIM=0.9146 phys=21.16 | best=22.63@40
+[Ep 045/80] loss=0.1530 l1=0.0567 lr=6.72e-04 dt=81.4s | val_PSNR=22.61 val_SSIM=0.9145 phys=21.13 | best=22.63@40
+[Ep 050/80] loss=0.1506 l1=0.0557 lr=5.19e-04 dt=80.8s | val_PSNR=22.62 val_SSIM=0.9141 phys=21.19 | best=22.63@40
+[Ep 055/80] loss=0.1484 l1=0.0548 lr=3.76e-04 dt=81.2s | val_PSNR=22.62 val_SSIM=0.9141 phys=21.16 | best=22.63@40
+[Ep 060/80] loss=0.1464 l1=0.0539 lr=2.49e-04 dt=81.4s | val_PSNR=22.56 val_SSIM=0.9134 phys=21.16 | best=22.63@40
+[Ep 065/80] loss=0.1443 l1=0.0529 lr=1.44e-04 dt=81.4s | val_PSNR=22.53 val_SSIM=0.9134 phys=21.12 | best=22.63@40
+[Ep 070/80] loss=0.1430 l1=0.0524 lr=6.58e-05 dt=81.0s | val_PSNR=22.51 val_SSIM=0.9130 phys=21.10 | best=22.63@40
+[Ep 075/80] loss=0.1421 l1=0.0520 lr=1.74e-05 dt=81.1s | val_PSNR=22.50 val_SSIM=0.9130 phys=21.12 | best=22.63@40
+[Ep 080/80] loss=0.1417 l1=0.0518 lr=1.00e-06 dt=81.4s | val_PSNR=22.50 val_SSIM=0.9129 phys=21.12 | best=22.63@40
+=== DONE euvp_d: test_PSNR=22.67 test_SSIM=0.9119 test_MSE=550.68 (106.8 min) ===

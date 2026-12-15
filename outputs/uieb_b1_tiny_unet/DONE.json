@@ -1,0 +1,12 @@
+{
+  "run": "uieb_b1_tiny_unet",
+  "model": "tiny_unet",
+  "dataset": "uieb",
+  "params": 33059,
+  "best_epoch": 100,
+  "best_val_psnr": 19.323,
+  "best_val_ssim": 0.8632,
+  "test_psnr": 19.29,
+  "test_ssim": 0.8669,
+  "total_min": 14.42
+}

@@ -1,0 +1,13 @@
+=== Run: pro_uieb | model=seaslice_pro | ds=uieb | params=806.97K | train=712 val=89 | epochs=250 ===
+[Ep 001/250] loss=0.2110 l1=0.1104 lr=4.20e-04 dt=56.8s | val_PSNR=17.97 val_SSIM=0.7694 | best=17.97@1
+[Ep 010/250] loss=0.1380 l1=0.0740 lr=1.50e-03 dt=28.4s | val_PSNR=18.98 val_SSIM=0.8214 | best=18.98@10
+[Ep 020/250] loss=0.1243 l1=0.0661 lr=1.49e-03 dt=27.9s | val_PSNR=21.57 val_SSIM=0.8768 | best=21.57@20
+[Ep 030/250] loss=0.1162 l1=0.0617 lr=1.46e-03 dt=28.6s | val_PSNR=22.46 val_SSIM=0.8958 | best=22.46@30
+[Ep 040/250] loss=0.1111 l1=0.0593 lr=1.43e-03 dt=27.4s | val_PSNR=22.78 val_SSIM=0.9011 | best=22.78@40
+[Ep 050/250] loss=0.1028 l1=0.0537 lr=1.38e-03 dt=27.8s | val_PSNR=22.84 val_SSIM=0.9025 | best=22.84@50
+[Ep 060/250] loss=0.0974 l1=0.0497 lr=1.32e-03 dt=26.1s | val_PSNR=22.87 val_SSIM=0.9024 | best=22.87@60
+[Ep 070/250] loss=0.0964 l1=0.0493 lr=1.25e-03 dt=37.4s | val_PSNR=22.87 val_SSIM=0.9019 | best=22.87@70
+[Ep 080/250] loss=0.0870 l1=0.0432 lr=1.18e-03 dt=26.3s | val_PSNR=22.91 val_SSIM=0.9014 | best=22.91@80
+[Ep 090/250] loss=0.0870 l1=0.0434 lr=1.10e-03 dt=26.5s | val_PSNR=22.90 val_SSIM=0.9004 | best=22.91@80
+[Ep 100/250] loss=0.0808 l1=0.0390 lr=1.01e-03 dt=53.3s | val_PSNR=22.87 val_SSIM=0.8989 | best=22.91@80
+[Ep 110/250] loss=0.0799 l1=0.0384 lr=9.17e-04 dt=48.8s | val_PSNR=22.91 val_SSIM=0.8985 | best=22.91@110

@@ -1,0 +1,13 @@
+{
+  "run": "euvp_s",
+  "model": "v14_spectral_closedloop_ortho",
+  "dataset": "euvp_s",
+  "params": 286304,
+  "best_epoch": 120,
+  "best_val_psnr": 27.801,
+  "best_val_ssim": 0.885,
+  "test_psnr": 27.607,
+  "test_ssim": 0.8867,
+  "test_mse": 131.271,
+  "total_min": 109.39
+}

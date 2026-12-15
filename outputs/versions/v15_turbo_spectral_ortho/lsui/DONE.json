@@ -1,0 +1,13 @@
+{
+  "run": "lsui",
+  "model": "v15_turbo_spectral_ortho",
+  "dataset": "lsui",
+  "params": 287474,
+  "best_epoch": 145,
+  "best_val_psnr": 29.427,
+  "best_val_ssim": 0.924,
+  "test_psnr": 29.553,
+  "test_ssim": 0.9259,
+  "test_mse": 130.551,
+  "total_min": 164.55
+}

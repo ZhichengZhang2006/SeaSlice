@@ -1,0 +1,22 @@
+{
+  "model": "seaslice_pro",
+  "dataset": "uieb",
+  "c": 64,
+  "c_ref": 32,
+  "grid_size": 32,
+  "grid_depth": 12,
+  "scan_mode": "none",
+  "no_residual": false,
+  "no_gain_gate": false,
+  "use_vgg": true,
+  "warmup_epochs": 5,
+  "epochs": 300,
+  "batch_size": 16,
+  "lr": 0.0015,
+  "size": 256,
+  "val_every": 10,
+  "seed": 42,
+  "num_workers": 0,
+  "no_cache": false,
+  "out_dir": "outputs\\pro_uieb"
+}

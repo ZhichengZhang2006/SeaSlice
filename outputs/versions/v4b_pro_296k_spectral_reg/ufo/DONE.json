@@ -1,0 +1,13 @@
+{
+  "run": "ufo",
+  "model": "seaslice_pro",
+  "dataset": "ufo",
+  "params": 295749,
+  "best_epoch": 140,
+  "best_val_psnr": 28.05,
+  "best_val_ssim": 0.8809,
+  "test_psnr": 27.867,
+  "test_ssim": 0.8794,
+  "test_mse": 130.027,
+  "total_min": 123.78
+}

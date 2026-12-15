@@ -1,0 +1,11 @@
+=== Run: uieb | model=v8_neural_lut_strip | ds=uieb | params=285.08K | train=712 val=89 | epochs=80 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/80] loss=0.2989 l1=0.1075 lr=5.60e-04 dt=70.3s | val_PSNR=18.25 val_SSIM=0.7761 phys=18.06 | best=18.25@1
+[Ep 010/80] loss=0.2059 l1=0.0736 lr=1.98e-03 dt=34.6s | val_PSNR=20.83 val_SSIM=0.8634 phys=19.11 | best=20.83@10
+[Ep 020/80] loss=0.1826 l1=0.0660 lr=1.81e-03 dt=34.0s | val_PSNR=22.21 val_SSIM=0.8962 phys=20.14 | best=22.21@20
+[Ep 030/80] loss=0.1643 l1=0.0586 lr=1.50e-03 dt=34.5s | val_PSNR=22.69 val_SSIM=0.9029 phys=20.43 | best=22.69@30
+[Ep 040/80] loss=0.1551 l1=0.0546 lr=1.10e-03 dt=34.1s | val_PSNR=23.02 val_SSIM=0.9060 phys=20.67 | best=23.02@40
+[Ep 050/80] loss=0.1456 l1=0.0508 lr=6.92e-04 dt=34.0s | val_PSNR=23.19 val_SSIM=0.9063 phys=20.86 | best=23.19@50
+[Ep 060/80] loss=0.1346 l1=0.0453 lr=3.32e-04 dt=35.1s | val_PSNR=23.31 val_SSIM=0.9054 phys=21.02 | best=23.31@60
+[Ep 070/80] loss=0.1272 l1=0.0414 lr=8.74e-05 dt=34.7s | val_PSNR=23.18 val_SSIM=0.9039 phys=21.08 | best=23.31@60
+[Ep 080/80] loss=0.1234 l1=0.0394 lr=1.00e-06 dt=34.2s | val_PSNR=23.08 val_SSIM=0.9024 phys=21.10 | best=23.31@60
+=== DONE uieb: test_PSNR=23.89 test_SSIM=0.9158 test_MSE=445.25 (44.5 min) ===

@@ -1,0 +1,12 @@
+{
+  "run": "uieb_a1_affine",
+  "model": "affine",
+  "dataset": "uieb",
+  "params": 25308,
+  "best_epoch": 140,
+  "best_val_psnr": 22.077,
+  "best_val_ssim": 0.896,
+  "test_psnr": 22.582,
+  "test_ssim": 0.9036,
+  "total_min": 12.78
+}

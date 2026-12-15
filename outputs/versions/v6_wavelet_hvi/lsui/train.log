@@ -1,0 +1,9 @@
+=== Run: lsui | model=v6_wavelet_hvi | ds=lsui | params=290.92K | train=3423 val=428 | epochs=50 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+=== Run: lsui | model=v6_wavelet_hvi | ds=lsui | params=290.92K | train=3423 val=428 | epochs=50 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/50] loss=0.2030 l1=0.0753 lr=5.60e-04 dt=170.3s | val_PSNR=20.70 val_SSIM=0.8367 phys=18.93 | best=20.70@1
+[Ep 010/50] loss=0.1396 l1=0.0500 lr=1.94e-03 dt=132.9s | val_PSNR=25.58 val_SSIM=0.9027 phys=21.68 | best=25.58@10
+[Ep 020/50] loss=0.1139 l1=0.0391 lr=1.50e-03 dt=127.6s | val_PSNR=27.44 val_SSIM=0.9161 phys=23.02 | best=27.44@20
+[Ep 030/50] loss=0.1003 l1=0.0333 lr=8.27e-04 dt=130.5s | val_PSNR=28.45 val_SSIM=0.9202 phys=23.52 | best=28.45@30
+[Ep 040/50] loss=0.0881 l1=0.0275 lr=2.35e-04 dt=135.4s | val_PSNR=29.13 val_SSIM=0.9227 phys=23.82 | best=29.13@40
+[Ep 050/50] loss=0.0827 l1=0.0247 lr=1.00e-06 dt=131.2s | val_PSNR=29.34 val_SSIM=0.9234 phys=23.90 | best=29.34@50
+=== DONE lsui: test_PSNR=29.33 test_SSIM=0.9249 test_MSE=130.77 (108.2 min) ===

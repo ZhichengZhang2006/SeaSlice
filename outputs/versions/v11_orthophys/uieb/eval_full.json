@@ -1,0 +1,112 @@
+{
+  "ckpt": "outputs\\versions\\v11_orthophys\\uieb\\best.pt",
+  "model_args": {
+    "model": "v11_orthophys",
+    "dataset": "uieb",
+    "samples_per_domain": 1200,
+    "c": 32,
+    "c_ref": 32,
+    "n_steps": 1,
+    "grid_size": 16,
+    "grid_depth": 8,
+    "scan_mode": "none",
+    "no_residual": false,
+    "no_gain_gate": false,
+    "use_vgg": true,
+    "vgg_half": false,
+    "warmup_epochs": 5,
+    "drop_path": 0.08,
+    "weight_decay": 0.0003,
+    "mixup_prob": 0.0,
+    "epochs": 140,
+    "batch_size": 8,
+    "val_bs": 16,
+    "grad_accum": 1,
+    "lr": 0.0015,
+    "size": 256,
+    "aug_size": 288,
+    "eval_size": 256,
+    "gpu_aug": true,
+    "amp_dtype": "bf16",
+    "resume": null,
+    "val_every": 10,
+    "patience": 0,
+    "seed": 42,
+    "num_workers": 0,
+    "no_cache": false,
+    "out_dir": "outputs\\versions\\v11_orthophys\\uieb"
+  },
+  "tta": false,
+  "tta_mode": "auto",
+  "eval_size": 256,
+  "paired": {
+    "uieb": {
+      "n": 89,
+      "psnr": 22.6693,
+      "ssim": 0.8977,
+      "mse": 529.836,
+      "uiqm": 2.8589,
+      "uciqe": 0.4109,
+      "lpips": 0.1202
+    },
+    "lsui": {
+      "n": 428,
+      "psnr": 20.8549,
+      "ssim": 0.8381,
+      "mse": 832.312,
+      "uiqm": 2.895,
+      "uciqe": 0.4031,
+      "lpips": 0.2273
+    },
+    "ufo": {
+      "n": 120,
+      "psnr": 19.3694,
+      "ssim": 0.7659,
+      "mse": 963.994,
+      "uiqm": 2.7603,
+      "uciqe": 0.431,
+      "lpips": 0.2786
+    },
+    "euvp_s": {
+      "n": 219,
+      "psnr": 19.5944,
+      "ssim": 0.7765,
+      "mse": 863.351,
+      "uiqm": 2.844,
+      "uciqe": 0.4294,
+      "lpips": 0.3189
+    },
+    "euvp_d": {
+      "n": 555,
+      "psnr": 17.841,
+      "ssim": 0.8259,
+      "mse": 1325.833,
+      "uiqm": 2.6345,
+      "uciqe": 0.3949,
+      "lpips": 0.3013
+    }
+  },
+  "unpaired": {
+    "u45": {
+      "n": 45,
+      "uiqm": 2.9025,
+      "uciqe": 0.4289,
+      "entropy": 7.5162,
+      "niqe": 4.1597
+    },
+    "ch60": {
+      "n": 60,
+      "uiqm": 2.0981,
+      "uciqe": 0.398,
+      "entropy": 7.2379,
+      "niqe": 5.4196
+    },
+    "euvp_unpaired": {
+      "n": 330,
+      "uiqm": 2.7419,
+      "uciqe": 0.3768,
+      "entropy": 7.2582,
+      "niqe": 4.2928
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "run": "uieb",
+  "model": "v9_omni_wavelet_lut",
+  "dataset": "uieb",
+  "params": 294406,
+  "best_epoch": 60,
+  "best_val_psnr": 23.427,
+  "best_val_ssim": 0.9073,
+  "test_psnr": 23.798,
+  "test_ssim": 0.9149,
+  "test_mse": 442.777,
+  "total_min": 38.5
+}

@@ -1,0 +1,11 @@
+=== Run: euvp_d | model=v13_fast_closedloop_ortho | ds=euvp_d | params=296.67K | train=4440 val=555 | epochs=80 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/80] loss=0.1905 l1=0.0717 lr=4.20e-04 dt=248.5s | val_PSNR=20.83 val_SSIM=0.8888 phys=19.56 | best=20.83@1
+[Ep 010/80] loss=0.1581 l1=0.0603 lr=1.48e-03 dt=178.3s | val_PSNR=22.21 val_SSIM=0.9066 phys=21.10 | best=22.21@10
+[Ep 020/80] loss=0.1535 l1=0.0586 lr=1.36e-03 dt=171.8s | val_PSNR=22.39 val_SSIM=0.9098 phys=21.32 | best=22.39@20
+[Ep 030/80] loss=0.1503 l1=0.0574 lr=1.13e-03 dt=174.1s | val_PSNR=22.49 val_SSIM=0.9114 phys=21.45 | best=22.49@30
+[Ep 040/80] loss=0.1477 l1=0.0563 lr=8.29e-04 dt=178.1s | val_PSNR=22.52 val_SSIM=0.9122 phys=21.48 | best=22.52@40
+[Ep 050/80] loss=0.1443 l1=0.0548 lr=5.19e-04 dt=182.1s | val_PSNR=22.60 val_SSIM=0.9132 phys=21.52 | best=22.60@50
+[Ep 060/80] loss=0.1401 l1=0.0529 lr=2.49e-04 dt=175.8s | val_PSNR=22.59 val_SSIM=0.9134 phys=21.49 | best=22.60@50
+[Ep 070/80] loss=0.1363 l1=0.0511 lr=6.58e-05 dt=175.7s | val_PSNR=22.53 val_SSIM=0.9127 phys=21.46 | best=22.60@50
+[Ep 080/80] loss=0.1348 l1=0.0504 lr=1.00e-06 dt=194.1s | val_PSNR=22.51 val_SSIM=0.9126 phys=21.43 | best=22.60@50
+=== DONE euvp_d: test_PSNR=22.68 test_SSIM=0.9106 test_MSE=522.91 (234.9 min) ===

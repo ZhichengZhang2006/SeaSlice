@@ -1,0 +1,17 @@
+=== Run: ufo | model=seaslice_pro | ds=ufo | params=295.75K | train=1200 val=300 | epochs=140 ===
+[Ep 001/140] loss=0.1753 l1=0.0502 lr=4.20e-04 dt=74.3s | val_PSNR=22.60 val_SSIM=0.8155 phys=21.28 | best=22.60@1
+[Ep 010/140] loss=0.1390 l1=0.0393 lr=1.49e-03 dt=56.5s | val_PSNR=26.23 val_SSIM=0.8556 phys=25.03 | best=26.23@10
+[Ep 020/140] loss=0.1318 l1=0.0373 lr=1.45e-03 dt=56.2s | val_PSNR=26.75 val_SSIM=0.8670 phys=25.47 | best=26.75@20
+[Ep 030/140] loss=0.1277 l1=0.0358 lr=1.38e-03 dt=56.4s | val_PSNR=27.14 val_SSIM=0.8726 phys=25.61 | best=27.14@30
+[Ep 040/140] loss=0.1232 l1=0.0339 lr=1.26e-03 dt=56.7s | val_PSNR=27.43 val_SSIM=0.8754 phys=25.72 | best=27.43@40
+[Ep 050/140] loss=0.1203 l1=0.0327 lr=1.13e-03 dt=61.6s | val_PSNR=27.60 val_SSIM=0.8766 phys=25.78 | best=27.60@50
+[Ep 060/140] loss=0.1176 l1=0.0315 lr=9.65e-04 dt=57.0s | val_PSNR=27.75 val_SSIM=0.8779 phys=25.85 | best=27.75@60
+[Ep 070/140] loss=0.1153 l1=0.0304 lr=7.94e-04 dt=57.2s | val_PSNR=27.82 val_SSIM=0.8788 phys=25.90 | best=27.82@70
+[Ep 080/140] loss=0.1128 l1=0.0291 lr=6.20e-04 dt=57.4s | val_PSNR=27.88 val_SSIM=0.8792 phys=25.94 | best=27.88@80
+[Ep 090/140] loss=0.1099 l1=0.0278 lr=4.54e-04 dt=57.2s | val_PSNR=27.94 val_SSIM=0.8796 phys=25.98 | best=27.94@90
+[Ep 100/140] loss=0.1077 l1=0.0266 lr=3.03e-04 dt=57.4s | val_PSNR=27.98 val_SSIM=0.8801 phys=26.01 | best=27.98@100
+[Ep 110/140] loss=0.1063 l1=0.0259 lr=1.76e-04 dt=58.0s | val_PSNR=28.03 val_SSIM=0.8807 phys=26.02 | best=28.03@110
+[Ep 120/140] loss=0.1052 l1=0.0254 lr=8.07e-05 dt=59.1s | val_PSNR=28.02 val_SSIM=0.8807 phys=26.04 | best=28.03@110
+[Ep 130/140] loss=0.1049 l1=0.0253 lr=2.12e-05 dt=57.3s | val_PSNR=28.05 val_SSIM=0.8809 phys=26.04 | best=28.05@130
+[Ep 140/140] loss=0.1047 l1=0.0251 lr=1.00e-06 dt=64.9s | val_PSNR=28.05 val_SSIM=0.8809 phys=26.05 | best=28.05@140
+=== DONE ufo: test_PSNR=27.87 test_SSIM=0.8794 test_MSE=130.03 (123.8 min) ===

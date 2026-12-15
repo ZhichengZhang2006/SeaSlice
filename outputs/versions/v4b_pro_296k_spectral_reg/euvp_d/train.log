@@ -1,0 +1,5 @@
+=== Run: euvp_d | model=seaslice_pro | ds=euvp_d | params=295.75K | train=4440 val=555 | epochs=50 ===
+[Ep 001/50] loss=0.2007 l1=0.0715 lr=4.20e-04 dt=321.6s | val_PSNR=21.06 val_SSIM=0.8939 phys=18.58 | best=21.06@1
+[Ep 005/50] loss=0.1777 l1=0.0649 lr=1.50e-03 dt=412.0s | val_PSNR=22.16 val_SSIM=0.9072 phys=20.44 | best=22.16@5
+[Ep 010/50] loss=0.1724 l1=0.0628 lr=1.45e-03 dt=333.1s | val_PSNR=22.37 val_SSIM=0.9103 phys=20.65 | best=22.37@10
+[Ep 015/50] loss=0.1682 l1=0.0608 lr=1.32e-03 dt=283.6s | val_PSNR=22.52 val_SSIM=0.9127 phys=20.80 | best=22.52@15

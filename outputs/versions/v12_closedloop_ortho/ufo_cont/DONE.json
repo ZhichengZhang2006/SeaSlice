@@ -1,0 +1,13 @@
+{
+  "run": "ufo_cont",
+  "model": "v12_closedloop_ortho",
+  "dataset": "ufo",
+  "params": 292966,
+  "best_epoch": 70,
+  "best_val_psnr": 28.021,
+  "best_val_ssim": 0.8787,
+  "test_psnr": 27.996,
+  "test_ssim": 0.8779,
+  "test_mse": 125.588,
+  "total_min": 79.45
+}

@@ -1,0 +1,13 @@
+{
+  "run": "ufo",
+  "model": "v14_spectral_closedloop_ortho",
+  "dataset": "ufo",
+  "params": 286304,
+  "best_epoch": 170,
+  "best_val_psnr": 28.057,
+  "best_val_ssim": 0.8794,
+  "test_psnr": 27.758,
+  "test_ssim": 0.8779,
+  "test_mse": 134.545,
+  "total_min": 111.47
+}

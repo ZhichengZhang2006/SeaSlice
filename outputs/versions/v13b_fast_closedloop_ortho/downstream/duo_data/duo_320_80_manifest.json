@@ -1,0 +1,2030 @@
+{
+  "seed": 42,
+  "n_train": 320,
+  "n_test": 80,
+  "names": {
+    "0": "holothurian",
+    "1": "echinus",
+    "2": "scallop",
+    "3": "starfish"
+  },
+  "class_box_counts": {
+    "train": {
+      "holothurian": 330,
+      "echinus": 2090,
+      "scallop": 68,
+      "starfish": 636
+    },
+    "val": {
+      "holothurian": 74,
+      "echinus": 375,
+      "scallop": 35,
+      "starfish": 154
+    }
+  },
+  "zero_hash_overlap": true,
+  "train_images": [
+    {
+      "image_id": 6529,
+      "file_name": "6529.jpg",
+      "n_boxes": 10
+    },
+    {
+      "image_id": 3963,
+      "file_name": "3963.jpg",
+      "n_boxes": 7
+    },
+    {
+      "image_id": 36,
+      "file_name": "36.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 4804,
+      "file_name": "4804.jpg",
+      "n_boxes": 7
+    },
+    {
+      "image_id": 3817,
+      "file_name": "3817.jpg",
+      "n_boxes": 9
+    },
+    {
+      "image_id": 975,
+      "file_name": "975.jpg",
+      "n_boxes": 9
+    },
+    {
+      "image_id": 4747,
+      "file_name": "4747.jpg",
+      "n_boxes": 6
+    },
+    {
+      "image_id": 1194,
+      "file_name": "1194.jpg",
+      "n_boxes": 10
+    },
+    {
+      "image_id": 2194,
+      "file_name": "2194.jpg",
+      "n_boxes": 10
+    },
+    {
+      "image_id": 5058,
+      "file_name": "5058.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 3092,
+      "file_name": "3092.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 5360,
+      "file_name": "5360.jpg",
+      "n_boxes": 17
+    },
+    {
+      "image_id": 3751,
+      "file_name": "3751.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 829,
+      "file_name": "829.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 3493,
+      "file_name": "3493.jpg",
+      "n_boxes": 6
+    },
+    {
+      "image_id": 6374,
+      "file_name": "6374.jpg",
+      "n_boxes": 9
+    },
+    {
+      "image_id": 4259,
+      "file_name": "4259.jpg",
+      "n_boxes": 11
+    },
+    {
+      "image_id": 3845,
+      "file_name": "3845.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 5911,
+      "file_name": "5911.jpg",
+      "n_boxes": 15
+    },
+    {
+      "image_id": 4200,
+      "file_name": "4200.jpg",
+      "n_boxes": 1
+    },
+    {
+      "image_id": 6404,
+      "file_name": "6404.jpg",
+      "n_boxes": 7
+    },
+    {
+      "image_id": 1801,
+      "file_name": "1801.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 2351,
+      "file_name": "2351.jpg",
+      "n_boxes": 10
+    },
+    {
+      "image_id": 63,
+      "file_name": "63.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 2470,
+      "file_name": "2470.jpg",
+      "n_boxes": 9
+    },
+    {
+      "image_id": 2935,
+      "file_name": "2935.jpg",
+      "n_boxes": 13
+    },
+    {
+      "image_id": 2068,
+      "file_name": "2068.jpg",
+      "n_boxes": 31
+    },
+    {
+      "image_id": 5040,
+      "file_name": "5040.jpg",
+      "n_boxes": 9
+    },
+    {
+      "image_id": 1211,
+      "file_name": "1211.jpg",
+      "n_boxes": 40
+    },
+    {
+      "image_id": 319,
+      "file_name": "319.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 3969,
+      "file_name": "3969.jpg",
+      "n_boxes": 8
+    },
+    {
+      "image_id": 2494,
+      "file_name": "2494.jpg",
+      "n_boxes": 9
+    },
+    {
+      "image_id": 3337,
+      "file_name": "3337.jpg",
+      "n_boxes": 6
+    },
+    {
+      "image_id": 2390,
+      "file_name": "2390.jpg",
+      "n_boxes": 18
+    },
+    {
+      "image_id": 6572,
+      "file_name": "6572.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 5582,
+      "file_name": "5582.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 4514,
+      "file_name": "4514.jpg",
+      "n_boxes": 14
+    },
+    {
+      "image_id": 5691,
+      "file_name": "5691.jpg",
+      "n_boxes": 61
+    },
+    {
+      "image_id": 455,
+      "file_name": "455.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 5115,
+      "file_name": "5115.jpg",
+      "n_boxes": 14
+    },
+    {
+      "image_id": 797,
+      "file_name": "797.jpg",
+      "n_boxes": 10
+    },
+    {
+      "image_id": 2261,
+      "file_name": "2261.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 5146,
+      "file_name": "5146.jpg",
+      "n_boxes": 11
+    },
+    {
+      "image_id": 2320,
+      "file_name": "2320.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 1376,
+      "file_name": "1376.jpg",
+      "n_boxes": 6
+    },
+    {
+      "image_id": 4141,
+      "file_name": "4141.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 6253,
+      "file_name": "6253.jpg",
+      "n_boxes": 8
+    },
+    {
+      "image_id": 6112,
+      "file_name": "6112.jpg",
+      "n_boxes": 12
+    },
+    {
+      "image_id": 3954,
+      "file_name": "3954.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 1083,
+      "file_name": "1083.jpg",
+      "n_boxes": 17
+    },
+    {
+      "image_id": 791,
+      "file_name": "791.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 2492,
+      "file_name": "2492.jpg",
+      "n_boxes": 22
+    },
+    {
+      "image_id": 6079,
+      "file_name": "6079.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 2139,
+      "file_name": "2139.jpg",
+      "n_boxes": 10
+    },
+    {
+      "image_id": 1835,
+      "file_name": "1835.jpg",
+      "n_boxes": 44
+    },
+    {
+      "image_id": 2303,
+      "file_name": "2303.jpg",
+      "n_boxes": 15
+    },
+    {
+      "image_id": 238,
+      "file_name": "238.jpg",
+      "n_boxes": 9
+    },
+    {
+      "image_id": 3884,
+      "file_name": "3884.jpg",
+      "n_boxes": 9
+    },
+    {
+      "image_id": 6293,
+      "file_name": "6293.jpg",
+      "n_boxes": 6
+    },
+    {
+      "image_id": 2367,
+      "file_name": "2367.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 93,
+      "file_name": "93.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 809,
+      "file_name": "809.jpg",
+      "n_boxes": 13
+    },
+    {
+      "image_id": 5834,
+      "file_name": "5834.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 330,
+      "file_name": "330.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 6335,
+      "file_name": "6335.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 641,
+      "file_name": "641.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 4437,
+      "file_name": "4437.jpg",
+      "n_boxes": 15
+    },
+    {
+      "image_id": 6102,
+      "file_name": "6102.jpg",
+      "n_boxes": 8
+    },
+    {
+      "image_id": 3349,
+      "file_name": "3349.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 4281,
+      "file_name": "4281.jpg",
+      "n_boxes": 19
+    },
+    {
+      "image_id": 600,
+      "file_name": "600.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 861,
+      "file_name": "861.jpg",
+      "n_boxes": 10
+    },
+    {
+      "image_id": 1468,
+      "file_name": "1468.jpg",
+      "n_boxes": 8
+    },
+    {
+      "image_id": 2456,
+      "file_name": "2456.jpg",
+      "n_boxes": 8
+    },
+    {
+      "image_id": 2238,
+      "file_name": "2238.jpg",
+      "n_boxes": 9
+    },
+    {
+      "image_id": 2212,
+      "file_name": "2212.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 4079,
+      "file_name": "4079.jpg",
+      "n_boxes": 7
+    },
+    {
+      "image_id": 2177,
+      "file_name": "2177.jpg",
+      "n_boxes": 1
+    },
+    {
+      "image_id": 1380,
+      "file_name": "1380.jpg",
+      "n_boxes": 8
+    },
+    {
+      "image_id": 5747,
+      "file_name": "5747.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 3785,
+      "file_name": "3785.jpg",
+      "n_boxes": 6
+    },
+    {
+      "image_id": 4805,
+      "file_name": "4805.jpg",
+      "n_boxes": 6
+    },
+    {
+      "image_id": 4383,
+      "file_name": "4383.jpg",
+      "n_boxes": 13
+    },
+    {
+      "image_id": 6078,
+      "file_name": "6078.jpg",
+      "n_boxes": 7
+    },
+    {
+      "image_id": 6239,
+      "file_name": "6239.jpg",
+      "n_boxes": 17
+    },
+    {
+      "image_id": 297,
+      "file_name": "297.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 4771,
+      "file_name": "4771.jpg",
+      "n_boxes": 6
+    },
+    {
+      "image_id": 2092,
+      "file_name": "2092.jpg",
+      "n_boxes": 8
+    },
+    {
+      "image_id": 5816,
+      "file_name": "5816.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 5267,
+      "file_name": "5267.jpg",
+      "n_boxes": 6
+    },
+    {
+      "image_id": 5516,
+      "file_name": "5516.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 5118,
+      "file_name": "5118.jpg",
+      "n_boxes": 20
+    },
+    {
+      "image_id": 3542,
+      "file_name": "3542.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 1293,
+      "file_name": "1293.jpg",
+      "n_boxes": 10
+    },
+    {
+      "image_id": 3378,
+      "file_name": "3378.jpg",
+      "n_boxes": 6
+    },
+    {
+      "image_id": 5330,
+      "file_name": "5330.jpg",
+      "n_boxes": 8
+    },
+    {
+      "image_id": 2279,
+      "file_name": "2279.jpg",
+      "n_boxes": 25
+    },
+    {
+      "image_id": 3215,
+      "file_name": "3215.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 3715,
+      "file_name": "3715.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 1609,
+      "file_name": "1609.jpg",
+      "n_boxes": 13
+    },
+    {
+      "image_id": 5697,
+      "file_name": "5697.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 4663,
+      "file_name": "4663.jpg",
+      "n_boxes": 7
+    },
+    {
+      "image_id": 4988,
+      "file_name": "4988.jpg",
+      "n_boxes": 19
+    },
+    {
+      "image_id": 2647,
+      "file_name": "2647.jpg",
+      "n_boxes": 12
+    },
+    {
+      "image_id": 1857,
+      "file_name": "1857.jpg",
+      "n_boxes": 1
+    },
+    {
+      "image_id": 1551,
+      "file_name": "1551.jpg",
+      "n_boxes": 1
+    },
+    {
+      "image_id": 1728,
+      "file_name": "1728.jpg",
+      "n_boxes": 6
+    },
+    {
+      "image_id": 5944,
+      "file_name": "5944.jpg",
+      "n_boxes": 7
+    },
+    {
+      "image_id": 409,
+      "file_name": "409.jpg",
+      "n_boxes": 9
+    },
+    {
+      "image_id": 4538,
+      "file_name": "4538.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 464,
+      "file_name": "464.jpg",
+      "n_boxes": 12
+    },
+    {
+      "image_id": 3713,
+      "file_name": "3713.jpg",
+      "n_boxes": 23
+    },
+    {
+      "image_id": 1383,
+      "file_name": "1383.jpg",
+      "n_boxes": 7
+    },
+    {
+      "image_id": 1623,
+      "file_name": "1623.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 228,
+      "file_name": "228.jpg",
+      "n_boxes": 9
+    },
+    {
+      "image_id": 2501,
+      "file_name": "2501.jpg",
+      "n_boxes": 1
+    },
+    {
+      "image_id": 4889,
+      "file_name": "4889.jpg",
+      "n_boxes": 9
+    },
+    {
+      "image_id": 2330,
+      "file_name": "2330.jpg",
+      "n_boxes": 12
+    },
+    {
+      "image_id": 271,
+      "file_name": "271.jpg",
+      "n_boxes": 7
+    },
+    {
+      "image_id": 4261,
+      "file_name": "4261.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 2926,
+      "file_name": "2926.jpg",
+      "n_boxes": 15
+    },
+    {
+      "image_id": 5984,
+      "file_name": "5984.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 11,
+      "file_name": "11.jpg",
+      "n_boxes": 21
+    },
+    {
+      "image_id": 1847,
+      "file_name": "1847.jpg",
+      "n_boxes": 7
+    },
+    {
+      "image_id": 870,
+      "file_name": "870.jpg",
+      "n_boxes": 13
+    },
+    {
+      "image_id": 2978,
+      "file_name": "2978.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 5995,
+      "file_name": "5995.jpg",
+      "n_boxes": 13
+    },
+    {
+      "image_id": 2633,
+      "file_name": "2633.jpg",
+      "n_boxes": 8
+    },
+    {
+      "image_id": 6045,
+      "file_name": "6045.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 5251,
+      "file_name": "5251.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 105,
+      "file_name": "105.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 4358,
+      "file_name": "4358.jpg",
+      "n_boxes": 6
+    },
+    {
+      "image_id": 4440,
+      "file_name": "4440.jpg",
+      "n_boxes": 10
+    },
+    {
+      "image_id": 4664,
+      "file_name": "4664.jpg",
+      "n_boxes": 19
+    },
+    {
+      "image_id": 6166,
+      "file_name": "6166.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 5449,
+      "file_name": "5449.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 5671,
+      "file_name": "5671.jpg",
+      "n_boxes": 11
+    },
+    {
+      "image_id": 1558,
+      "file_name": "1558.jpg",
+      "n_boxes": 11
+    },
+    {
+      "image_id": 2179,
+      "file_name": "2179.jpg",
+      "n_boxes": 1
+    },
+    {
+      "image_id": 2035,
+      "file_name": "2035.jpg",
+      "n_boxes": 12
+    },
+    {
+      "image_id": 891,
+      "file_name": "891.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 5550,
+      "file_name": "5550.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 5196,
+      "file_name": "5196.jpg",
+      "n_boxes": 7
+    },
+    {
+      "image_id": 1565,
+      "file_name": "1565.jpg",
+      "n_boxes": 9
+    },
+    {
+      "image_id": 6316,
+      "file_name": "6316.jpg",
+      "n_boxes": 14
+    },
+    {
+      "image_id": 5953,
+      "file_name": "5953.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 1394,
+      "file_name": "1394.jpg",
+      "n_boxes": 12
+    },
+    {
+      "image_id": 4691,
+      "file_name": "4691.jpg",
+      "n_boxes": 8
+    },
+    {
+      "image_id": 4868,
+      "file_name": "4868.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 3741,
+      "file_name": "3741.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 5910,
+      "file_name": "5910.jpg",
+      "n_boxes": 23
+    },
+    {
+      "image_id": 5080,
+      "file_name": "5080.jpg",
+      "n_boxes": 6
+    },
+    {
+      "image_id": 1869,
+      "file_name": "1869.jpg",
+      "n_boxes": 22
+    },
+    {
+      "image_id": 10,
+      "file_name": "10.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 5489,
+      "file_name": "5489.jpg",
+      "n_boxes": 6
+    },
+    {
+      "image_id": 2287,
+      "file_name": "2287.jpg",
+      "n_boxes": 13
+    },
+    {
+      "image_id": 2410,
+      "file_name": "2410.jpg",
+      "n_boxes": 22
+    },
+    {
+      "image_id": 6548,
+      "file_name": "6548.jpg",
+      "n_boxes": 28
+    },
+    {
+      "image_id": 2242,
+      "file_name": "2242.jpg",
+      "n_boxes": 11
+    },
+    {
+      "image_id": 6199,
+      "file_name": "6199.jpg",
+      "n_boxes": 11
+    },
+    {
+      "image_id": 1516,
+      "file_name": "1516.jpg",
+      "n_boxes": 8
+    },
+    {
+      "image_id": 5538,
+      "file_name": "5538.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 1821,
+      "file_name": "1821.jpg",
+      "n_boxes": 7
+    },
+    {
+      "image_id": 3852,
+      "file_name": "3852.jpg",
+      "n_boxes": 14
+    },
+    {
+      "image_id": 4207,
+      "file_name": "4207.jpg",
+      "n_boxes": 10
+    },
+    {
+      "image_id": 2525,
+      "file_name": "2525.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 116,
+      "file_name": "116.jpg",
+      "n_boxes": 18
+    },
+    {
+      "image_id": 989,
+      "file_name": "989.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 2192,
+      "file_name": "2192.jpg",
+      "n_boxes": 29
+    },
+    {
+      "image_id": 5576,
+      "file_name": "5576.jpg",
+      "n_boxes": 11
+    },
+    {
+      "image_id": 3808,
+      "file_name": "3808.jpg",
+      "n_boxes": 6
+    },
+    {
+      "image_id": 1309,
+      "file_name": "1309.jpg",
+      "n_boxes": 13
+    },
+    {
+      "image_id": 1956,
+      "file_name": "1956.jpg",
+      "n_boxes": 1
+    },
+    {
+      "image_id": 5486,
+      "file_name": "5486.jpg",
+      "n_boxes": 8
+    },
+    {
+      "image_id": 5932,
+      "file_name": "5932.jpg",
+      "n_boxes": 27
+    },
+    {
+      "image_id": 6216,
+      "file_name": "6216.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 3505,
+      "file_name": "3505.jpg",
+      "n_boxes": 32
+    },
+    {
+      "image_id": 4055,
+      "file_name": "4055.jpg",
+      "n_boxes": 11
+    },
+    {
+      "image_id": 689,
+      "file_name": "689.jpg",
+      "n_boxes": 17
+    },
+    {
+      "image_id": 159,
+      "file_name": "159.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 5463,
+      "file_name": "5463.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 6512,
+      "file_name": "6512.jpg",
+      "n_boxes": 7
+    },
+    {
+      "image_id": 4886,
+      "file_name": "4886.jpg",
+      "n_boxes": 9
+    },
+    {
+      "image_id": 2111,
+      "file_name": "2111.jpg",
+      "n_boxes": 6
+    },
+    {
+      "image_id": 3192,
+      "file_name": "3192.jpg",
+      "n_boxes": 1
+    },
+    {
+      "image_id": 3531,
+      "file_name": "3531.jpg",
+      "n_boxes": 7
+    },
+    {
+      "image_id": 3686,
+      "file_name": "3686.jpg",
+      "n_boxes": 15
+    },
+    {
+      "image_id": 5548,
+      "file_name": "5548.jpg",
+      "n_boxes": 6
+    },
+    {
+      "image_id": 3783,
+      "file_name": "3783.jpg",
+      "n_boxes": 43
+    },
+    {
+      "image_id": 6195,
+      "file_name": "6195.jpg",
+      "n_boxes": 10
+    },
+    {
+      "image_id": 1950,
+      "file_name": "1950.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 1351,
+      "file_name": "1351.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 2906,
+      "file_name": "2906.jpg",
+      "n_boxes": 10
+    },
+    {
+      "image_id": 1673,
+      "file_name": "1673.jpg",
+      "n_boxes": 6
+    },
+    {
+      "image_id": 42,
+      "file_name": "42.jpg",
+      "n_boxes": 17
+    },
+    {
+      "image_id": 2786,
+      "file_name": "2786.jpg",
+      "n_boxes": 9
+    },
+    {
+      "image_id": 4058,
+      "file_name": "4058.jpg",
+      "n_boxes": 6
+    },
+    {
+      "image_id": 4397,
+      "file_name": "4397.jpg",
+      "n_boxes": 11
+    },
+    {
+      "image_id": 2108,
+      "file_name": "2108.jpg",
+      "n_boxes": 9
+    },
+    {
+      "image_id": 2666,
+      "file_name": "2666.jpg",
+      "n_boxes": 11
+    },
+    {
+      "image_id": 2875,
+      "file_name": "2875.jpg",
+      "n_boxes": 13
+    },
+    {
+      "image_id": 2961,
+      "file_name": "2961.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 832,
+      "file_name": "832.jpg",
+      "n_boxes": 32
+    },
+    {
+      "image_id": 1711,
+      "file_name": "1711.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 2804,
+      "file_name": "2804.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 372,
+      "file_name": "372.jpg",
+      "n_boxes": 10
+    },
+    {
+      "image_id": 4484,
+      "file_name": "4484.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 3856,
+      "file_name": "3856.jpg",
+      "n_boxes": 11
+    },
+    {
+      "image_id": 1472,
+      "file_name": "1472.jpg",
+      "n_boxes": 16
+    },
+    {
+      "image_id": 5163,
+      "file_name": "5163.jpg",
+      "n_boxes": 14
+    },
+    {
+      "image_id": 5718,
+      "file_name": "5718.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 2189,
+      "file_name": "2189.jpg",
+      "n_boxes": 9
+    },
+    {
+      "image_id": 6397,
+      "file_name": "6397.jpg",
+      "n_boxes": 21
+    },
+    {
+      "image_id": 5588,
+      "file_name": "5588.jpg",
+      "n_boxes": 6
+    },
+    {
+      "image_id": 4367,
+      "file_name": "4367.jpg",
+      "n_boxes": 18
+    },
+    {
+      "image_id": 5949,
+      "file_name": "5949.jpg",
+      "n_boxes": 8
+    },
+    {
+      "image_id": 6177,
+      "file_name": "6177.jpg",
+      "n_boxes": 13
+    },
+    {
+      "image_id": 1388,
+      "file_name": "1388.jpg",
+      "n_boxes": 17
+    },
+    {
+      "image_id": 1424,
+      "file_name": "1424.jpg",
+      "n_boxes": 11
+    },
+    {
+      "image_id": 1363,
+      "file_name": "1363.jpg",
+      "n_boxes": 11
+    },
+    {
+      "image_id": 3028,
+      "file_name": "3028.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 3288,
+      "file_name": "3288.jpg",
+      "n_boxes": 51
+    },
+    {
+      "image_id": 3567,
+      "file_name": "3567.jpg",
+      "n_boxes": 10
+    },
+    {
+      "image_id": 3733,
+      "file_name": "3733.jpg",
+      "n_boxes": 7
+    },
+    {
+      "image_id": 2691,
+      "file_name": "2691.jpg",
+      "n_boxes": 6
+    },
+    {
+      "image_id": 5744,
+      "file_name": "5744.jpg",
+      "n_boxes": 9
+    },
+    {
+      "image_id": 3606,
+      "file_name": "3606.jpg",
+      "n_boxes": 15
+    },
+    {
+      "image_id": 6370,
+      "file_name": "6370.jpg",
+      "n_boxes": 9
+    },
+    {
+      "image_id": 1581,
+      "file_name": "1581.jpg",
+      "n_boxes": 11
+    },
+    {
+      "image_id": 3113,
+      "file_name": "3113.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 1492,
+      "file_name": "1492.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 4075,
+      "file_name": "4075.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 4111,
+      "file_name": "4111.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 171,
+      "file_name": "171.jpg",
+      "n_boxes": 1
+    },
+    {
+      "image_id": 6196,
+      "file_name": "6196.jpg",
+      "n_boxes": 1
+    },
+    {
+      "image_id": 1737,
+      "file_name": "1737.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 1256,
+      "file_name": "1256.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 1335,
+      "file_name": "1335.jpg",
+      "n_boxes": 14
+    },
+    {
+      "image_id": 5708,
+      "file_name": "5708.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 5559,
+      "file_name": "5559.jpg",
+      "n_boxes": 28
+    },
+    {
+      "image_id": 3722,
+      "file_name": "3722.jpg",
+      "n_boxes": 11
+    },
+    {
+      "image_id": 2720,
+      "file_name": "2720.jpg",
+      "n_boxes": 1
+    },
+    {
+      "image_id": 3773,
+      "file_name": "3773.jpg",
+      "n_boxes": 8
+    },
+    {
+      "image_id": 3289,
+      "file_name": "3289.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 2072,
+      "file_name": "2072.jpg",
+      "n_boxes": 14
+    },
+    {
+      "image_id": 3916,
+      "file_name": "3916.jpg",
+      "n_boxes": 1
+    },
+    {
+      "image_id": 3135,
+      "file_name": "3135.jpg",
+      "n_boxes": 15
+    },
+    {
+      "image_id": 6337,
+      "file_name": "6337.jpg",
+      "n_boxes": 16
+    },
+    {
+      "image_id": 6488,
+      "file_name": "6488.jpg",
+      "n_boxes": 16
+    },
+    {
+      "image_id": 4996,
+      "file_name": "4996.jpg",
+      "n_boxes": 9
+    },
+    {
+      "image_id": 3049,
+      "file_name": "3049.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 4508,
+      "file_name": "4508.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 3346,
+      "file_name": "3346.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 1788,
+      "file_name": "1788.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 5357,
+      "file_name": "5357.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 4030,
+      "file_name": "4030.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 6020,
+      "file_name": "6020.jpg",
+      "n_boxes": 16
+    },
+    {
+      "image_id": 1862,
+      "file_name": "1862.jpg",
+      "n_boxes": 13
+    },
+    {
+      "image_id": 5496,
+      "file_name": "5496.jpg",
+      "n_boxes": 44
+    },
+    {
+      "image_id": 3388,
+      "file_name": "3388.jpg",
+      "n_boxes": 8
+    },
+    {
+      "image_id": 546,
+      "file_name": "546.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 6089,
+      "file_name": "6089.jpg",
+      "n_boxes": 20
+    },
+    {
+      "image_id": 4681,
+      "file_name": "4681.jpg",
+      "n_boxes": 18
+    },
+    {
+      "image_id": 525,
+      "file_name": "525.jpg",
+      "n_boxes": 9
+    },
+    {
+      "image_id": 2732,
+      "file_name": "2732.jpg",
+      "n_boxes": 22
+    },
+    {
+      "image_id": 2430,
+      "file_name": "2430.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 5852,
+      "file_name": "5852.jpg",
+      "n_boxes": 6
+    },
+    {
+      "image_id": 4949,
+      "file_name": "4949.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 2495,
+      "file_name": "2495.jpg",
+      "n_boxes": 31
+    },
+    {
+      "image_id": 6246,
+      "file_name": "6246.jpg",
+      "n_boxes": 7
+    },
+    {
+      "image_id": 763,
+      "file_name": "763.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 3179,
+      "file_name": "3179.jpg",
+      "n_boxes": 22
+    },
+    {
+      "image_id": 1244,
+      "file_name": "1244.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 1763,
+      "file_name": "1763.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 606,
+      "file_name": "606.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 4935,
+      "file_name": "4935.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 1288,
+      "file_name": "1288.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 5160,
+      "file_name": "5160.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 6297,
+      "file_name": "6297.jpg",
+      "n_boxes": 6
+    },
+    {
+      "image_id": 779,
+      "file_name": "779.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 4834,
+      "file_name": "4834.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 276,
+      "file_name": "276.jpg",
+      "n_boxes": 1
+    },
+    {
+      "image_id": 1980,
+      "file_name": "1980.jpg",
+      "n_boxes": 8
+    },
+    {
+      "image_id": 1659,
+      "file_name": "1659.jpg",
+      "n_boxes": 11
+    },
+    {
+      "image_id": 4654,
+      "file_name": "4654.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 3061,
+      "file_name": "3061.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 696,
+      "file_name": "696.jpg",
+      "n_boxes": 15
+    },
+    {
+      "image_id": 6326,
+      "file_name": "6326.jpg",
+      "n_boxes": 42
+    },
+    {
+      "image_id": 277,
+      "file_name": "277.jpg",
+      "n_boxes": 20
+    },
+    {
+      "image_id": 3914,
+      "file_name": "3914.jpg",
+      "n_boxes": 9
+    },
+    {
+      "image_id": 2176,
+      "file_name": "2176.jpg",
+      "n_boxes": 8
+    },
+    {
+      "image_id": 4006,
+      "file_name": "4006.jpg",
+      "n_boxes": 7
+    },
+    {
+      "image_id": 4985,
+      "file_name": "4985.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 761,
+      "file_name": "761.jpg",
+      "n_boxes": 1
+    },
+    {
+      "image_id": 1445,
+      "file_name": "1445.jpg",
+      "n_boxes": 7
+    },
+    {
+      "image_id": 350,
+      "file_name": "350.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 4419,
+      "file_name": "4419.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 686,
+      "file_name": "686.jpg",
+      "n_boxes": 15
+    },
+    {
+      "image_id": 3553,
+      "file_name": "3553.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 2307,
+      "file_name": "2307.jpg",
+      "n_boxes": 20
+    },
+    {
+      "image_id": 3197,
+      "file_name": "3197.jpg",
+      "n_boxes": 28
+    },
+    {
+      "image_id": 110,
+      "file_name": "110.jpg",
+      "n_boxes": 11
+    },
+    {
+      "image_id": 6362,
+      "file_name": "6362.jpg",
+      "n_boxes": 24
+    },
+    {
+      "image_id": 229,
+      "file_name": "229.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 421,
+      "file_name": "421.jpg",
+      "n_boxes": 16
+    },
+    {
+      "image_id": 3352,
+      "file_name": "3352.jpg",
+      "n_boxes": 8
+    },
+    {
+      "image_id": 6218,
+      "file_name": "6218.jpg",
+      "n_boxes": 6
+    },
+    {
+      "image_id": 258,
+      "file_name": "258.jpg",
+      "n_boxes": 11
+    },
+    {
+      "image_id": 506,
+      "file_name": "506.jpg",
+      "n_boxes": 14
+    },
+    {
+      "image_id": 6386,
+      "file_name": "6386.jpg",
+      "n_boxes": 37
+    },
+    {
+      "image_id": 4821,
+      "file_name": "4821.jpg",
+      "n_boxes": 12
+    },
+    {
+      "image_id": 5743,
+      "file_name": "5743.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 992,
+      "file_name": "992.jpg",
+      "n_boxes": 12
+    },
+    {
+      "image_id": 2447,
+      "file_name": "2447.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 6414,
+      "file_name": "6414.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 3344,
+      "file_name": "3344.jpg",
+      "n_boxes": 11
+    },
+    {
+      "image_id": 1176,
+      "file_name": "1176.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 3912,
+      "file_name": "3912.jpg",
+      "n_boxes": 9
+    },
+    {
+      "image_id": 3758,
+      "file_name": "3758.jpg",
+      "n_boxes": 17
+    },
+    {
+      "image_id": 4443,
+      "file_name": "4443.jpg",
+      "n_boxes": 11
+    }
+  ],
+  "test_images": [
+    {
+      "image_id": 47,
+      "file_name": "47.jpg",
+      "n_boxes": 19
+    },
+    {
+      "image_id": 1028,
+      "file_name": "1028.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 291,
+      "file_name": "291.jpg",
+      "n_boxes": 1
+    },
+    {
+      "image_id": 622,
+      "file_name": "622.jpg",
+      "n_boxes": 7
+    },
+    {
+      "image_id": 984,
+      "file_name": "984.jpg",
+      "n_boxes": 11
+    },
+    {
+      "image_id": 587,
+      "file_name": "587.jpg",
+      "n_boxes": 9
+    },
+    {
+      "image_id": 809,
+      "file_name": "809.jpg",
+      "n_boxes": 6
+    },
+    {
+      "image_id": 541,
+      "file_name": "541.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 706,
+      "file_name": "706.jpg",
+      "n_boxes": 13
+    },
+    {
+      "image_id": 966,
+      "file_name": "966.jpg",
+      "n_boxes": 24
+    },
+    {
+      "image_id": 949,
+      "file_name": "949.jpg",
+      "n_boxes": 11
+    },
+    {
+      "image_id": 806,
+      "file_name": "806.jpg",
+      "n_boxes": 8
+    },
+    {
+      "image_id": 798,
+      "file_name": "798.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 328,
+      "file_name": "328.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 584,
+      "file_name": "584.jpg",
+      "n_boxes": 28
+    },
+    {
+      "image_id": 976,
+      "file_name": "976.jpg",
+      "n_boxes": 6
+    },
+    {
+      "image_id": 580,
+      "file_name": "580.jpg",
+      "n_boxes": 1
+    },
+    {
+      "image_id": 998,
+      "file_name": "998.jpg",
+      "n_boxes": 1
+    },
+    {
+      "image_id": 849,
+      "file_name": "849.jpg",
+      "n_boxes": 20
+    },
+    {
+      "image_id": 374,
+      "file_name": "374.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 28,
+      "file_name": "28.jpg",
+      "n_boxes": 9
+    },
+    {
+      "image_id": 733,
+      "file_name": "733.jpg",
+      "n_boxes": 7
+    },
+    {
+      "image_id": 38,
+      "file_name": "38.jpg",
+      "n_boxes": 7
+    },
+    {
+      "image_id": 993,
+      "file_name": "993.jpg",
+      "n_boxes": 7
+    },
+    {
+      "image_id": 964,
+      "file_name": "964.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 513,
+      "file_name": "513.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 738,
+      "file_name": "738.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 409,
+      "file_name": "409.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 762,
+      "file_name": "762.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 724,
+      "file_name": "724.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 400,
+      "file_name": "400.jpg",
+      "n_boxes": 1
+    },
+    {
+      "image_id": 837,
+      "file_name": "837.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 407,
+      "file_name": "407.jpg",
+      "n_boxes": 24
+    },
+    {
+      "image_id": 123,
+      "file_name": "123.jpg",
+      "n_boxes": 15
+    },
+    {
+      "image_id": 631,
+      "file_name": "631.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 633,
+      "file_name": "633.jpg",
+      "n_boxes": 9
+    },
+    {
+      "image_id": 761,
+      "file_name": "761.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 18,
+      "file_name": "18.jpg",
+      "n_boxes": 7
+    },
+    {
+      "image_id": 641,
+      "file_name": "641.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 1078,
+      "file_name": "1078.jpg",
+      "n_boxes": 7
+    },
+    {
+      "image_id": 768,
+      "file_name": "768.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 386,
+      "file_name": "386.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 447,
+      "file_name": "447.jpg",
+      "n_boxes": 12
+    },
+    {
+      "image_id": 1100,
+      "file_name": "1100.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 1048,
+      "file_name": "1048.jpg",
+      "n_boxes": 9
+    },
+    {
+      "image_id": 34,
+      "file_name": "34.jpg",
+      "n_boxes": 12
+    },
+    {
+      "image_id": 13,
+      "file_name": "13.jpg",
+      "n_boxes": 13
+    },
+    {
+      "image_id": 100,
+      "file_name": "100.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 1060,
+      "file_name": "1060.jpg",
+      "n_boxes": 9
+    },
+    {
+      "image_id": 914,
+      "file_name": "914.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 893,
+      "file_name": "893.jpg",
+      "n_boxes": 11
+    },
+    {
+      "image_id": 594,
+      "file_name": "594.jpg",
+      "n_boxes": 8
+    },
+    {
+      "image_id": 151,
+      "file_name": "151.jpg",
+      "n_boxes": 1
+    },
+    {
+      "image_id": 1049,
+      "file_name": "1049.jpg",
+      "n_boxes": 7
+    },
+    {
+      "image_id": 843,
+      "file_name": "843.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 80,
+      "file_name": "80.jpg",
+      "n_boxes": 13
+    },
+    {
+      "image_id": 163,
+      "file_name": "163.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 781,
+      "file_name": "781.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 872,
+      "file_name": "872.jpg",
+      "n_boxes": 40
+    },
+    {
+      "image_id": 766,
+      "file_name": "766.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 196,
+      "file_name": "196.jpg",
+      "n_boxes": 7
+    },
+    {
+      "image_id": 899,
+      "file_name": "899.jpg",
+      "n_boxes": 15
+    },
+    {
+      "image_id": 577,
+      "file_name": "577.jpg",
+      "n_boxes": 1
+    },
+    {
+      "image_id": 521,
+      "file_name": "521.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 5,
+      "file_name": "5.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 203,
+      "file_name": "203.jpg",
+      "n_boxes": 27
+    },
+    {
+      "image_id": 121,
+      "file_name": "121.jpg",
+      "n_boxes": 16
+    },
+    {
+      "image_id": 715,
+      "file_name": "715.jpg",
+      "n_boxes": 8
+    },
+    {
+      "image_id": 508,
+      "file_name": "508.jpg",
+      "n_boxes": 7
+    },
+    {
+      "image_id": 744,
+      "file_name": "744.jpg",
+      "n_boxes": 9
+    },
+    {
+      "image_id": 265,
+      "file_name": "265.jpg",
+      "n_boxes": 4
+    },
+    {
+      "image_id": 189,
+      "file_name": "189.jpg",
+      "n_boxes": 2
+    },
+    {
+      "image_id": 367,
+      "file_name": "367.jpg",
+      "n_boxes": 3
+    },
+    {
+      "image_id": 575,
+      "file_name": "575.jpg",
+      "n_boxes": 6
+    },
+    {
+      "image_id": 334,
+      "file_name": "334.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 156,
+      "file_name": "156.jpg",
+      "n_boxes": 11
+    },
+    {
+      "image_id": 93,
+      "file_name": "93.jpg",
+      "n_boxes": 7
+    },
+    {
+      "image_id": 884,
+      "file_name": "884.jpg",
+      "n_boxes": 5
+    },
+    {
+      "image_id": 772,
+      "file_name": "772.jpg",
+      "n_boxes": 18
+    },
+    {
+      "image_id": 105,
+      "file_name": "105.jpg",
+      "n_boxes": 4
+    }
+  ]
+}

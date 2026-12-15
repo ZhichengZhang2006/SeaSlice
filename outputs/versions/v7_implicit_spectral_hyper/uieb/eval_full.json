@@ -1,0 +1,92 @@
+{
+  "ckpt": "outputs\\versions\\v7_implicit_spectral_hyper\\uieb\\best.pt",
+  "model_args": {
+    "model": "v7_implicit_spectral_hyper",
+    "dataset": "uieb",
+    "c": 32,
+    "c_ref": 32,
+    "n_steps": 1,
+    "grid_size": 16,
+    "grid_depth": 8,
+    "scan_mode": "none",
+    "no_residual": false,
+    "no_gain_gate": false,
+    "use_vgg": true,
+    "vgg_half": true,
+    "warmup_epochs": 5,
+    "drop_path": 0.08,
+    "weight_decay": 0.0003,
+    "mixup_prob": 0.0,
+    "epochs": 80,
+    "batch_size": 10,
+    "val_bs": 16,
+    "grad_accum": 1,
+    "lr": 0.002,
+    "size": 256,
+    "aug_size": 288,
+    "eval_size": 256,
+    "gpu_aug": true,
+    "amp_dtype": "bf16",
+    "resume": null,
+    "val_every": 10,
+    "patience": 0,
+    "seed": 42,
+    "num_workers": 0,
+    "no_cache": false,
+    "out_dir": "outputs\\versions\\v7_implicit_spectral_hyper\\uieb"
+  },
+  "tta": false,
+  "eval_size": 256,
+  "paired": {
+    "uieb": {
+      "n": 89,
+      "psnr": 23.6323,
+      "ssim": 0.9131,
+      "mse": 484.102,
+      "uiqm": 2.9742,
+      "uciqe": 0.3965,
+      "lpips": 0.1081
+    },
+    "lsui": {
+      "n": 428,
+      "psnr": 21.5029,
+      "ssim": 0.8476,
+      "mse": 758.785,
+      "uiqm": 2.9547,
+      "uciqe": 0.394,
+      "lpips": 0.2096
+    },
+    "euvp_s": {
+      "n": 219,
+      "psnr": 19.4308,
+      "ssim": 0.7764,
+      "mse": 956.137,
+      "uiqm": 2.9599,
+      "uciqe": 0.4246,
+      "lpips": 0.3079
+    }
+  },
+  "unpaired": {
+    "u45": {
+      "n": 45,
+      "uiqm": 3.1446,
+      "uciqe": 0.4151,
+      "entropy": 7.5499,
+      "niqe": 4.0726
+    },
+    "ch60": {
+      "n": 60,
+      "uiqm": 2.1448,
+      "uciqe": 0.3816,
+      "entropy": 7.3404,
+      "niqe": 5.3469
+    },
+    "euvp_unpaired": {
+      "n": 330,
+      "uiqm": 2.7949,
+      "uciqe": 0.3782,
+      "entropy": 7.2891,
+      "niqe": 4.2625
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "ckpt": "outputs\\versions\\v12_closedloop_ortho\\ufo_cont\\best.pt",
+  "model_args": {
+    "model": "v12_closedloop_ortho",
+    "dataset": "ufo",
+    "samples_per_domain": 1200,
+    "c": 32,
+    "c_ref": 32,
+    "n_steps": 1,
+    "grid_size": 16,
+    "grid_depth": 8,
+    "scan_mode": "none",
+    "no_residual": false,
+    "no_gain_gate": false,
+    "use_vgg": true,
+    "vgg_half": false,
+    "warmup_epochs": 3,
+    "drop_path": 0.05,
+    "weight_decay": 0.0002,
+    "mixup_prob": 0.0,
+    "epochs": 80,
+    "batch_size": 8,
+    "val_bs": 16,
+    "grad_accum": 1,
+    "lr": 0.001,
+    "size": 256,
+    "aug_size": 256,
+    "eval_size": 256,
+    "gpu_aug": true,
+    "amp_dtype": "bf16",
+    "resume": "outputs\\versions\\v12_closedloop_ortho\\ufo\\best.pt",
+    "val_every": 10,
+    "patience": 0,
+    "seed": 42,
+    "num_workers": 0,
+    "no_cache": false,
+    "out_dir": "outputs\\versions\\v12_closedloop_ortho\\ufo_cont"
+  },
+  "tta": false,
+  "tta_mode": "auto",
+  "eval_size": 256,
+  "paired": {
+    "ufo": {
+      "n": 120,
+      "psnr": 27.9978,
+      "ssim": 0.8779,
+      "mse": 125.467,
+      "uiqm": 2.7798,
+      "uciqe": 0.4149,
+      "lpips": 0.1147
+    }
+  },
+  "unpaired": {
+    "u45": {
+      "n": 45,
+      "uiqm": 2.4715,
+      "uciqe": 0.3743,
+      "entropy": 6.7358,
+      "niqe": 6.3784
+    },
+    "ch60": {
+      "n": 60,
+      "uiqm": 1.8001,
+      "uciqe": 0.3589,
+      "entropy": 6.3918,
+      "niqe": 6.9959
+    }
+  }
+}

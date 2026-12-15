@@ -1,0 +1,30 @@
+{
+  "method": "v13b_uieb",
+  "best_pt": "C:\\Users\\Zhingcheng Zhang\\Desktop\\SeaSlice\\outputs\\versions\\v13b_fast_closedloop_ortho\\downstream\\yolo_runs\\duo_v13b_uieb_yolov5s\\weights\\best.pt",
+  "epochs": 300,
+  "batch": 16,
+  "imgsz": 640,
+  "train_min": 37.94,
+  "precision": 0.8073,
+  "recall": 0.5861,
+  "map50": 0.6775,
+  "map50_95": 0.5179,
+  "per_class": {
+    "holothurian": {
+      "ap50": 0.6511,
+      "ap50_95": 0.483
+    },
+    "echinus": {
+      "ap50": 0.9006,
+      "ap50_95": 0.7148
+    },
+    "scallop": {
+      "ap50": 0.2961,
+      "ap50_95": 0.2181
+    },
+    "starfish": {
+      "ap50": 0.8622,
+      "ap50_95": 0.6555
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "run": "lsui_cont",
+  "model": "seaslice_pro",
+  "dataset": "lsui",
+  "params": 295749,
+  "best_epoch": 100,
+  "best_val_psnr": 30.195,
+  "best_val_ssim": 0.9267,
+  "test_psnr": 30.493,
+  "test_ssim": 0.9295,
+  "test_mse": 113.52,
+  "total_min": 279.48
+}

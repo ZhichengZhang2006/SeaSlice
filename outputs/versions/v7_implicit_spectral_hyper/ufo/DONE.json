@@ -1,0 +1,13 @@
+{
+  "run": "ufo",
+  "model": "v7_implicit_spectral_hyper",
+  "dataset": "ufo",
+  "params": 259101,
+  "best_epoch": 70,
+  "best_val_psnr": 27.595,
+  "best_val_ssim": 0.8763,
+  "test_psnr": 27.566,
+  "test_ssim": 0.8746,
+  "test_mse": 139.242,
+  "total_min": 69.72
+}

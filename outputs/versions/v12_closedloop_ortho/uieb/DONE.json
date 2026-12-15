@@ -1,0 +1,13 @@
+{
+  "run": "uieb",
+  "model": "v12_closedloop_ortho",
+  "dataset": "uieb",
+  "params": 292966,
+  "best_epoch": 50,
+  "best_val_psnr": 23.501,
+  "best_val_ssim": 0.9104,
+  "test_psnr": 24.236,
+  "test_ssim": 0.917,
+  "test_mse": 403.034,
+  "total_min": 73.35
+}

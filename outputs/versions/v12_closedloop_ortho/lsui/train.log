@@ -1,0 +1,13 @@
+=== Run: lsui | model=v12_closedloop_ortho | ds=lsui | params=292.97K | train=3423 val=428 | epochs=100 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/100] loss=0.2721 l1=0.0776 lr=4.20e-04 dt=186.0s | val_PSNR=20.73 val_SSIM=0.8425 phys=20.14 | best=20.73@1
+[Ep 010/100] loss=0.1592 l1=0.0430 lr=1.49e-03 dt=163.2s | val_PSNR=26.36 val_SSIM=0.9025 phys=24.66 | best=26.36@10
+[Ep 020/100] loss=0.1394 l1=0.0371 lr=1.41e-03 dt=161.7s | val_PSNR=27.50 val_SSIM=0.9104 phys=25.71 | best=27.50@20
+[Ep 030/100] loss=0.1292 l1=0.0341 lr=1.26e-03 dt=159.7s | val_PSNR=28.28 val_SSIM=0.9146 phys=26.35 | best=28.28@30
+[Ep 040/100] loss=0.1167 l1=0.0303 lr=1.05e-03 dt=159.4s | val_PSNR=28.95 val_SSIM=0.9176 phys=26.96 | best=28.95@40
+[Ep 050/100] loss=0.1096 l1=0.0281 lr=8.12e-04 dt=163.6s | val_PSNR=29.25 val_SSIM=0.9194 phys=27.23 | best=29.25@50
+[Ep 060/100] loss=0.1012 l1=0.0254 lr=5.67e-04 dt=160.7s | val_PSNR=29.60 val_SSIM=0.9209 phys=27.54 | best=29.60@60
+[Ep 070/100] loss=0.0933 l1=0.0227 lr=3.41e-04 dt=166.1s | val_PSNR=29.75 val_SSIM=0.9217 phys=27.72 | best=29.75@70
+[Ep 080/100] loss=0.0886 l1=0.0210 lr=1.59e-04 dt=168.6s | val_PSNR=29.88 val_SSIM=0.9222 phys=27.86 | best=29.88@80
+[Ep 090/100] loss=0.0850 l1=0.0198 lr=4.16e-05 dt=165.3s | val_PSNR=29.92 val_SSIM=0.9221 phys=27.92 | best=29.92@90
+[Ep 100/100] loss=0.0836 l1=0.0192 lr=1.00e-06 dt=167.8s | val_PSNR=29.93 val_SSIM=0.9221 phys=27.94 | best=29.93@100
+=== DONE lsui: test_PSNR=30.14 test_SSIM=0.9250 test_MSE=132.65 (269.7 min) ===
