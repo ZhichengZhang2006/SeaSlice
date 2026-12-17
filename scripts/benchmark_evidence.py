@@ -1,5 +1,6 @@
 """Same-device batch-one inference with trained weights. Interleave all models."""
 from pathlib import Path
+from hashlib import sha256
 import sys
 import time
 import numpy as np
@@ -32,6 +33,8 @@ def benchmark(models, output_file, settings, *, validation_weights=None):
         nets[key]=net.cuda().eval()
         source[key]=dict(path=str(file),epoch=ck['epoch'],params=sum(p.numel() for p in net.parameters()),
                          trainable=sum(p.numel() for p in net.parameters() if p.requires_grad))
+        if validation_weights is not None:
+            source[key].update(checkpoint=sha256(file.read_bytes()).hexdigest(), path=file.name)
     split = 'val' if validation_weights is not None else 'test'
     dataset=PairedDataset(*PAIRED_SPLITS['uieb'][split],train=False,cache_in_ram=False)
     if validation_weights is not None:
@@ -77,6 +80,8 @@ def benchmark(models, output_file, settings, *, validation_weights=None):
         summary={k:dict(median_ms=float(np.median([t['ms'] for t in v])),
                         max_increment_mib=max(t['peak_increment_mib'] for t in v),
                         q25_q75_ms=np.percentile([t['ms'] for t in v],[25,75]).tolist()) for k,v in records.items()}
+        for k, row in summary.items():
+            row["sustained_fps"] = 1000 / float(np.mean([t["ms"] for t in records[k]]))
         report[label]=dict(warmup=warmup,iters=iters,records=records,summary=summary)
         q.write(OUT/output_file,report)
 
