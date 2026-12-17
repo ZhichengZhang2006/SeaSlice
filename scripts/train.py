@@ -65,6 +65,7 @@ EXPLORATORY_MODELS = (
     "v18_p", "v18_e",
     "wwe_local",
     "wwe_width16",
+    "external_sfg", "external_aqua", "external_phaseformer", "external_cdf", "external_fdce",
     "v16_p_no_feedback", "v16_e_no_feedback",
     "v16_p_no_preview", "v16_e_no_preview",
     "v16_p_generic", "v16_e_generic",
@@ -246,8 +247,8 @@ def parse_args():
 
 def main():
     args = parse_args()
-    if args.model.startswith("v18_") and not getattr(args, "validation_only", False):
-        raise ValueError("v18 training requires --validation_only and --audit_val")
+    if args.model.startswith(("v18_", "external_")) and not getattr(args, "validation_only", False):
+        raise ValueError("Pilot training requires --validation_only and --audit_val")
     if getattr(args, "validation_only", False) and (
             args.dataset == "all5" or not getattr(args, "audit_val", False)):
         raise ValueError("--validation_only requires --audit_val and a single domain")
@@ -280,6 +281,9 @@ def main():
         if rel.startswith("baselines/") and not args.model.startswith("wwe_"):
             continue
         shutil.copy2(os.path.join(root_dir, rel), os.path.join(snap_dir, rel.replace("/", "_")))
+    if args.model.startswith("external_"):
+        for filename in ("pinned_uie.py", "sources.json"):
+            shutil.copy2(os.path.join(root_dir, "baselines", filename), snap_dir)
     cache = not args.no_cache
     sharp = is_pro_family
     val_bs = max(1, args.val_bs) if (args.eval_size > 0 or args.dataset == "all5") else 1

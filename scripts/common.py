@@ -36,6 +36,9 @@ def build_model(
     drop_path: float = 0.0,
     n_steps: int = 1,
 ):
+    if model_name.startswith("external_"):
+        from baselines.pinned_uie import ExternalUIE
+        return ExternalUIE(model_name[len("external_"):])
     if model_name == "seaslice_pro":
         return SeaSlicePro(
             c=c,

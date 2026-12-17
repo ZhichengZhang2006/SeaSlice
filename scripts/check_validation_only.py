@@ -37,6 +37,5 @@ def check(model="v16_e"):
 
 
 if __name__ == "__main__":
-    check()
-    check("v18_e")
-    check("v18_p")
+    for name in sys.argv[1:] or ("v16_e", "v18_e", "v18_p"):
+        check(name)
