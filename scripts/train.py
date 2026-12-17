@@ -237,12 +237,17 @@ def parse_args():
     ap.add_argument("--no_cache", action="store_true")
     ap.add_argument("--audit_val", action="store_true", default=argparse.SUPPRESS,
                     help="Additionally record a second EMA selection excluding train/val duplicates.")
+    ap.add_argument("--validation_only", action="store_true", default=argparse.SUPPRESS,
+                    help="Select audited EMA on validation only. Never construct a test loader.")
     ap.add_argument("--out_dir", required=True)
     return ap.parse_args()
 
 
 def main():
     args = parse_args()
+    if getattr(args, "validation_only", False) and (
+            args.dataset == "all5" or not getattr(args, "audit_val", False)):
+        raise ValueError("--validation_only requires --audit_val and a single domain")
     seed_everything(args.seed)
     os.makedirs(args.out_dir, exist_ok=True)
     dev = "cuda" if torch.cuda.is_available() else "cpu"
@@ -296,7 +301,6 @@ def main():
     else:
         train_inp, train_gt = PAIRED_SPLITS[args.dataset]["train"]
         val_inp, val_gt = PAIRED_SPLITS[args.dataset]["val"]
-        test_inp, test_gt = PAIRED_SPLITS[args.dataset]["test"]
         train_ds = PairedDataset(
             train_inp, train_gt, train=True, size=args.size, cache_in_ram=cache,
             preserve_sharp=sharp, gpu_aug=args.gpu_aug, aug_size=args.aug_size, return_u8=args.gpu_aug,
@@ -305,7 +309,10 @@ def main():
             val_inp, val_gt, train=False, cache_in_ram=cache, eval_size=args.eval_size,
             return_u8=(val_bs > 1),
         )
-        test_ds = PairedDataset(test_inp, test_gt, train=False, cache_in_ram=False, eval_size=args.eval_size)
+        test_ds = None
+        if not getattr(args, "validation_only", False):
+            test_ds = PairedDataset(*PAIRED_SPLITS[args.dataset]["test"], train=False,
+                                    cache_in_ram=False, eval_size=args.eval_size)
 
     train_loader = DataLoader(
         train_ds,
@@ -566,6 +573,19 @@ def main():
         {"model": net.state_dict(), "ema": ema_net.state_dict(), "args": vars(args), "epoch": args.epochs},
         os.path.join(args.out_dir, "last.pt"),
     )
+
+    if getattr(args, "validation_only", False):
+        selected = torch.load(os.path.join(args.out_dir, "best_audit.pt"),
+                              map_location="cpu", weights_only=True)
+        result = dict(model=args.model, dataset=args.dataset, seed=args.seed,
+                      validation_only=True, audit_epoch=selected["epoch"],
+                      audit_val_psnr=selected["val_psnr"], retained_val=selected["retained"],
+                      total_min=round((time.time() - t_start) / 60, 2))
+        with open(os.path.join(args.out_dir, "VALIDATED.json"), "w", encoding="utf-8") as f:
+            json.dump(result, f, indent=2)
+        log_msg(f"Validation only complete {result}")
+        writer.close()
+        return
 
     # Final in-domain test evaluation with best checkpoint (exact skimage metrics)
     best_ckpt = torch.load(os.path.join(args.out_dir, "best.pt"), map_location=dev, weights_only=False)
