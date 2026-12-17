@@ -126,6 +126,9 @@ def build_model(
         return LearnedPreview(model_name.split("_")[1].upper(), drop_path=drop_path)
     if model_name in ("v16_p_no_ortho", "v16_e_no_ortho"):
         return SeaSliceV16(model_name.split("_")[1].upper(), drop_path=drop_path, use_ortho=False)
+    if model_name in ("v18_p", "v18_e"):
+        from seaslice.v18 import SeaSliceV18
+        return SeaSliceV18(model_name[-1].upper(), drop_path=drop_path)
     if model_name == "v17_e":
         return SeaSliceV16("E", drop_path=drop_path, gain_decoder=True)
     if model_name in ("v16_p", "v16_e"):

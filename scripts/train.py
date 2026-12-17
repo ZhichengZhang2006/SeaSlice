@@ -62,6 +62,7 @@ EXPLORATORY_MODELS = (
     "v16_p",
     "v16_e",
     "v17_e",
+    "v18_p", "v18_e",
     "wwe_local",
     "wwe_width16",
     "v16_p_no_feedback", "v16_e_no_feedback",
@@ -245,6 +246,8 @@ def parse_args():
 
 def main():
     args = parse_args()
+    if args.model.startswith("v18_") and not getattr(args, "validation_only", False):
+        raise ValueError("v18 training requires --validation_only and --audit_val")
     if getattr(args, "validation_only", False) and (
             args.dataset == "all5" or not getattr(args, "audit_val", False)):
         raise ValueError("--validation_only requires --audit_val and a single domain")
@@ -267,7 +270,7 @@ def main():
     snap_dir = os.path.join(args.out_dir, "code_snapshot")
     os.makedirs(snap_dir, exist_ok=True)
     root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    for rel in ("model.py", "pro_model.py", "exp_models.py", "v16.py", "controls.py", "losses.py", "data.py", "fourier.py"):
+    for rel in ("model.py", "pro_model.py", "exp_models.py", "v16.py", "v18.py", "controls.py", "losses.py", "data.py", "fourier.py"):
         src_p = os.path.join(root_dir, "seaslice", rel)
         if os.path.exists(src_p):
             shutil.copy2(src_p, os.path.join(snap_dir, rel))

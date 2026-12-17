@@ -14,14 +14,17 @@ from seaslice.data import PairedDataset, PAIRED_SPLITS
 
 
 @torch.inference_mode()
-def benchmark(models, output_file, settings):
+def benchmark(models, output_file, settings, *, validation_weights=None):
     torch.set_num_threads(3)
     torch.backends.cuda.matmul.allow_tf32=False
     torch.backends.cudnn.allow_tf32=False
     nets={}
     source={}
     for key,m in models.items():
-        file=base(m,42,archive=True)/'uieb/best.pt' if m=='v17_e' else base(m,42)/'uieb/best_audit.pt'
+        if validation_weights is not None:
+            file = validation_weights[m]
+        else:
+            file=base(m,42,archive=True)/'uieb/best.pt' if m=='v17_e' else base(m,42)/'uieb/best_audit.pt'
         ck=torch.load(file,map_location='cpu',weights_only=True)
         assert ck['args']['dataset']=='uieb' and ck['args']['model']==m
         net=build_model(m)
@@ -29,10 +32,17 @@ def benchmark(models, output_file, settings):
         nets[key]=net.cuda().eval()
         source[key]=dict(path=str(file),epoch=ck['epoch'],params=sum(p.numel() for p in net.parameters()),
                          trainable=sum(p.numel() for p in net.parameters() if p.requires_grad))
-    dataset=PairedDataset(*PAIRED_SPLITS['uieb']['test'],train=False,cache_in_ram=False)
+    split = 'val' if validation_weights is not None else 'test'
+    dataset=PairedDataset(*PAIRED_SPLITS['uieb'][split],train=False,cache_in_ram=False)
+    if validation_weights is not None:
+        import csv
+        with open('refine-logs/audit_20261215/overlap_256.csv', encoding='utf-8-sig') as f:
+            excluded = {r['image'] for r in csv.DictReader(f) if r['dataset']=='uieb' and r['split']=='val'}
+        dataset.pairs = [p for p in dataset.pairs if p[2] not in excluded]
+        assert len(dataset) == 88
     n=len(nets)
     samples=[dataset[i*len(dataset)//(2*n)] for i in range(2*n)]
-    report=dict(gpu=torch.cuda.get_device_name(),torch=str(torch.__version__),models=source,
+    report=dict(gpu=torch.cuda.get_device_name(),torch=str(torch.__version__),models=source,split=split,
                 images=[v[2] for v in samples],tf32=False,batch=1,
                 fourier_backend='matrix DFT' if MATRIX else 'torch.fft',
                 protocol='Synced wall time, inputs resident, two balanced cycles, opposite order. Peak allocation above pre-forward baseline.')

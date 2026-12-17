@@ -99,7 +99,7 @@ def update(state, **kwargs):
     write(OUT/'live.json', state)
 
 
-def launch(task, state):
+def launch(task, state, validator=None):
     model, ds, phase, args, target = task
     cmd = [sys.executable, '-u', *args]
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -126,7 +126,7 @@ def launch(task, state):
             raise
         if proc.wait():
             raise RuntimeError(f'{model} {phase} {ds} failed, exit {proc.returncode}')
-    if not complete(task):
+    if not (validator or complete)(task):
         raise RuntimeError(f'Incomplete or invalid results: {target}')
 
 

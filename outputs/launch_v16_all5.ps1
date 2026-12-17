@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([switch]$MonitorOnly, [ValidateSet('v16','v17','evidence')][string]$Suite='v16')
+param([switch]$MonitorOnly, [ValidateSet('v16','v17','v18','evidence')][string]$Suite='v16')
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $root

@@ -20,10 +20,10 @@ class TinyPairs:
         return torch.rand(3, 64, 64), torch.rand(3, 64, 64), self.pairs[idx][2]
 
 
-def check():
+def check(model="v16_e"):
     torch.set_num_threads(2)
     with TemporaryDirectory(dir="outputs") as out:
-        argv = ["train.py", "--model", "v16_e", "--dataset", "uieb", "--epochs", "1",
+        argv = ["train.py", "--model", model, "--dataset", "uieb", "--epochs", "1",
                 "--size", "64", "--eval_size", "64", "--batch_size", "2", "--out_dir", out,
                 "--validation_only", "--audit_val"]
         splits = {"uieb": {"train": ("train", "gt"), "val": ("val", "gt")}}
@@ -38,3 +38,5 @@ def check():
 
 if __name__ == "__main__":
     check()
+    check("v18_e")
+    check("v18_p")
