@@ -16,7 +16,8 @@ class SeaSliceV16(SeaSliceTurboSpectralOrtho):
     E keeps the two bottleneck Fourier mixers and narrows high-resolution features.
     """
 
-    def __init__(self, variant="P", *, drop_path=0.08, use_ortho=True, ortho_ridge=1e-6):
+    def __init__(self, variant="P", *, drop_path=0.08, use_ortho=True, ortho_ridge=1e-6,
+                 gain_decoder=False):
         widths = {"P": (24, 48, 64), "E": (16, 32, 64)}
         if variant not in widths:
             raise ValueError("variant must be 'P' or 'E'")
@@ -34,10 +35,12 @@ class SeaSliceV16(SeaSliceTurboSpectralOrtho):
             self.mid_turbo = nn.ModuleList(
                 GainNAFBlock(c2, dw_k=5, drop_path=drop_path) for _ in range(3)
             )
-            self.dec1 = GainNAFBlock(c1, dw_k=5, drop_path=drop_path * 0.5)
         else:
             self.spec1_enc = nn.Identity()
             self.spec1_dec = nn.Identity()
+        self.gain_decoder = variant == "P" or gain_decoder
+        if self.gain_decoder:
+            self.dec1 = GainNAFBlock(c1, dw_k=5, drop_path=drop_path * 0.5)
 
     def _preview(self, grid, p, guide):
         # A coarse sample of the *initial* grid, not the downsampled final output.
@@ -90,7 +93,7 @@ class SeaSliceV16(SeaSliceTurboSpectralOrtho):
         gain1 = F.avg_pool2d(gain_full, 2, 2)
         y1 = self.fuse1(torch.cat((self.up21(x2), x1, gain1.to(x1.dtype)), dim=1))
         del x1, x2
-        y1 = self.dec1(y1, gain1) if self.variant == "P" else self.dec1(y1)
+        y1 = self.dec1(y1, gain1) if self.gain_decoder else self.dec1(y1)
         y1 = self.spec1_dec(y1)
         base_pad, _, _ = _pad_to_mult(base, mult=4)
         y0 = self.fuse0(torch.cat((self.up10(y1), x0, base_pad.to(x0.dtype),

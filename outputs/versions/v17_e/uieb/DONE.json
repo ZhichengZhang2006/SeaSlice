@@ -1,0 +1,13 @@
+{
+  "run": "uieb",
+  "model": "v17_e",
+  "dataset": "uieb",
+  "params": 203170,
+  "best_epoch": 35,
+  "best_val_psnr": 23.597,
+  "best_val_ssim": 0.9093,
+  "test_psnr": 24.078,
+  "test_ssim": 0.9143,
+  "test_mse": 464.636,
+  "total_min": 30.06
+}

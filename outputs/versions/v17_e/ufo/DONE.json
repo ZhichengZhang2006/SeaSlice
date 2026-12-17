@@ -1,0 +1,13 @@
+{
+  "run": "ufo",
+  "model": "v17_e",
+  "dataset": "ufo",
+  "params": 203170,
+  "best_epoch": 180,
+  "best_val_psnr": 27.52,
+  "best_val_ssim": 0.8763,
+  "test_psnr": 27.418,
+  "test_ssim": 0.8726,
+  "test_mse": 145.113,
+  "total_min": 72.13
+}

@@ -60,6 +60,7 @@ EXPLORATORY_MODELS = (
     "v15_turbo_spectral_ortho",
     "v16_p",
     "v16_e",
+    "v17_e",
 )
 
 
@@ -195,6 +196,7 @@ def parse_args():
             "v15_turbo_spectral_ortho",
             "v16_p",
             "v16_e",
+            "v17_e",
             "simplified",
             "full_t",
             "affine",
