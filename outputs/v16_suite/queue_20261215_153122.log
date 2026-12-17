@@ -1,0 +1,448 @@
+NVIDIA GeForce RTX 5070 Laptop GPU
+2026-12-15T15:31:25.617953 D:\Anaconda\envs\mmcv\python.exe -u scripts/train.py --model v16_p --dataset uieb --epochs 120 --batch_size 8 --val_bs 16 --lr 1.5e-3 --warmup_epochs 5 --size 256 --aug_size 256 --eval_size 256 --gpu_aug --amp_dtype bf16 --use_vgg --drop_path 0.08 --weight_decay 3e-4 --val_every 5 --seed 42 --auto_resume --save_ckpt_every 5 --out_dir outputs\versions\v16_p\uieb
+=== Run: uieb | model=v16_p | ds=uieb | params=281.75K | train=712 val=89 | epochs=120 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/120] loss=0.2901 l1=0.1116 lr=4.20e-04 dt=41.1s | val_PSNR=18.06 val_SSIM=0.7687 phys=18.06 | best=18.06@1
+D:\Anaconda\envs\mmcv\lib\site-packages\torch\optim\lr_scheduler.py:198: UserWarning: The epoch parameter in `scheduler.step()` was not necessary and is being deprecated where possible. Please use `scheduler.step()` to step the scheduler. During the deprecation, if epoch is different from None, the closed form is used instead of the new chainable form, where available. Please open an issue if you are unable to replicate your use case: https://github.com/pytorch/pytorch/issues/new/choose.
+warnings.warn(EPOCH_DEPRECATION_WARNING, UserWarning)
+[Ep 005/120] loss=0.1871 l1=0.0741 lr=1.50e-03 dt=15.3s | val_PSNR=19.63 val_SSIM=0.8367 phys=18.06 | best=19.63@5
+[Ep 010/120] loss=0.1673 l1=0.0661 lr=1.49e-03 dt=15.2s | val_PSNR=22.30 val_SSIM=0.8864 phys=19.13 | best=22.30@10
+[Ep 015/120] loss=0.1521 l1=0.0598 lr=1.47e-03 dt=15.2s | val_PSNR=23.17 val_SSIM=0.9029 phys=19.34 | best=23.17@15
+[Ep 020/120] loss=0.1503 l1=0.0593 lr=1.44e-03 dt=15.5s | val_PSNR=23.34 val_SSIM=0.9071 phys=19.60 | best=23.34@20
+[Ep 025/120] loss=0.1412 l1=0.0557 lr=1.39e-03 dt=15.4s | val_PSNR=23.54 val_SSIM=0.9100 phys=19.97 | best=23.54@25
+[Ep 030/120] loss=0.1409 l1=0.0558 lr=1.33e-03 dt=15.3s | val_PSNR=23.59 val_SSIM=0.9108 phys=20.20 | best=23.59@30
+[Ep 035/120] loss=0.1348 l1=0.0531 lr=1.26e-03 dt=15.3s | val_PSNR=23.58 val_SSIM=0.9113 phys=20.39 | best=23.59@30
+[Ep 040/120] loss=0.1284 l1=0.0503 lr=1.18e-03 dt=15.5s | val_PSNR=23.58 val_SSIM=0.9116 phys=20.53 | best=23.59@30
+[Ep 045/120] loss=0.1246 l1=0.0487 lr=1.10e-03 dt=15.2s | val_PSNR=23.63 val_SSIM=0.9122 phys=20.65 | best=23.63@45
+[Ep 050/120] loss=0.1212 l1=0.0476 lr=1.00e-03 dt=15.4s | val_PSNR=23.56 val_SSIM=0.9120 phys=20.71 | best=23.63@45
+[Ep 055/120] loss=0.1240 l1=0.0490 lr=9.03e-04 dt=15.9s | val_PSNR=23.45 val_SSIM=0.9116 phys=20.72 | best=23.63@45
+[Ep 060/120] loss=0.1129 l1=0.0439 lr=8.02e-04 dt=15.2s | val_PSNR=23.42 val_SSIM=0.9116 phys=20.74 | best=23.63@45
+[Ep 065/120] loss=0.1082 l1=0.0419 lr=6.99e-04 dt=15.8s | val_PSNR=23.35 val_SSIM=0.9117 phys=20.72 | best=23.63@45
+[Ep 070/120] loss=0.1037 l1=0.0400 lr=5.98e-04 dt=15.3s | val_PSNR=23.30 val_SSIM=0.9111 phys=20.66 | best=23.63@45
+[Ep 075/120] loss=0.0993 l1=0.0381 lr=5.00e-04 dt=15.8s | val_PSNR=23.16 val_SSIM=0.9095 phys=20.63 | best=23.63@45
+[Ep 080/120] loss=0.0948 l1=0.0361 lr=4.06e-04 dt=15.4s | val_PSNR=23.06 val_SSIM=0.9086 phys=20.60 | best=23.63@45
+[Ep 085/120] loss=0.0911 l1=0.0345 lr=3.18e-04 dt=15.6s | val_PSNR=22.97 val_SSIM=0.9076 phys=20.57 | best=23.63@45
+[Ep 090/120] loss=0.0873 l1=0.0328 lr=2.39e-04 dt=15.6s | val_PSNR=22.93 val_SSIM=0.9064 phys=20.50 | best=23.63@45
+[Ep 095/120] loss=0.0851 l1=0.0319 lr=1.69e-04 dt=15.4s | val_PSNR=22.88 val_SSIM=0.9062 phys=20.48 | best=23.63@45
+[Ep 100/120] loss=0.0826 l1=0.0309 lr=1.10e-04 dt=15.1s | val_PSNR=22.81 val_SSIM=0.9054 phys=20.45 | best=23.63@45
+[Ep 105/120] loss=0.0817 l1=0.0304 lr=6.31e-05 dt=16.0s | val_PSNR=22.78 val_SSIM=0.9052 phys=20.45 | best=23.63@45
+[Ep 110/120] loss=0.0797 l1=0.0295 lr=2.88e-05 dt=15.8s | val_PSNR=22.76 val_SSIM=0.9052 phys=20.44 | best=23.63@45
+[Ep 115/120] loss=0.0801 l1=0.0296 lr=7.98e-06 dt=15.8s | val_PSNR=22.74 val_SSIM=0.9050 phys=20.43 | best=23.63@45
+[Ep 120/120] loss=0.0792 l1=0.0293 lr=1.00e-06 dt=15.9s | val_PSNR=22.73 val_SSIM=0.9049 phys=20.43 | best=23.63@45
+=== DONE uieb: test_PSNR=24.44 test_SSIM=0.9214 test_MSE=419.28 (30.6 min) ===
+2026-12-15T16:02:37.271461 D:\Anaconda\envs\mmcv\python.exe -u scripts/train.py --model v16_p --dataset ufo --epochs 180 --batch_size 8 --val_bs 16 --lr 1.5e-3 --warmup_epochs 5 --size 256 --aug_size 256 --eval_size 256 --gpu_aug --amp_dtype bf16 --use_vgg --drop_path 0.08 --weight_decay 3e-4 --val_every 5 --seed 42 --auto_resume --save_ckpt_every 5 --out_dir outputs\versions\v16_p\ufo
+=== Run: ufo | model=v16_p | ds=ufo | params=281.75K | train=1200 val=300 | epochs=180 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/180] loss=0.1767 l1=0.0534 lr=4.20e-04 dt=54.9s | val_PSNR=21.61 val_SSIM=0.7995 phys=21.24 | best=21.61@1
+D:\Anaconda\envs\mmcv\lib\site-packages\torch\optim\lr_scheduler.py:198: UserWarning: The epoch parameter in `scheduler.step()` was not necessary and is being deprecated where possible. Please use `scheduler.step()` to step the scheduler. During the deprecation, if epoch is different from None, the closed form is used instead of the new chainable form, where available. Please open an issue if you are unable to replicate your use case: https://github.com/pytorch/pytorch/issues/new/choose.
+warnings.warn(EPOCH_DEPRECATION_WARNING, UserWarning)
+[Ep 005/180] loss=0.1461 l1=0.0422 lr=1.50e-03 dt=26.0s | val_PSNR=25.41 val_SSIM=0.8418 phys=24.51 | best=25.41@5
+[Ep 010/180] loss=0.1371 l1=0.0392 lr=1.50e-03 dt=27.3s | val_PSNR=26.27 val_SSIM=0.8570 phys=25.01 | best=26.27@10
+[Ep 015/180] loss=0.1314 l1=0.0373 lr=1.49e-03 dt=27.0s | val_PSNR=26.62 val_SSIM=0.8636 phys=25.19 | best=26.62@15
+[Ep 020/180] loss=0.1286 l1=0.0363 lr=1.47e-03 dt=29.0s | val_PSNR=26.82 val_SSIM=0.8675 phys=25.30 | best=26.82@20
+[Ep 025/180] loss=0.1263 l1=0.0355 lr=1.45e-03 dt=27.8s | val_PSNR=26.99 val_SSIM=0.8699 phys=25.42 | best=26.99@25
+[Ep 030/180] loss=0.1243 l1=0.0348 lr=1.43e-03 dt=27.9s | val_PSNR=27.13 val_SSIM=0.8714 phys=25.51 | best=27.13@30
+[Ep 035/180] loss=0.1218 l1=0.0339 lr=1.39e-03 dt=27.7s | val_PSNR=27.24 val_SSIM=0.8724 phys=25.59 | best=27.24@35
+[Ep 040/180] loss=0.1205 l1=0.0333 lr=1.36e-03 dt=27.9s | val_PSNR=27.32 val_SSIM=0.8732 phys=25.67 | best=27.32@40
+[Ep 045/180] loss=0.1189 l1=0.0327 lr=1.31e-03 dt=27.9s | val_PSNR=27.43 val_SSIM=0.8738 phys=25.73 | best=27.43@45
+[Ep 050/180] loss=0.1172 l1=0.0319 lr=1.27e-03 dt=27.7s | val_PSNR=27.48 val_SSIM=0.8745 phys=25.78 | best=27.48@50
+[Ep 055/180] loss=0.1149 l1=0.0309 lr=1.22e-03 dt=27.7s | val_PSNR=27.56 val_SSIM=0.8750 phys=25.86 | best=27.56@55
+[Ep 060/180] loss=0.1144 l1=0.0308 lr=1.16e-03 dt=28.2s | val_PSNR=27.59 val_SSIM=0.8756 phys=25.90 | best=27.59@60
+[Ep 065/180] loss=0.1127 l1=0.0301 lr=1.11e-03 dt=28.6s | val_PSNR=27.64 val_SSIM=0.8761 phys=25.91 | best=27.64@65
+[Ep 070/180] loss=0.1113 l1=0.0294 lr=1.05e-03 dt=28.2s | val_PSNR=27.67 val_SSIM=0.8764 phys=26.00 | best=27.67@70
+[Ep 075/180] loss=0.1108 l1=0.0293 lr=9.82e-04 dt=30.4s | val_PSNR=27.72 val_SSIM=0.8769 phys=26.03 | best=27.72@75
+[Ep 080/180] loss=0.1097 l1=0.0288 lr=9.17e-04 dt=30.7s | val_PSNR=27.74 val_SSIM=0.8772 phys=26.09 | best=27.74@80
+[Ep 085/180] loss=0.1091 l1=0.0286 lr=8.51e-04 dt=27.8s | val_PSNR=27.72 val_SSIM=0.8773 phys=26.08 | best=27.74@80
+[Ep 090/180] loss=0.1079 l1=0.0281 lr=7.84e-04 dt=28.2s | val_PSNR=27.75 val_SSIM=0.8780 phys=26.13 | best=27.75@90
+[Ep 095/180] loss=0.1070 l1=0.0277 lr=7.17e-04 dt=27.9s | val_PSNR=27.81 val_SSIM=0.8781 phys=26.15 | best=27.81@95
+[Ep 100/180] loss=0.1064 l1=0.0274 lr=6.50e-04 dt=27.9s | val_PSNR=27.85 val_SSIM=0.8785 phys=26.21 | best=27.85@100
+[Ep 105/180] loss=0.1061 l1=0.0274 lr=5.84e-04 dt=28.8s | val_PSNR=27.87 val_SSIM=0.8786 phys=26.22 | best=27.87@105
+[Ep 110/180] loss=0.1053 l1=0.0270 lr=5.19e-04 dt=27.8s | val_PSNR=27.86 val_SSIM=0.8787 phys=26.24 | best=27.87@105
+[Ep 115/180] loss=0.1045 l1=0.0266 lr=4.56e-04 dt=28.4s | val_PSNR=27.86 val_SSIM=0.8788 phys=26.26 | best=27.87@105
+[Ep 120/180] loss=0.1048 l1=0.0269 lr=3.95e-04 dt=27.5s | val_PSNR=27.90 val_SSIM=0.8791 phys=26.29 | best=27.90@120
+[Ep 125/180] loss=0.1037 l1=0.0263 lr=3.38e-04 dt=27.2s | val_PSNR=27.91 val_SSIM=0.8794 phys=26.31 | best=27.91@125
+[Ep 130/180] loss=0.1032 l1=0.0261 lr=2.83e-04 dt=27.4s | val_PSNR=27.91 val_SSIM=0.8792 phys=26.34 | best=27.91@130
+[Ep 135/180] loss=0.1026 l1=0.0259 lr=2.33e-04 dt=27.5s | val_PSNR=27.92 val_SSIM=0.8791 phys=26.35 | best=27.92@135
+[Ep 140/180] loss=0.1024 l1=0.0258 lr=1.86e-04 dt=27.3s | val_PSNR=27.92 val_SSIM=0.8792 phys=26.36 | best=27.92@135
+[Ep 145/180] loss=0.1022 l1=0.0257 lr=1.44e-04 dt=27.5s | val_PSNR=27.95 val_SSIM=0.8796 phys=26.38 | best=27.95@145
+[Ep 150/180] loss=0.1020 l1=0.0256 lr=1.07e-04 dt=27.6s | val_PSNR=27.96 val_SSIM=0.8797 phys=26.39 | best=27.96@150
+[Ep 155/180] loss=0.1018 l1=0.0255 lr=7.52e-05 dt=27.6s | val_PSNR=27.97 val_SSIM=0.8797 phys=26.40 | best=27.97@155
+[Ep 160/180] loss=0.1016 l1=0.0254 lr=4.88e-05 dt=27.5s | val_PSNR=27.97 val_SSIM=0.8798 phys=26.40 | best=27.97@160
+[Ep 165/180] loss=0.1015 l1=0.0254 lr=2.80e-05 dt=27.4s | val_PSNR=27.97 val_SSIM=0.8798 phys=26.40 | best=27.97@165
+[Ep 170/180] loss=0.1014 l1=0.0254 lr=1.30e-05 dt=27.1s | val_PSNR=27.97 val_SSIM=0.8799 phys=26.40 | best=27.97@170
+[Ep 175/180] loss=0.1014 l1=0.0254 lr=4.02e-06 dt=27.2s | val_PSNR=27.97 val_SSIM=0.8799 phys=26.40 | best=27.97@170
+[Ep 180/180] loss=0.1014 l1=0.0254 lr=1.00e-06 dt=27.7s | val_PSNR=27.98 val_SSIM=0.8799 phys=26.40 | best=27.98@180
+=== DONE ufo: test_PSNR=27.63 test_SSIM=0.8770 test_MSE=136.25 (79.5 min) ===
+2026-12-15T17:22:45.232906 D:\Anaconda\envs\mmcv\python.exe -u scripts/train.py --model v16_p --dataset lsui --epochs 160 --batch_size 8 --val_bs 16 --lr 1.5e-3 --warmup_epochs 5 --size 256 --aug_size 256 --eval_size 256 --gpu_aug --amp_dtype bf16 --use_vgg --drop_path 0.08 --weight_decay 3e-4 --val_every 5 --seed 42 --auto_resume --save_ckpt_every 5 --out_dir outputs\versions\v16_p\lsui
+=== Run: lsui | model=v16_p | ds=lsui | params=281.75K | train=3423 val=428 | epochs=160 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/160] loss=0.2249 l1=0.0832 lr=4.20e-04 dt=102.5s | val_PSNR=20.26 val_SSIM=0.8364 phys=18.91 | best=20.26@1
+D:\Anaconda\envs\mmcv\lib\site-packages\torch\optim\lr_scheduler.py:198: UserWarning: The epoch parameter in `scheduler.step()` was not necessary and is being deprecated where possible. Please use `scheduler.step()` to step the scheduler. During the deprecation, if epoch is different from None, the closed form is used instead of the new chainable form, where available. Please open an issue if you are unable to replicate your use case: https://github.com/pytorch/pytorch/issues/new/choose.
+warnings.warn(EPOCH_DEPRECATION_WARNING, UserWarning)
+[Ep 005/160] loss=0.1508 l1=0.0530 lr=1.50e-03 dt=73.7s | val_PSNR=24.89 val_SSIM=0.8946 phys=21.54 | best=24.89@5
+[Ep 010/160] loss=0.1347 l1=0.0467 lr=1.50e-03 dt=73.5s | val_PSNR=26.23 val_SSIM=0.9063 phys=22.72 | best=26.23@10
+[Ep 015/160] loss=0.1253 l1=0.0430 lr=1.48e-03 dt=74.1s | val_PSNR=26.97 val_SSIM=0.9119 phys=23.44 | best=26.97@15
+[Ep 020/160] loss=0.1188 l1=0.0404 lr=1.47e-03 dt=74.1s | val_PSNR=27.41 val_SSIM=0.9151 phys=23.74 | best=27.41@20
+[Ep 025/160] loss=0.1145 l1=0.0386 lr=1.44e-03 dt=74.1s | val_PSNR=27.87 val_SSIM=0.9188 phys=24.08 | best=27.87@25
+[Ep 030/160] loss=0.1115 l1=0.0375 lr=1.41e-03 dt=74.0s | val_PSNR=28.11 val_SSIM=0.9201 phys=24.26 | best=28.11@30
+[Ep 035/160] loss=0.1093 l1=0.0366 lr=1.37e-03 dt=74.0s | val_PSNR=28.40 val_SSIM=0.9216 phys=24.35 | best=28.40@35
+[Ep 040/160] loss=0.1063 l1=0.0353 lr=1.32e-03 dt=73.7s | val_PSNR=28.59 val_SSIM=0.9225 phys=24.53 | best=28.59@40
+[Ep 045/160] loss=0.1040 l1=0.0344 lr=1.27e-03 dt=83.3s | val_PSNR=28.79 val_SSIM=0.9229 phys=24.65 | best=28.79@45
+[Ep 050/160] loss=0.1019 l1=0.0334 lr=1.21e-03 dt=74.0s | val_PSNR=28.90 val_SSIM=0.9237 phys=24.78 | best=28.90@50
+[Ep 055/160] loss=0.0998 l1=0.0326 lr=1.15e-03 dt=74.3s | val_PSNR=29.08 val_SSIM=0.9243 phys=24.85 | best=29.08@55
+[Ep 060/160] loss=0.0986 l1=0.0321 lr=1.08e-03 dt=74.1s | val_PSNR=29.24 val_SSIM=0.9247 phys=24.97 | best=29.24@60
+[Ep 065/160] loss=0.0971 l1=0.0314 lr=1.01e-03 dt=74.0s | val_PSNR=29.23 val_SSIM=0.9247 phys=25.07 | best=29.24@60
+[Ep 070/160] loss=0.0953 l1=0.0306 lr=9.38e-04 dt=74.2s | val_PSNR=29.33 val_SSIM=0.9252 phys=25.15 | best=29.33@70
+[Ep 075/160] loss=0.0935 l1=0.0299 lr=8.64e-04 dt=74.0s | val_PSNR=29.41 val_SSIM=0.9258 phys=25.23 | best=29.41@75
+[Ep 080/160] loss=0.0918 l1=0.0291 lr=7.88e-04 dt=74.0s | val_PSNR=29.52 val_SSIM=0.9258 phys=25.32 | best=29.52@80
+[Ep 085/160] loss=0.0899 l1=0.0282 lr=7.13e-04 dt=73.9s | val_PSNR=29.58 val_SSIM=0.9261 phys=25.40 | best=29.58@85
+[Ep 090/160] loss=0.0888 l1=0.0277 lr=6.37e-04 dt=74.2s | val_PSNR=29.67 val_SSIM=0.9260 phys=25.45 | best=29.67@90
+[Ep 095/160] loss=0.0864 l1=0.0266 lr=5.63e-04 dt=74.2s | val_PSNR=29.68 val_SSIM=0.9263 phys=25.49 | best=29.68@95
+[Ep 100/160] loss=0.0850 l1=0.0260 lr=4.90e-04 dt=73.9s | val_PSNR=29.75 val_SSIM=0.9263 phys=25.54 | best=29.75@100
+[Ep 105/160] loss=0.0836 l1=0.0253 lr=4.20e-04 dt=73.8s | val_PSNR=29.84 val_SSIM=0.9264 phys=25.64 | best=29.84@105
+[Ep 110/160] loss=0.0826 l1=0.0249 lr=3.54e-04 dt=76.6s | val_PSNR=29.91 val_SSIM=0.9266 phys=25.70 | best=29.91@110
+[Ep 115/160] loss=0.0814 l1=0.0244 lr=2.92e-04 dt=75.0s | val_PSNR=29.93 val_SSIM=0.9266 phys=25.76 | best=29.93@115
+[Ep 120/160] loss=0.0802 l1=0.0238 lr=2.34e-04 dt=75.6s | val_PSNR=29.91 val_SSIM=0.9264 phys=25.78 | best=29.93@115
+[Ep 125/160] loss=0.0795 l1=0.0234 lr=1.82e-04 dt=75.4s | val_PSNR=29.94 val_SSIM=0.9266 phys=25.86 | best=29.94@125
+[Ep 130/160] loss=0.0785 l1=0.0230 lr=1.35e-04 dt=77.5s | val_PSNR=29.98 val_SSIM=0.9266 phys=25.88 | best=29.98@130
+[Ep 135/160] loss=0.0780 l1=0.0228 lr=9.52e-05 dt=78.6s | val_PSNR=29.99 val_SSIM=0.9267 phys=25.90 | best=29.99@135
+[Ep 140/160] loss=0.0772 l1=0.0224 lr=6.17e-05 dt=78.3s | val_PSNR=30.01 val_SSIM=0.9266 phys=25.92 | best=30.01@140
+[Ep 145/160] loss=0.0769 l1=0.0222 lr=3.54e-05 dt=77.0s | val_PSNR=29.99 val_SSIM=0.9266 phys=25.92 | best=30.01@140
+[Ep 150/160] loss=0.0766 l1=0.0222 lr=1.63e-05 dt=77.4s | val_PSNR=30.01 val_SSIM=0.9266 phys=25.92 | best=30.01@150
+[Ep 155/160] loss=0.0763 l1=0.0220 lr=4.85e-06 dt=78.3s | val_PSNR=30.00 val_SSIM=0.9266 phys=25.93 | best=30.01@150
+[Ep 160/160] loss=0.0765 l1=0.0221 lr=1.00e-06 dt=79.6s | val_PSNR=30.00 val_SSIM=0.9266 phys=25.93 | best=30.01@150
+=== DONE lsui: test_PSNR=30.11 test_SSIM=0.9298 test_MSE=124.11 (196.7 min) ===
+2026-12-15T20:40:55.035783 D:\Anaconda\envs\mmcv\python.exe -u scripts/train.py --model v16_p --dataset euvp_s --epochs 120 --batch_size 8 --val_bs 16 --lr 1.5e-3 --warmup_epochs 5 --size 256 --aug_size 256 --eval_size 256 --gpu_aug --amp_dtype bf16 --use_vgg --drop_path 0.08 --weight_decay 3e-4 --val_every 5 --seed 42 --auto_resume --save_ckpt_every 5 --out_dir outputs\versions\v16_p\euvp_s
+=== Run: euvp_s | model=v16_p | ds=euvp_s | params=281.75K | train=1748 val=218 | epochs=120 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/120] loss=0.1796 l1=0.0528 lr=4.20e-04 dt=71.1s | val_PSNR=21.95 val_SSIM=0.8033 phys=21.22 | best=21.95@1
+D:\Anaconda\envs\mmcv\lib\site-packages\torch\optim\lr_scheduler.py:198: UserWarning: The epoch parameter in `scheduler.step()` was not necessary and is being deprecated where possible. Please use `scheduler.step()` to step the scheduler. During the deprecation, if epoch is different from None, the closed form is used instead of the new chainable form, where available. Please open an issue if you are unable to replicate your use case: https://github.com/pytorch/pytorch/issues/new/choose.
+warnings.warn(EPOCH_DEPRECATION_WARNING, UserWarning)
+[Ep 005/120] loss=0.1462 l1=0.0419 lr=1.50e-03 dt=41.7s | val_PSNR=25.67 val_SSIM=0.8509 phys=24.51 | best=25.67@5
+[Ep 010/120] loss=0.1378 l1=0.0395 lr=1.49e-03 dt=40.0s | val_PSNR=26.31 val_SSIM=0.8664 phys=24.77 | best=26.31@10
+[Ep 015/120] loss=0.1313 l1=0.0373 lr=1.47e-03 dt=39.8s | val_PSNR=26.69 val_SSIM=0.8730 phys=24.98 | best=26.69@15
+[Ep 020/120] loss=0.1282 l1=0.0362 lr=1.44e-03 dt=39.8s | val_PSNR=26.91 val_SSIM=0.8759 phys=25.11 | best=26.91@20
+[Ep 025/120] loss=0.1260 l1=0.0354 lr=1.39e-03 dt=39.8s | val_PSNR=27.09 val_SSIM=0.8778 phys=25.22 | best=27.09@25
+[Ep 030/120] loss=0.1234 l1=0.0345 lr=1.33e-03 dt=40.8s | val_PSNR=27.20 val_SSIM=0.8786 phys=25.29 | best=27.20@30
+[Ep 035/120] loss=0.1219 l1=0.0339 lr=1.26e-03 dt=43.5s | val_PSNR=27.30 val_SSIM=0.8795 phys=25.36 | best=27.30@35
+[Ep 040/120] loss=0.1213 l1=0.0337 lr=1.18e-03 dt=38.8s | val_PSNR=27.41 val_SSIM=0.8803 phys=25.41 | best=27.41@40
+[Ep 045/120] loss=0.1186 l1=0.0325 lr=1.10e-03 dt=38.3s | val_PSNR=27.44 val_SSIM=0.8809 phys=25.45 | best=27.44@45
+[Ep 050/120] loss=0.1166 l1=0.0317 lr=1.00e-03 dt=42.6s | val_PSNR=27.49 val_SSIM=0.8814 phys=25.51 | best=27.49@50
+[Ep 055/120] loss=0.1167 l1=0.0317 lr=9.03e-04 dt=42.0s | val_PSNR=27.56 val_SSIM=0.8819 phys=25.53 | best=27.56@55
+[Ep 060/120] loss=0.1145 l1=0.0309 lr=8.02e-04 dt=40.1s | val_PSNR=27.55 val_SSIM=0.8822 phys=25.56 | best=27.56@55
+[Ep 065/120] loss=0.1127 l1=0.0300 lr=6.99e-04 dt=38.5s | val_PSNR=27.58 val_SSIM=0.8825 phys=25.61 | best=27.58@65
+[Ep 070/120] loss=0.1119 l1=0.0297 lr=5.98e-04 dt=38.7s | val_PSNR=27.63 val_SSIM=0.8829 phys=25.64 | best=27.63@70
+[Ep 075/120] loss=0.1112 l1=0.0294 lr=5.00e-04 dt=38.7s | val_PSNR=27.67 val_SSIM=0.8830 phys=25.68 | best=27.67@75
+[Ep 080/120] loss=0.1097 l1=0.0288 lr=4.06e-04 dt=39.3s | val_PSNR=27.73 val_SSIM=0.8835 phys=25.72 | best=27.73@80
+[Ep 085/120] loss=0.1086 l1=0.0283 lr=3.18e-04 dt=39.2s | val_PSNR=27.76 val_SSIM=0.8838 phys=25.76 | best=27.76@85
+[Ep 090/120] loss=0.1079 l1=0.0280 lr=2.39e-04 dt=41.6s | val_PSNR=27.77 val_SSIM=0.8839 phys=25.77 | best=27.77@90
+[Ep 095/120] loss=0.1076 l1=0.0279 lr=1.69e-04 dt=41.4s | val_PSNR=27.75 val_SSIM=0.8840 phys=25.78 | best=27.77@90
+[Ep 100/120] loss=0.1070 l1=0.0276 lr=1.10e-04 dt=41.1s | val_PSNR=27.76 val_SSIM=0.8840 phys=25.80 | best=27.77@90
+[Ep 105/120] loss=0.1066 l1=0.0275 lr=6.31e-05 dt=39.4s | val_PSNR=27.75 val_SSIM=0.8840 phys=25.80 | best=27.77@90
+[Ep 110/120] loss=0.1064 l1=0.0274 lr=2.88e-05 dt=41.2s | val_PSNR=27.76 val_SSIM=0.8842 phys=25.80 | best=27.77@90
+[Ep 115/120] loss=0.1062 l1=0.0274 lr=7.98e-06 dt=38.4s | val_PSNR=27.77 val_SSIM=0.8842 phys=25.81 | best=27.77@90
+[Ep 120/120] loss=0.1062 l1=0.0273 lr=1.00e-06 dt=38.1s | val_PSNR=27.76 val_SSIM=0.8842 phys=25.81 | best=27.77@90
+=== DONE euvp_s: test_PSNR=27.56 test_SSIM=0.8856 test_MSE=134.63 (78.5 min) ===
+2026-12-15T22:00:13.614421 D:\Anaconda\envs\mmcv\python.exe -u scripts/train.py --model v16_p --dataset euvp_d --epochs 80 --batch_size 8 --val_bs 16 --lr 1.5e-3 --warmup_epochs 5 --size 256 --aug_size 256 --eval_size 256 --gpu_aug --amp_dtype bf16 --use_vgg --drop_path 0.08 --weight_decay 3e-4 --val_every 5 --seed 42 --auto_resume --save_ckpt_every 5 --out_dir outputs\versions\v16_p\euvp_d
+=== Run: euvp_d | model=v16_p | ds=euvp_d | params=281.75K | train=4440 val=555 | epochs=80 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/80] loss=0.1946 l1=0.0729 lr=4.20e-04 dt=130.9s | val_PSNR=20.89 val_SSIM=0.8960 phys=18.12 | best=20.89@1
+D:\Anaconda\envs\mmcv\lib\site-packages\torch\optim\lr_scheduler.py:198: UserWarning: The epoch parameter in `scheduler.step()` was not necessary and is being deprecated where possible. Please use `scheduler.step()` to step the scheduler. During the deprecation, if epoch is different from None, the closed form is used instead of the new chainable form, where available. Please open an issue if you are unable to replicate your use case: https://github.com/pytorch/pytorch/issues/new/choose.
+warnings.warn(EPOCH_DEPRECATION_WARNING, UserWarning)
+[Ep 005/80] loss=0.1734 l1=0.0649 lr=1.50e-03 dt=98.6s | val_PSNR=22.02 val_SSIM=0.9062 phys=20.32 | best=22.02@5
+[Ep 010/80] loss=0.1648 l1=0.0615 lr=1.48e-03 dt=119.2s | val_PSNR=22.38 val_SSIM=0.9112 phys=20.91 | best=22.38@10
+[Ep 015/80] loss=0.1614 l1=0.0601 lr=1.44e-03 dt=93.5s | val_PSNR=22.51 val_SSIM=0.9130 phys=21.03 | best=22.51@15
+[Ep 020/80] loss=0.1592 l1=0.0592 lr=1.36e-03 dt=94.2s | val_PSNR=22.60 val_SSIM=0.9141 phys=21.18 | best=22.60@20
+[Ep 025/80] loss=0.1575 l1=0.0585 lr=1.25e-03 dt=95.4s | val_PSNR=22.66 val_SSIM=0.9149 phys=21.22 | best=22.66@25
+[Ep 030/80] loss=0.1564 l1=0.0581 lr=1.13e-03 dt=94.1s | val_PSNR=22.69 val_SSIM=0.9151 phys=21.23 | best=22.69@30
+[Ep 035/80] loss=0.1547 l1=0.0574 lr=9.82e-04 dt=93.7s | val_PSNR=22.72 val_SSIM=0.9150 phys=21.22 | best=22.72@35
+[Ep 040/80] loss=0.1524 l1=0.0565 lr=8.29e-04 dt=93.3s | val_PSNR=22.75 val_SSIM=0.9155 phys=21.26 | best=22.75@40
+[Ep 045/80] loss=0.1511 l1=0.0559 lr=6.72e-04 dt=93.3s | val_PSNR=22.77 val_SSIM=0.9160 phys=21.32 | best=22.77@45
+[Ep 050/80] loss=0.1487 l1=0.0549 lr=5.19e-04 dt=92.5s | val_PSNR=22.79 val_SSIM=0.9162 phys=21.29 | best=22.79@50
+[Ep 055/80] loss=0.1466 l1=0.0540 lr=3.76e-04 dt=92.9s | val_PSNR=22.82 val_SSIM=0.9165 phys=21.33 | best=22.82@55
+[Ep 060/80] loss=0.1441 l1=0.0529 lr=2.49e-04 dt=93.0s | val_PSNR=22.76 val_SSIM=0.9160 phys=21.26 | best=22.82@55
+[Ep 065/80] loss=0.1421 l1=0.0521 lr=1.44e-04 dt=92.8s | val_PSNR=22.70 val_SSIM=0.9157 phys=21.26 | best=22.82@55
+[Ep 070/80] loss=0.1409 l1=0.0516 lr=6.58e-05 dt=92.5s | val_PSNR=22.69 val_SSIM=0.9156 phys=21.25 | best=22.82@55
+[Ep 075/80] loss=0.1401 l1=0.0512 lr=1.74e-05 dt=96.3s | val_PSNR=22.68 val_SSIM=0.9154 phys=21.25 | best=22.82@55
+[Ep 080/80] loss=0.1397 l1=0.0511 lr=1.00e-06 dt=92.6s | val_PSNR=22.68 val_SSIM=0.9155 phys=21.25 | best=22.82@55
+=== DONE euvp_d: test_PSNR=22.79 test_SSIM=0.9138 test_MSE=524.24 (138.7 min) ===
+2026-12-16T00:20:52.095472 D:\Anaconda\envs\mmcv\python.exe -u scripts/eval.py --ckpt outputs\versions\v16_p\uieb\best.pt --paired uieb ufo lsui euvp_s euvp_d --unpaired u45 ch60 euvp_unpaired --eval_size 256 --lpips --niqe --out outputs\versions\v16_p\eval_uieb.json
+D:\Anaconda\envs\mmcv\lib\site-packages\torchvision\models\_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+warnings.warn(
+D:\Anaconda\envs\mmcv\lib\site-packages\torchvision\models\_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+warnings.warn(msg)
+[paired uieb     tta=False] PSNR=24.442 SSIM=0.9214 MSE=419.23 UIQM=2.849 UCIQE=0.4075 LPIPS=0.0974
+[paired ufo      tta=False] PSNR=19.282 SSIM=0.7676 MSE=999.72 UIQM=2.818 UCIQE=0.4323 LPIPS=0.2694
+[paired lsui     tta=False] PSNR=22.043 SSIM=0.8546 MSE=718.04 UIQM=2.882 UCIQE=0.3998 LPIPS=0.2074
+[paired euvp_s   tta=False] PSNR=19.505 SSIM=0.7831 MSE=942.72 UIQM=2.925 UCIQE=0.4270 LPIPS=0.3098
+[paired euvp_d   tta=False] PSNR=17.994 SSIM=0.8403 MSE=1280.45 UIQM=2.743 UCIQE=0.3882 LPIPS=0.2946
+libpng warning: iCCP: known incorrect sRGB profile
+libpng warning: iCCP: known incorrect sRGB profile
+libpng warning: iCCP: known incorrect sRGB profile
+[unpair u45      tta=False] UIQM=3.076 UCIQE=0.4140 Ent=7.524 NIQE=4.003
+[unpair ch60     tta=False] UIQM=2.046 UCIQE=0.3968 Ent=7.282 NIQE=5.459
+[unpair euvp_unpaired tta=False] UIQM=2.704 UCIQE=0.3789 Ent=7.266 NIQE=4.238
+2026-12-16T00:23:22.099604 D:\Anaconda\envs\mmcv\python.exe -u scripts/eval.py --ckpt outputs\versions\v16_p\uieb\best.pt --paired uieb ufo lsui euvp_s euvp_d --unpaired u45 ch60 euvp_unpaired --eval_size 256 --lpips --niqe --out outputs\versions\v16_p\eval_uieb_tta.json --tta --tta_mode stage1
+D:\Anaconda\envs\mmcv\lib\site-packages\torchvision\models\_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+warnings.warn(
+D:\Anaconda\envs\mmcv\lib\site-packages\torchvision\models\_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+warnings.warn(msg)
+[paired uieb     tta=True ] PSNR=24.318 SSIM=0.9205 MSE=425.67 UIQM=2.814 UCIQE=0.4113 LPIPS=0.0984
+[paired ufo      tta=True ] PSNR=19.298 SSIM=0.7667 MSE=990.28 UIQM=2.807 UCIQE=0.4338 LPIPS=0.2694
+[paired lsui     tta=True ] PSNR=22.171 SSIM=0.8558 MSE=690.27 UIQM=2.864 UCIQE=0.4028 LPIPS=0.2064
+[paired euvp_s   tta=True ] PSNR=19.501 SSIM=0.7816 MSE=946.54 UIQM=2.916 UCIQE=0.4286 LPIPS=0.3103
+[paired euvp_d   tta=True ] PSNR=18.021 SSIM=0.8402 MSE=1274.93 UIQM=2.752 UCIQE=0.3871 LPIPS=0.2941
+libpng warning: iCCP: known incorrect sRGB profile
+libpng warning: iCCP: known incorrect sRGB profile
+libpng warning: iCCP: known incorrect sRGB profile
+[unpair u45      tta=True ] UIQM=3.034 UCIQE=0.4183 Ent=7.530 NIQE=4.019
+[unpair ch60     tta=True ] UIQM=2.037 UCIQE=0.4011 Ent=7.291 NIQE=5.441
+[unpair euvp_unpaired tta=True ] UIQM=2.681 UCIQE=0.3832 Ent=7.272 NIQE=4.225
+2026-12-16T00:26:47.084750 D:\Anaconda\envs\mmcv\python.exe -u scripts/eval.py --ckpt outputs\versions\v16_p\ufo\best.pt --paired ufo --unpaired --eval_size 256 --lpips --niqe --out outputs\versions\v16_p\eval_ufo.json
+D:\Anaconda\envs\mmcv\lib\site-packages\torchvision\models\_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+warnings.warn(
+D:\Anaconda\envs\mmcv\lib\site-packages\torchvision\models\_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+warnings.warn(msg)
+[paired ufo      tta=False] PSNR=27.634 SSIM=0.8770 MSE=136.24 UIQM=2.784 UCIQE=0.4145 LPIPS=0.1178
+2026-12-16T00:27:05.988055 D:\Anaconda\envs\mmcv\python.exe -u scripts/eval.py --ckpt outputs\versions\v16_p\lsui\best.pt --paired lsui euvp_s --unpaired --eval_size 256 --lpips --niqe --out outputs\versions\v16_p\eval_lsui.json
+D:\Anaconda\envs\mmcv\lib\site-packages\torchvision\models\_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+warnings.warn(
+D:\Anaconda\envs\mmcv\lib\site-packages\torchvision\models\_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+warnings.warn(msg)
+[paired lsui     tta=False] PSNR=30.108 SSIM=0.9298 MSE=124.10 UIQM=2.863 UCIQE=0.3906 LPIPS=0.0821
+[paired euvp_s   tta=False] PSNR=27.445 SSIM=0.8763 MSE=165.59 UIQM=2.937 UCIQE=0.4037 LPIPS=0.1335
+2026-12-16T00:27:47.931393 D:\Anaconda\envs\mmcv\python.exe -u scripts/eval.py --ckpt outputs\versions\v16_p\euvp_s\best.pt --paired euvp_s --unpaired --eval_size 256 --lpips --niqe --out outputs\versions\v16_p\eval_euvp_s.json
+D:\Anaconda\envs\mmcv\lib\site-packages\torchvision\models\_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+warnings.warn(
+D:\Anaconda\envs\mmcv\lib\site-packages\torchvision\models\_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+warnings.warn(msg)
+[paired euvp_s   tta=False] PSNR=27.563 SSIM=0.8856 MSE=134.63 UIQM=2.910 UCIQE=0.4045 LPIPS=0.1192
+2026-12-16T00:28:07.354042 D:\Anaconda\envs\mmcv\python.exe -u scripts/eval.py --ckpt outputs\versions\v16_p\euvp_d\best.pt --paired euvp_d --unpaired --eval_size 256 --lpips --niqe --out outputs\versions\v16_p\eval_euvp_d.json
+D:\Anaconda\envs\mmcv\lib\site-packages\torchvision\models\_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+warnings.warn(
+D:\Anaconda\envs\mmcv\lib\site-packages\torchvision\models\_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+warnings.warn(msg)
+[paired euvp_d   tta=False] PSNR=22.790 SSIM=0.9138 MSE=524.23 UIQM=3.046 UCIQE=0.3470 LPIPS=0.2337
+2026-12-16T00:28:40.547594 D:\Anaconda\envs\mmcv\python.exe -u scripts/measure_controllability.py --ckpt v16_p outputs\versions\v16_p\uieb\best.pt --out outputs\versions\v16_p\controllability_audit.json
+[v16_p               ] ORL=0.0000 | PTR_sub=1.0000 [1.000, 1.000] | PTR_raw=0.9423 [0.539, 0.998] | rms_ratio=1.000
+Saved controllability audit -> outputs\versions\v16_p\controllability_audit.json
+Saved outputs\v16_suite\results.md {'psnr': 26.50708, 'ssim': 0.90552, 'lpips': 0.13004, 'mse': 267.6864}
+2026-12-16T00:29:08.442324 D:\Anaconda\envs\mmcv\python.exe -u scripts/train.py --model v16_e --dataset uieb --epochs 120 --batch_size 8 --val_bs 16 --lr 1.5e-3 --warmup_epochs 5 --size 256 --aug_size 256 --eval_size 256 --gpu_aug --amp_dtype bf16 --use_vgg --drop_path 0.08 --weight_decay 3e-4 --val_every 5 --seed 42 --auto_resume --save_ckpt_every 5 --out_dir outputs\versions\v16_e\uieb
+=== Run: uieb | model=v16_e | ds=uieb | params=200.83K | train=712 val=89 | epochs=120 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/120] loss=0.2937 l1=0.1125 lr=4.20e-04 dt=35.9s | val_PSNR=18.06 val_SSIM=0.7679 phys=18.07 | best=18.06@1
+D:\Anaconda\envs\mmcv\lib\site-packages\torch\optim\lr_scheduler.py:198: UserWarning: The epoch parameter in `scheduler.step()` was not necessary and is being deprecated where possible. Please use `scheduler.step()` to step the scheduler. During the deprecation, if epoch is different from None, the closed form is used instead of the new chainable form, where available. Please open an issue if you are unable to replicate your use case: https://github.com/pytorch/pytorch/issues/new/choose.
+warnings.warn(EPOCH_DEPRECATION_WARNING, UserWarning)
+[Ep 005/120] loss=0.1914 l1=0.0757 lr=1.50e-03 dt=11.1s | val_PSNR=19.40 val_SSIM=0.8328 phys=18.11 | best=19.40@5
+[Ep 010/120] loss=0.1628 l1=0.0640 lr=1.49e-03 dt=11.1s | val_PSNR=22.20 val_SSIM=0.8890 phys=19.20 | best=22.20@10
+[Ep 015/120] loss=0.1537 l1=0.0605 lr=1.47e-03 dt=11.1s | val_PSNR=23.17 val_SSIM=0.9045 phys=19.34 | best=23.17@15
+[Ep 020/120] loss=0.1529 l1=0.0606 lr=1.44e-03 dt=11.1s | val_PSNR=23.39 val_SSIM=0.9074 phys=19.60 | best=23.39@20
+[Ep 025/120] loss=0.1492 l1=0.0590 lr=1.39e-03 dt=11.1s | val_PSNR=23.45 val_SSIM=0.9087 phys=19.83 | best=23.45@25
+[Ep 030/120] loss=0.1401 l1=0.0552 lr=1.33e-03 dt=11.1s | val_PSNR=23.53 val_SSIM=0.9095 phys=20.17 | best=23.53@30
+[Ep 035/120] loss=0.1358 l1=0.0535 lr=1.26e-03 dt=11.1s | val_PSNR=23.51 val_SSIM=0.9101 phys=20.36 | best=23.53@30
+[Ep 040/120] loss=0.1317 l1=0.0518 lr=1.18e-03 dt=11.5s | val_PSNR=23.53 val_SSIM=0.9103 phys=20.55 | best=23.53@40
+[Ep 045/120] loss=0.1266 l1=0.0495 lr=1.10e-03 dt=11.1s | val_PSNR=23.61 val_SSIM=0.9112 phys=20.66 | best=23.61@45
+[Ep 050/120] loss=0.1228 l1=0.0479 lr=1.00e-03 dt=11.0s | val_PSNR=23.53 val_SSIM=0.9113 phys=20.72 | best=23.61@45
+[Ep 055/120] loss=0.1214 l1=0.0474 lr=9.03e-04 dt=11.0s | val_PSNR=23.42 val_SSIM=0.9093 phys=20.77 | best=23.61@45
+[Ep 060/120] loss=0.1171 l1=0.0455 lr=8.02e-04 dt=10.9s | val_PSNR=23.31 val_SSIM=0.9082 phys=20.80 | best=23.61@45
+[Ep 065/120] loss=0.1132 l1=0.0439 lr=6.99e-04 dt=11.0s | val_PSNR=23.29 val_SSIM=0.9056 phys=20.81 | best=23.61@45
+[Ep 070/120] loss=0.1096 l1=0.0422 lr=5.98e-04 dt=11.5s | val_PSNR=23.26 val_SSIM=0.9063 phys=20.85 | best=23.61@45
+[Ep 075/120] loss=0.1069 l1=0.0410 lr=5.00e-04 dt=11.0s | val_PSNR=23.24 val_SSIM=0.9058 phys=20.86 | best=23.61@45
+[Ep 080/120] loss=0.1044 l1=0.0399 lr=4.06e-04 dt=11.0s | val_PSNR=23.18 val_SSIM=0.9063 phys=20.85 | best=23.61@45
+[Ep 085/120] loss=0.1005 l1=0.0381 lr=3.18e-04 dt=11.0s | val_PSNR=23.10 val_SSIM=0.9045 phys=20.82 | best=23.61@45
+[Ep 090/120] loss=0.0985 l1=0.0373 lr=2.39e-04 dt=11.1s | val_PSNR=23.09 val_SSIM=0.9039 phys=20.79 | best=23.61@45
+[Ep 095/120] loss=0.0960 l1=0.0361 lr=1.69e-04 dt=11.0s | val_PSNR=23.08 val_SSIM=0.9041 phys=20.79 | best=23.61@45
+[Ep 100/120] loss=0.0946 l1=0.0355 lr=1.10e-04 dt=11.3s | val_PSNR=23.00 val_SSIM=0.9033 phys=20.77 | best=23.61@45
+[Ep 105/120] loss=0.0933 l1=0.0349 lr=6.31e-05 dt=10.7s | val_PSNR=22.99 val_SSIM=0.9033 phys=20.79 | best=23.61@45
+[Ep 110/120] loss=0.0928 l1=0.0346 lr=2.88e-05 dt=10.8s | val_PSNR=22.94 val_SSIM=0.9024 phys=20.76 | best=23.61@45
+[Ep 115/120] loss=0.0922 l1=0.0343 lr=7.98e-06 dt=10.8s | val_PSNR=22.94 val_SSIM=0.9023 phys=20.78 | best=23.61@45
+[Ep 120/120] loss=0.0919 l1=0.0342 lr=1.00e-06 dt=10.8s | val_PSNR=22.93 val_SSIM=0.9024 phys=20.77 | best=23.61@45
+=== DONE uieb: test_PSNR=23.86 test_SSIM=0.9152 test_MSE=467.06 (22.1 min) ===
+2026-12-16T00:51:55.623870 D:\Anaconda\envs\mmcv\python.exe -u scripts/train.py --model v16_e --dataset ufo --epochs 180 --batch_size 8 --val_bs 16 --lr 1.5e-3 --warmup_epochs 5 --size 256 --aug_size 256 --eval_size 256 --gpu_aug --amp_dtype bf16 --use_vgg --drop_path 0.08 --weight_decay 3e-4 --val_every 5 --seed 42 --auto_resume --save_ckpt_every 5 --out_dir outputs\versions\v16_e\ufo
+=== Run: ufo | model=v16_e | ds=ufo | params=200.83K | train=1200 val=300 | epochs=180 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/180] loss=0.1762 l1=0.0528 lr=4.20e-04 dt=42.0s | val_PSNR=21.58 val_SSIM=0.7991 phys=21.20 | best=21.58@1
+D:\Anaconda\envs\mmcv\lib\site-packages\torch\optim\lr_scheduler.py:198: UserWarning: The epoch parameter in `scheduler.step()` was not necessary and is being deprecated where possible. Please use `scheduler.step()` to step the scheduler. During the deprecation, if epoch is different from None, the closed form is used instead of the new chainable form, where available. Please open an issue if you are unable to replicate your use case: https://github.com/pytorch/pytorch/issues/new/choose.
+warnings.warn(EPOCH_DEPRECATION_WARNING, UserWarning)
+[Ep 005/180] loss=0.1470 l1=0.0423 lr=1.50e-03 dt=18.5s | val_PSNR=25.31 val_SSIM=0.8383 phys=24.31 | best=25.31@5
+[Ep 010/180] loss=0.1397 l1=0.0398 lr=1.50e-03 dt=18.7s | val_PSNR=26.06 val_SSIM=0.8509 phys=25.00 | best=26.06@10
+[Ep 015/180] loss=0.1347 l1=0.0382 lr=1.49e-03 dt=18.5s | val_PSNR=26.41 val_SSIM=0.8578 phys=25.31 | best=26.41@15
+[Ep 020/180] loss=0.1316 l1=0.0370 lr=1.47e-03 dt=18.4s | val_PSNR=26.62 val_SSIM=0.8611 phys=25.47 | best=26.62@20
+[Ep 025/180] loss=0.1291 l1=0.0362 lr=1.45e-03 dt=18.7s | val_PSNR=26.80 val_SSIM=0.8641 phys=25.61 | best=26.80@25
+[Ep 030/180] loss=0.1269 l1=0.0354 lr=1.43e-03 dt=18.5s | val_PSNR=26.93 val_SSIM=0.8656 phys=25.65 | best=26.93@30
+[Ep 035/180] loss=0.1244 l1=0.0342 lr=1.39e-03 dt=18.4s | val_PSNR=27.02 val_SSIM=0.8663 phys=25.68 | best=27.02@35
+[Ep 040/180] loss=0.1235 l1=0.0340 lr=1.36e-03 dt=18.5s | val_PSNR=27.08 val_SSIM=0.8672 phys=25.72 | best=27.08@40
+[Ep 045/180] loss=0.1211 l1=0.0329 lr=1.31e-03 dt=19.0s | val_PSNR=27.13 val_SSIM=0.8681 phys=25.78 | best=27.13@45
+[Ep 050/180] loss=0.1197 l1=0.0324 lr=1.27e-03 dt=18.4s | val_PSNR=27.17 val_SSIM=0.8686 phys=25.78 | best=27.17@50
+[Ep 055/180] loss=0.1185 l1=0.0319 lr=1.22e-03 dt=18.3s | val_PSNR=27.21 val_SSIM=0.8687 phys=25.81 | best=27.21@55
+[Ep 060/180] loss=0.1173 l1=0.0313 lr=1.16e-03 dt=18.5s | val_PSNR=27.24 val_SSIM=0.8690 phys=25.86 | best=27.24@60
+[Ep 065/180] loss=0.1154 l1=0.0305 lr=1.11e-03 dt=18.4s | val_PSNR=27.31 val_SSIM=0.8696 phys=25.92 | best=27.31@65
+[Ep 070/180] loss=0.1154 l1=0.0305 lr=1.05e-03 dt=18.5s | val_PSNR=27.32 val_SSIM=0.8698 phys=25.92 | best=27.32@70
+[Ep 075/180] loss=0.1141 l1=0.0300 lr=9.82e-04 dt=18.4s | val_PSNR=27.39 val_SSIM=0.8704 phys=25.96 | best=27.39@75
+[Ep 080/180] loss=0.1131 l1=0.0296 lr=9.17e-04 dt=18.5s | val_PSNR=27.40 val_SSIM=0.8706 phys=26.02 | best=27.40@80
+[Ep 085/180] loss=0.1125 l1=0.0294 lr=8.51e-04 dt=18.5s | val_PSNR=27.44 val_SSIM=0.8709 phys=26.04 | best=27.44@85
+[Ep 090/180] loss=0.1114 l1=0.0289 lr=7.84e-04 dt=18.3s | val_PSNR=27.46 val_SSIM=0.8713 phys=26.06 | best=27.46@90
+[Ep 095/180] loss=0.1108 l1=0.0287 lr=7.17e-04 dt=18.4s | val_PSNR=27.48 val_SSIM=0.8717 phys=26.08 | best=27.48@95
+[Ep 100/180] loss=0.1104 l1=0.0285 lr=6.50e-04 dt=18.4s | val_PSNR=27.51 val_SSIM=0.8720 phys=26.11 | best=27.51@100
+[Ep 105/180] loss=0.1097 l1=0.0282 lr=5.84e-04 dt=18.4s | val_PSNR=27.53 val_SSIM=0.8725 phys=26.13 | best=27.53@105
+[Ep 110/180] loss=0.1090 l1=0.0280 lr=5.19e-04 dt=18.2s | val_PSNR=27.54 val_SSIM=0.8723 phys=26.16 | best=27.54@110
+[Ep 115/180] loss=0.1085 l1=0.0277 lr=4.56e-04 dt=18.4s | val_PSNR=27.54 val_SSIM=0.8726 phys=26.15 | best=27.54@110
+[Ep 120/180] loss=0.1080 l1=0.0275 lr=3.95e-04 dt=18.4s | val_PSNR=27.58 val_SSIM=0.8730 phys=26.19 | best=27.58@120
+[Ep 125/180] loss=0.1076 l1=0.0274 lr=3.38e-04 dt=18.5s | val_PSNR=27.57 val_SSIM=0.8733 phys=26.20 | best=27.58@120
+[Ep 130/180] loss=0.1069 l1=0.0271 lr=2.83e-04 dt=18.5s | val_PSNR=27.57 val_SSIM=0.8735 phys=26.20 | best=27.58@120
+[Ep 135/180] loss=0.1066 l1=0.0270 lr=2.33e-04 dt=18.3s | val_PSNR=27.58 val_SSIM=0.8735 phys=26.21 | best=27.58@135
+[Ep 140/180] loss=0.1064 l1=0.0269 lr=1.86e-04 dt=18.3s | val_PSNR=27.59 val_SSIM=0.8737 phys=26.23 | best=27.59@140
+[Ep 145/180] loss=0.1061 l1=0.0268 lr=1.44e-04 dt=18.4s | val_PSNR=27.59 val_SSIM=0.8739 phys=26.23 | best=27.59@140
+[Ep 150/180] loss=0.1059 l1=0.0267 lr=1.07e-04 dt=18.5s | val_PSNR=27.60 val_SSIM=0.8739 phys=26.25 | best=27.60@150
+[Ep 155/180] loss=0.1057 l1=0.0266 lr=7.52e-05 dt=18.3s | val_PSNR=27.60 val_SSIM=0.8739 phys=26.25 | best=27.60@155
+[Ep 160/180] loss=0.1056 l1=0.0266 lr=4.88e-05 dt=18.3s | val_PSNR=27.61 val_SSIM=0.8742 phys=26.25 | best=27.61@160
+[Ep 165/180] loss=0.1055 l1=0.0265 lr=2.80e-05 dt=18.3s | val_PSNR=27.60 val_SSIM=0.8740 phys=26.25 | best=27.61@160
+[Ep 170/180] loss=0.1053 l1=0.0265 lr=1.30e-05 dt=18.3s | val_PSNR=27.60 val_SSIM=0.8741 phys=26.25 | best=27.61@160
+[Ep 175/180] loss=0.1053 l1=0.0264 lr=4.02e-06 dt=18.4s | val_PSNR=27.60 val_SSIM=0.8741 phys=26.25 | best=27.61@160
+[Ep 180/180] loss=0.1055 l1=0.0265 lr=1.00e-06 dt=18.3s | val_PSNR=27.60 val_SSIM=0.8741 phys=26.25 | best=27.61@160
+=== DONE ufo: test_PSNR=27.42 test_SSIM=0.8714 test_MSE=151.15 (53.3 min) ===
+2026-12-16T01:45:46.475031 D:\Anaconda\envs\mmcv\python.exe -u scripts/train.py --model v16_e --dataset lsui --epochs 160 --batch_size 8 --val_bs 16 --lr 1.5e-3 --warmup_epochs 5 --size 256 --aug_size 256 --eval_size 256 --gpu_aug --amp_dtype bf16 --use_vgg --drop_path 0.08 --weight_decay 3e-4 --val_every 5 --seed 42 --auto_resume --save_ckpt_every 5 --out_dir outputs\versions\v16_e\lsui
+=== Run: lsui | model=v16_e | ds=lsui | params=200.83K | train=3423 val=428 | epochs=160 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/160] loss=0.2298 l1=0.0848 lr=4.20e-04 dt=72.7s | val_PSNR=20.08 val_SSIM=0.8329 phys=18.40 | best=20.08@1
+D:\Anaconda\envs\mmcv\lib\site-packages\torch\optim\lr_scheduler.py:198: UserWarning: The epoch parameter in `scheduler.step()` was not necessary and is being deprecated where possible. Please use `scheduler.step()` to step the scheduler. During the deprecation, if epoch is different from None, the closed form is used instead of the new chainable form, where available. Please open an issue if you are unable to replicate your use case: https://github.com/pytorch/pytorch/issues/new/choose.
+warnings.warn(EPOCH_DEPRECATION_WARNING, UserWarning)
+[Ep 005/160] loss=0.1512 l1=0.0533 lr=1.50e-03 dt=49.9s | val_PSNR=24.93 val_SSIM=0.8942 phys=21.54 | best=24.93@5
+[Ep 010/160] loss=0.1361 l1=0.0471 lr=1.50e-03 dt=49.8s | val_PSNR=25.94 val_SSIM=0.9027 phys=22.82 | best=25.94@10
+[Ep 015/160] loss=0.1292 l1=0.0444 lr=1.48e-03 dt=50.0s | val_PSNR=26.64 val_SSIM=0.9081 phys=23.26 | best=26.64@15
+[Ep 020/160] loss=0.1216 l1=0.0412 lr=1.47e-03 dt=50.0s | val_PSNR=27.17 val_SSIM=0.9112 phys=23.59 | best=27.17@20
+[Ep 025/160] loss=0.1196 l1=0.0407 lr=1.44e-03 dt=49.9s | val_PSNR=27.62 val_SSIM=0.9137 phys=23.88 | best=27.62@25
+[Ep 030/160] loss=0.1163 l1=0.0393 lr=1.41e-03 dt=50.1s | val_PSNR=27.88 val_SSIM=0.9151 phys=24.09 | best=27.88@30
+[Ep 035/160] loss=0.1118 l1=0.0372 lr=1.37e-03 dt=50.0s | val_PSNR=28.06 val_SSIM=0.9166 phys=24.28 | best=28.06@35
+[Ep 040/160] loss=0.1106 l1=0.0369 lr=1.32e-03 dt=50.0s | val_PSNR=28.33 val_SSIM=0.9177 phys=24.44 | best=28.33@40
+[Ep 045/160] loss=0.1077 l1=0.0355 lr=1.27e-03 dt=49.9s | val_PSNR=28.40 val_SSIM=0.9185 phys=24.59 | best=28.40@45
+[Ep 050/160] loss=0.1062 l1=0.0350 lr=1.21e-03 dt=50.5s | val_PSNR=28.58 val_SSIM=0.9189 phys=24.69 | best=28.58@50
+[Ep 055/160] loss=0.1031 l1=0.0336 lr=1.15e-03 dt=50.0s | val_PSNR=28.79 val_SSIM=0.9198 phys=24.77 | best=28.79@55
+[Ep 060/160] loss=0.1028 l1=0.0335 lr=1.08e-03 dt=49.9s | val_PSNR=28.76 val_SSIM=0.9201 phys=24.80 | best=28.79@55
+[Ep 065/160] loss=0.1004 l1=0.0324 lr=1.01e-03 dt=50.0s | val_PSNR=28.90 val_SSIM=0.9205 phys=24.91 | best=28.90@65
+[Ep 070/160] loss=0.0981 l1=0.0314 lr=9.38e-04 dt=50.0s | val_PSNR=28.90 val_SSIM=0.9207 phys=24.98 | best=28.90@70
+[Ep 075/160] loss=0.0962 l1=0.0307 lr=8.64e-04 dt=49.9s | val_PSNR=29.07 val_SSIM=0.9211 phys=25.09 | best=29.07@75
+[Ep 080/160] loss=0.0954 l1=0.0303 lr=7.88e-04 dt=50.0s | val_PSNR=29.08 val_SSIM=0.9215 phys=25.11 | best=29.08@80
+[Ep 085/160] loss=0.0940 l1=0.0297 lr=7.13e-04 dt=49.9s | val_PSNR=29.12 val_SSIM=0.9217 phys=25.13 | best=29.12@85
+[Ep 090/160] loss=0.0917 l1=0.0286 lr=6.37e-04 dt=50.1s | val_PSNR=29.23 val_SSIM=0.9221 phys=25.23 | best=29.23@90
+[Ep 095/160] loss=0.0910 l1=0.0283 lr=5.63e-04 dt=49.9s | val_PSNR=29.26 val_SSIM=0.9223 phys=25.27 | best=29.26@95
+[Ep 100/160] loss=0.0890 l1=0.0274 lr=4.90e-04 dt=49.9s | val_PSNR=29.34 val_SSIM=0.9225 phys=25.32 | best=29.34@100
+[Ep 105/160] loss=0.0877 l1=0.0268 lr=4.20e-04 dt=50.0s | val_PSNR=29.42 val_SSIM=0.9229 phys=25.38 | best=29.42@105
+[Ep 110/160] loss=0.0866 l1=0.0264 lr=3.54e-04 dt=50.0s | val_PSNR=29.38 val_SSIM=0.9230 phys=25.39 | best=29.42@105
+[Ep 115/160] loss=0.0855 l1=0.0258 lr=2.92e-04 dt=49.9s | val_PSNR=29.42 val_SSIM=0.9231 phys=25.43 | best=29.42@105
+[Ep 120/160] loss=0.0844 l1=0.0253 lr=2.34e-04 dt=49.9s | val_PSNR=29.45 val_SSIM=0.9231 phys=25.49 | best=29.45@120
+[Ep 125/160] loss=0.0837 l1=0.0250 lr=1.82e-04 dt=49.9s | val_PSNR=29.44 val_SSIM=0.9234 phys=25.51 | best=29.45@120
+[Ep 130/160] loss=0.0828 l1=0.0245 lr=1.35e-04 dt=49.9s | val_PSNR=29.44 val_SSIM=0.9234 phys=25.52 | best=29.45@120
+[Ep 135/160] loss=0.0821 l1=0.0242 lr=9.52e-05 dt=49.9s | val_PSNR=29.44 val_SSIM=0.9234 phys=25.55 | best=29.45@120
+[Ep 140/160] loss=0.0814 l1=0.0239 lr=6.17e-05 dt=49.8s | val_PSNR=29.45 val_SSIM=0.9234 phys=25.58 | best=29.45@120
+[Ep 145/160] loss=0.0812 l1=0.0238 lr=3.54e-05 dt=49.8s | val_PSNR=29.47 val_SSIM=0.9235 phys=25.58 | best=29.47@145
+[Ep 150/160] loss=0.0811 l1=0.0237 lr=1.63e-05 dt=49.7s | val_PSNR=29.45 val_SSIM=0.9235 phys=25.58 | best=29.47@145
+[Ep 155/160] loss=0.0808 l1=0.0236 lr=4.85e-06 dt=49.8s | val_PSNR=29.45 val_SSIM=0.9235 phys=25.58 | best=29.47@145
+[Ep 160/160] loss=0.0808 l1=0.0236 lr=1.00e-06 dt=49.8s | val_PSNR=29.45 val_SSIM=0.9235 phys=25.58 | best=29.47@145
+=== DONE lsui: test_PSNR=29.63 test_SSIM=0.9218 test_MSE=182.57 (130.7 min) ===
+2026-12-16T03:57:23.167073 D:\Anaconda\envs\mmcv\python.exe -u scripts/train.py --model v16_e --dataset euvp_s --epochs 120 --batch_size 8 --val_bs 16 --lr 1.5e-3 --warmup_epochs 5 --size 256 --aug_size 256 --eval_size 256 --gpu_aug --amp_dtype bf16 --use_vgg --drop_path 0.08 --weight_decay 3e-4 --val_every 5 --seed 42 --auto_resume --save_ckpt_every 5 --out_dir outputs\versions\v16_e\euvp_s
+=== Run: euvp_s | model=v16_e | ds=euvp_s | params=200.83K | train=1748 val=218 | epochs=120 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/120] loss=0.1821 l1=0.0534 lr=4.20e-04 dt=47.6s | val_PSNR=21.88 val_SSIM=0.8020 phys=21.09 | best=21.88@1
+D:\Anaconda\envs\mmcv\lib\site-packages\torch\optim\lr_scheduler.py:198: UserWarning: The epoch parameter in `scheduler.step()` was not necessary and is being deprecated where possible. Please use `scheduler.step()` to step the scheduler. During the deprecation, if epoch is different from None, the closed form is used instead of the new chainable form, where available. Please open an issue if you are unable to replicate your use case: https://github.com/pytorch/pytorch/issues/new/choose.
+warnings.warn(EPOCH_DEPRECATION_WARNING, UserWarning)
+[Ep 005/120] loss=0.1496 l1=0.0429 lr=1.50e-03 dt=25.6s | val_PSNR=25.54 val_SSIM=0.8472 phys=24.21 | best=25.54@5
+[Ep 010/120] loss=0.1402 l1=0.0398 lr=1.49e-03 dt=25.5s | val_PSNR=26.13 val_SSIM=0.8606 phys=24.95 | best=26.13@10
+[Ep 015/120] loss=0.1354 l1=0.0381 lr=1.47e-03 dt=25.5s | val_PSNR=26.44 val_SSIM=0.8656 phys=25.19 | best=26.44@15
+[Ep 020/120] loss=0.1316 l1=0.0369 lr=1.44e-03 dt=25.6s | val_PSNR=26.69 val_SSIM=0.8684 phys=25.31 | best=26.69@20
+[Ep 025/120] loss=0.1286 l1=0.0357 lr=1.39e-03 dt=25.6s | val_PSNR=26.86 val_SSIM=0.8708 phys=25.40 | best=26.86@25
+[Ep 030/120] loss=0.1270 l1=0.0353 lr=1.33e-03 dt=25.4s | val_PSNR=26.91 val_SSIM=0.8718 phys=25.39 | best=26.91@30
+[Ep 035/120] loss=0.1243 l1=0.0341 lr=1.26e-03 dt=25.3s | val_PSNR=26.99 val_SSIM=0.8729 phys=25.42 | best=26.99@35
+[Ep 040/120] loss=0.1236 l1=0.0339 lr=1.18e-03 dt=25.4s | val_PSNR=27.08 val_SSIM=0.8737 phys=25.46 | best=27.08@40
+[Ep 045/120] loss=0.1226 l1=0.0334 lr=1.10e-03 dt=25.7s | val_PSNR=27.15 val_SSIM=0.8744 phys=25.53 | best=27.15@45
+[Ep 050/120] loss=0.1198 l1=0.0323 lr=1.00e-03 dt=25.4s | val_PSNR=27.20 val_SSIM=0.8751 phys=25.54 | best=27.20@50
+[Ep 055/120] loss=0.1184 l1=0.0317 lr=9.03e-04 dt=25.5s | val_PSNR=27.25 val_SSIM=0.8756 phys=25.60 | best=27.25@55
+[Ep 060/120] loss=0.1174 l1=0.0313 lr=8.02e-04 dt=25.5s | val_PSNR=27.25 val_SSIM=0.8759 phys=25.63 | best=27.25@60
+[Ep 065/120] loss=0.1161 l1=0.0308 lr=6.99e-04 dt=25.4s | val_PSNR=27.27 val_SSIM=0.8762 phys=25.67 | best=27.27@65
+[Ep 070/120] loss=0.1149 l1=0.0303 lr=5.98e-04 dt=25.6s | val_PSNR=27.33 val_SSIM=0.8767 phys=25.70 | best=27.33@70
+[Ep 075/120] loss=0.1142 l1=0.0300 lr=5.00e-04 dt=25.4s | val_PSNR=27.33 val_SSIM=0.8769 phys=25.70 | best=27.33@70
+[Ep 080/120] loss=0.1132 l1=0.0296 lr=4.06e-04 dt=25.4s | val_PSNR=27.33 val_SSIM=0.8770 phys=25.74 | best=27.33@70
+[Ep 085/120] loss=0.1125 l1=0.0292 lr=3.18e-04 dt=25.5s | val_PSNR=27.35 val_SSIM=0.8774 phys=25.76 | best=27.35@85
+[Ep 090/120] loss=0.1115 l1=0.0289 lr=2.39e-04 dt=25.5s | val_PSNR=27.37 val_SSIM=0.8774 phys=25.78 | best=27.37@90
+[Ep 095/120] loss=0.1112 l1=0.0288 lr=1.69e-04 dt=25.4s | val_PSNR=27.38 val_SSIM=0.8776 phys=25.81 | best=27.38@95
+[Ep 100/120] loss=0.1108 l1=0.0286 lr=1.10e-04 dt=25.4s | val_PSNR=27.39 val_SSIM=0.8777 phys=25.82 | best=27.39@100
+[Ep 105/120] loss=0.1105 l1=0.0284 lr=6.31e-05 dt=25.4s | val_PSNR=27.40 val_SSIM=0.8778 phys=25.83 | best=27.40@105
+[Ep 110/120] loss=0.1103 l1=0.0284 lr=2.88e-05 dt=25.4s | val_PSNR=27.41 val_SSIM=0.8780 phys=25.83 | best=27.41@110
+[Ep 115/120] loss=0.1103 l1=0.0284 lr=7.98e-06 dt=25.4s | val_PSNR=27.41 val_SSIM=0.8780 phys=25.83 | best=27.41@110
+[Ep 120/120] loss=0.1100 l1=0.0283 lr=1.00e-06 dt=25.5s | val_PSNR=27.41 val_SSIM=0.8780 phys=25.83 | best=27.41@110
+=== DONE euvp_s: test_PSNR=27.39 test_SSIM=0.8803 test_MSE=137.96 (50.3 min) ===
+2026-12-16T04:48:09.626342 D:\Anaconda\envs\mmcv\python.exe -u scripts/train.py --model v16_e --dataset euvp_d --epochs 80 --batch_size 8 --val_bs 16 --lr 1.5e-3 --warmup_epochs 5 --size 256 --aug_size 256 --eval_size 256 --gpu_aug --amp_dtype bf16 --use_vgg --drop_path 0.08 --weight_decay 3e-4 --val_every 5 --seed 42 --auto_resume --save_ckpt_every 5 --out_dir outputs\versions\v16_e\euvp_d
+=== Run: euvp_d | model=v16_e | ds=euvp_d | params=200.83K | train=4440 val=555 | epochs=80 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/80] loss=0.1958 l1=0.0734 lr=4.20e-04 dt=89.0s | val_PSNR=20.87 val_SSIM=0.8948 phys=18.00 | best=20.87@1
+D:\Anaconda\envs\mmcv\lib\site-packages\torch\optim\lr_scheduler.py:198: UserWarning: The epoch parameter in `scheduler.step()` was not necessary and is being deprecated where possible. Please use `scheduler.step()` to step the scheduler. During the deprecation, if epoch is different from None, the closed form is used instead of the new chainable form, where available. Please open an issue if you are unable to replicate your use case: https://github.com/pytorch/pytorch/issues/new/choose.
+warnings.warn(EPOCH_DEPRECATION_WARNING, UserWarning)
+[Ep 005/80] loss=0.1746 l1=0.0655 lr=1.50e-03 dt=66.1s | val_PSNR=21.95 val_SSIM=0.9057 phys=20.23 | best=21.95@5
+[Ep 010/80] loss=0.1681 l1=0.0630 lr=1.48e-03 dt=66.8s | val_PSNR=22.24 val_SSIM=0.9093 phys=20.69 | best=22.24@10
+[Ep 015/80] loss=0.1646 l1=0.0615 lr=1.44e-03 dt=66.2s | val_PSNR=22.35 val_SSIM=0.9111 phys=20.81 | best=22.35@15
+[Ep 020/80] loss=0.1624 l1=0.0606 lr=1.36e-03 dt=66.3s | val_PSNR=22.43 val_SSIM=0.9121 phys=20.95 | best=22.43@20
+[Ep 025/80] loss=0.1598 l1=0.0595 lr=1.25e-03 dt=66.5s | val_PSNR=22.55 val_SSIM=0.9135 phys=21.08 | best=22.55@25
+[Ep 030/80] loss=0.1577 l1=0.0587 lr=1.13e-03 dt=66.6s | val_PSNR=22.64 val_SSIM=0.9144 phys=21.16 | best=22.64@30
+[Ep 035/80] loss=0.1555 l1=0.0577 lr=9.82e-04 dt=66.3s | val_PSNR=22.66 val_SSIM=0.9145 phys=21.23 | best=22.66@35
+[Ep 040/80] loss=0.1538 l1=0.0570 lr=8.29e-04 dt=66.4s | val_PSNR=22.68 val_SSIM=0.9141 phys=21.24 | best=22.68@40
+[Ep 045/80] loss=0.1525 l1=0.0565 lr=6.72e-04 dt=66.4s | val_PSNR=22.66 val_SSIM=0.9145 phys=21.24 | best=22.68@40
+[Ep 050/80] loss=0.1499 l1=0.0553 lr=5.19e-04 dt=66.5s | val_PSNR=22.64 val_SSIM=0.9139 phys=21.29 | best=22.68@40
+[Ep 055/80] loss=0.1475 l1=0.0544 lr=3.76e-04 dt=66.4s | val_PSNR=22.66 val_SSIM=0.9141 phys=21.26 | best=22.68@40
+[Ep 060/80] loss=0.1453 l1=0.0534 lr=2.49e-04 dt=66.4s | val_PSNR=22.60 val_SSIM=0.9133 phys=21.27 | best=22.68@40
+[Ep 065/80] loss=0.1432 l1=0.0525 lr=1.44e-04 dt=66.4s | val_PSNR=22.59 val_SSIM=0.9132 phys=21.27 | best=22.68@40
+[Ep 070/80] loss=0.1420 l1=0.0519 lr=6.58e-05 dt=66.2s | val_PSNR=22.57 val_SSIM=0.9131 phys=21.30 | best=22.68@40
+[Ep 075/80] loss=0.1412 l1=0.0516 lr=1.74e-05 dt=66.2s | val_PSNR=22.56 val_SSIM=0.9131 phys=21.27 | best=22.68@40
+[Ep 080/80] loss=0.1409 l1=0.0515 lr=1.00e-06 dt=66.3s | val_PSNR=22.55 val_SSIM=0.9130 phys=21.28 | best=22.68@40
+=== DONE euvp_d: test_PSNR=22.69 test_SSIM=0.9121 test_MSE=545.94 (87.3 min) ===
+2026-12-16T06:16:23.263707 D:\Anaconda\envs\mmcv\python.exe -u scripts/eval.py --ckpt outputs\versions\v16_e\uieb\best.pt --paired uieb ufo lsui euvp_s euvp_d --unpaired u45 ch60 euvp_unpaired --eval_size 256 --lpips --niqe --out outputs\versions\v16_e\eval_uieb.json
+D:\Anaconda\envs\mmcv\lib\site-packages\torchvision\models\_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+warnings.warn(
+D:\Anaconda\envs\mmcv\lib\site-packages\torchvision\models\_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+warnings.warn(msg)
+[paired uieb     tta=False] PSNR=23.859 SSIM=0.9152 MSE=466.84 UIQM=2.816 UCIQE=0.4080 LPIPS=0.1015
+[paired ufo      tta=False] PSNR=19.145 SSIM=0.7671 MSE=1021.41 UIQM=2.804 UCIQE=0.4332 LPIPS=0.2662
+[paired lsui     tta=False] PSNR=22.011 SSIM=0.8556 MSE=704.90 UIQM=2.860 UCIQE=0.3976 LPIPS=0.2037
+[paired euvp_s   tta=False] PSNR=19.610 SSIM=0.7848 MSE=926.01 UIQM=2.919 UCIQE=0.4264 LPIPS=0.3075
+[paired euvp_d   tta=False] PSNR=17.864 SSIM=0.8344 MSE=1310.66 UIQM=2.616 UCIQE=0.3924 LPIPS=0.2941
+libpng warning: iCCP: known incorrect sRGB profile
+libpng warning: iCCP: known incorrect sRGB profile
+libpng warning: iCCP: known incorrect sRGB profile
+[unpair u45      tta=False] UIQM=3.098 UCIQE=0.4141 Ent=7.534 NIQE=4.020
+[unpair ch60     tta=False] UIQM=1.945 UCIQE=0.3953 Ent=7.291 NIQE=5.671
+[unpair euvp_unpaired tta=False] UIQM=2.627 UCIQE=0.3748 Ent=7.267 NIQE=4.261
+2026-12-16T06:18:41.519205 D:\Anaconda\envs\mmcv\python.exe -u scripts/eval.py --ckpt outputs\versions\v16_e\uieb\best.pt --paired uieb ufo lsui euvp_s euvp_d --unpaired u45 ch60 euvp_unpaired --eval_size 256 --lpips --niqe --out outputs\versions\v16_e\eval_uieb_tta.json --tta --tta_mode stage1
+D:\Anaconda\envs\mmcv\lib\site-packages\torchvision\models\_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+warnings.warn(
+D:\Anaconda\envs\mmcv\lib\site-packages\torchvision\models\_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+warnings.warn(msg)
+[paired uieb     tta=True ] PSNR=23.705 SSIM=0.9133 MSE=477.05 UIQM=2.774 UCIQE=0.4128 LPIPS=0.1027
+[paired ufo      tta=True ] PSNR=19.204 SSIM=0.7666 MSE=1002.68 UIQM=2.796 UCIQE=0.4350 LPIPS=0.2660
+[paired lsui     tta=True ] PSNR=22.246 SSIM=0.8577 MSE=671.44 UIQM=2.842 UCIQE=0.4016 LPIPS=0.2026
+[paired euvp_s   tta=True ] PSNR=19.613 SSIM=0.7834 MSE=928.70 UIQM=2.909 UCIQE=0.4283 LPIPS=0.3079
+[paired euvp_d   tta=True ] PSNR=17.865 SSIM=0.8342 MSE=1310.62 UIQM=2.640 UCIQE=0.3918 LPIPS=0.2946
+libpng warning: iCCP: known incorrect sRGB profile
+libpng warning: iCCP: known incorrect sRGB profile
+libpng warning: iCCP: known incorrect sRGB profile
+[unpair u45      tta=True ] UIQM=3.052 UCIQE=0.4180 Ent=7.537 NIQE=4.040
+[unpair ch60     tta=True ] UIQM=1.933 UCIQE=0.4014 Ent=7.296 NIQE=5.661
+[unpair euvp_unpaired tta=True ] UIQM=2.614 UCIQE=0.3808 Ent=7.277 NIQE=4.255
+2026-12-16T06:21:17.439713 D:\Anaconda\envs\mmcv\python.exe -u scripts/eval.py --ckpt outputs\versions\v16_e\ufo\best.pt --paired ufo --unpaired --eval_size 256 --lpips --niqe --out outputs\versions\v16_e\eval_ufo.json
+D:\Anaconda\envs\mmcv\lib\site-packages\torchvision\models\_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+warnings.warn(
+D:\Anaconda\envs\mmcv\lib\site-packages\torchvision\models\_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+warnings.warn(msg)
+[paired ufo      tta=False] PSNR=27.416 SSIM=0.8714 MSE=151.16 UIQM=2.806 UCIQE=0.4158 LPIPS=0.1250
+2026-12-16T06:21:41.459764 D:\Anaconda\envs\mmcv\python.exe -u scripts/eval.py --ckpt outputs\versions\v16_e\lsui\best.pt --paired lsui euvp_s --unpaired --eval_size 256 --lpips --niqe --out outputs\versions\v16_e\eval_lsui.json
+D:\Anaconda\envs\mmcv\lib\site-packages\torchvision\models\_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+warnings.warn(
+D:\Anaconda\envs\mmcv\lib\site-packages\torchvision\models\_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+warnings.warn(msg)
+[paired lsui     tta=False] PSNR=29.634 SSIM=0.9218 MSE=182.55 UIQM=2.857 UCIQE=0.3907 LPIPS=0.0925
+[paired euvp_s   tta=False] PSNR=26.896 SSIM=0.8690 MSE=187.98 UIQM=2.962 UCIQE=0.4027 LPIPS=0.1496
+2026-12-16T06:22:18.037470 D:\Anaconda\envs\mmcv\python.exe -u scripts/eval.py --ckpt outputs\versions\v16_e\euvp_s\best.pt --paired euvp_s --unpaired --eval_size 256 --lpips --niqe --out outputs\versions\v16_e\eval_euvp_s.json
+D:\Anaconda\envs\mmcv\lib\site-packages\torchvision\models\_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+warnings.warn(
+D:\Anaconda\envs\mmcv\lib\site-packages\torchvision\models\_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+warnings.warn(msg)
+[paired euvp_s   tta=False] PSNR=27.388 SSIM=0.8803 MSE=137.96 UIQM=2.911 UCIQE=0.4052 LPIPS=0.1294
+2026-12-16T06:22:33.831900 D:\Anaconda\envs\mmcv\python.exe -u scripts/eval.py --ckpt outputs\versions\v16_e\euvp_d\best.pt --paired euvp_d --unpaired --eval_size 256 --lpips --niqe --out outputs\versions\v16_e\eval_euvp_d.json
+D:\Anaconda\envs\mmcv\lib\site-packages\torchvision\models\_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+warnings.warn(
+D:\Anaconda\envs\mmcv\lib\site-packages\torchvision\models\_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+warnings.warn(msg)
+[paired euvp_d   tta=False] PSNR=22.691 SSIM=0.9121 MSE=545.94 UIQM=3.057 UCIQE=0.3407 LPIPS=0.2396
+2026-12-16T06:22:59.907517 D:\Anaconda\envs\mmcv\python.exe -u scripts/measure_controllability.py --ckpt v16_e outputs\versions\v16_e\uieb\best.pt --out outputs\versions\v16_e\controllability_audit.json
+[v16_e               ] ORL=0.0000 | PTR_sub=1.0000 [1.000, 1.000] | PTR_raw=0.9462 [0.522, 0.998] | rms_ratio=1.000
+Saved controllability audit -> outputs\versions\v16_e\controllability_audit.json
+Saved outputs\v16_suite\results.md {'psnr': 26.19766, 'ssim': 0.90016, 'lpips': 0.1376, 'mse': 296.8906}
+All jobs complete

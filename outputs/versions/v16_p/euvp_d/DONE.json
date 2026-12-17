@@ -1,0 +1,13 @@
+{
+  "run": "euvp_d",
+  "model": "v16_p",
+  "dataset": "euvp_d",
+  "params": 281746,
+  "best_epoch": 55,
+  "best_val_psnr": 22.82,
+  "best_val_ssim": 0.9165,
+  "test_psnr": 22.79,
+  "test_ssim": 0.9138,
+  "test_mse": 524.24,
+  "total_min": 138.7
+}

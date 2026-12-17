@@ -17,6 +17,7 @@ from .exp_models import (
     SeaSliceSpectralClosedLoopOrtho,
     SeaSliceTurboSpectralOrtho,
 )
+from .v16 import SeaSliceV16
 
 __all__ = [
     "SeaSlice",
@@ -36,4 +37,5 @@ __all__ = [
     "SeaSliceFastClosedLoopOrtho",
     "SeaSliceSpectralClosedLoopOrtho",
     "SeaSliceTurboSpectralOrtho",
+    "SeaSliceV16",
 ]

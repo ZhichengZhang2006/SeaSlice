@@ -1,0 +1,13 @@
+{
+  "run": "lsui",
+  "model": "v16_e",
+  "dataset": "lsui",
+  "params": 200834,
+  "best_epoch": 145,
+  "best_val_psnr": 29.465,
+  "best_val_ssim": 0.9235,
+  "test_psnr": 29.634,
+  "test_ssim": 0.9218,
+  "test_mse": 182.574,
+  "total_min": 130.67
+}

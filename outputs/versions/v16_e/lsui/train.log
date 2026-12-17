@@ -1,0 +1,35 @@
+=== Run: lsui | model=v16_e | ds=lsui | params=200.83K | train=3423 val=428 | epochs=160 | amp=bfloat16 gpu_aug=True val_bs=16 ===
+[Ep 001/160] loss=0.2298 l1=0.0848 lr=4.20e-04 dt=72.7s | val_PSNR=20.08 val_SSIM=0.8329 phys=18.40 | best=20.08@1
+[Ep 005/160] loss=0.1512 l1=0.0533 lr=1.50e-03 dt=49.9s | val_PSNR=24.93 val_SSIM=0.8942 phys=21.54 | best=24.93@5
+[Ep 010/160] loss=0.1361 l1=0.0471 lr=1.50e-03 dt=49.8s | val_PSNR=25.94 val_SSIM=0.9027 phys=22.82 | best=25.94@10
+[Ep 015/160] loss=0.1292 l1=0.0444 lr=1.48e-03 dt=50.0s | val_PSNR=26.64 val_SSIM=0.9081 phys=23.26 | best=26.64@15
+[Ep 020/160] loss=0.1216 l1=0.0412 lr=1.47e-03 dt=50.0s | val_PSNR=27.17 val_SSIM=0.9112 phys=23.59 | best=27.17@20
+[Ep 025/160] loss=0.1196 l1=0.0407 lr=1.44e-03 dt=49.9s | val_PSNR=27.62 val_SSIM=0.9137 phys=23.88 | best=27.62@25
+[Ep 030/160] loss=0.1163 l1=0.0393 lr=1.41e-03 dt=50.1s | val_PSNR=27.88 val_SSIM=0.9151 phys=24.09 | best=27.88@30
+[Ep 035/160] loss=0.1118 l1=0.0372 lr=1.37e-03 dt=50.0s | val_PSNR=28.06 val_SSIM=0.9166 phys=24.28 | best=28.06@35
+[Ep 040/160] loss=0.1106 l1=0.0369 lr=1.32e-03 dt=50.0s | val_PSNR=28.33 val_SSIM=0.9177 phys=24.44 | best=28.33@40
+[Ep 045/160] loss=0.1077 l1=0.0355 lr=1.27e-03 dt=49.9s | val_PSNR=28.40 val_SSIM=0.9185 phys=24.59 | best=28.40@45
+[Ep 050/160] loss=0.1062 l1=0.0350 lr=1.21e-03 dt=50.5s | val_PSNR=28.58 val_SSIM=0.9189 phys=24.69 | best=28.58@50
+[Ep 055/160] loss=0.1031 l1=0.0336 lr=1.15e-03 dt=50.0s | val_PSNR=28.79 val_SSIM=0.9198 phys=24.77 | best=28.79@55
+[Ep 060/160] loss=0.1028 l1=0.0335 lr=1.08e-03 dt=49.9s | val_PSNR=28.76 val_SSIM=0.9201 phys=24.80 | best=28.79@55
+[Ep 065/160] loss=0.1004 l1=0.0324 lr=1.01e-03 dt=50.0s | val_PSNR=28.90 val_SSIM=0.9205 phys=24.91 | best=28.90@65
+[Ep 070/160] loss=0.0981 l1=0.0314 lr=9.38e-04 dt=50.0s | val_PSNR=28.90 val_SSIM=0.9207 phys=24.98 | best=28.90@70
+[Ep 075/160] loss=0.0962 l1=0.0307 lr=8.64e-04 dt=49.9s | val_PSNR=29.07 val_SSIM=0.9211 phys=25.09 | best=29.07@75
+[Ep 080/160] loss=0.0954 l1=0.0303 lr=7.88e-04 dt=50.0s | val_PSNR=29.08 val_SSIM=0.9215 phys=25.11 | best=29.08@80
+[Ep 085/160] loss=0.0940 l1=0.0297 lr=7.13e-04 dt=49.9s | val_PSNR=29.12 val_SSIM=0.9217 phys=25.13 | best=29.12@85
+[Ep 090/160] loss=0.0917 l1=0.0286 lr=6.37e-04 dt=50.1s | val_PSNR=29.23 val_SSIM=0.9221 phys=25.23 | best=29.23@90
+[Ep 095/160] loss=0.0910 l1=0.0283 lr=5.63e-04 dt=49.9s | val_PSNR=29.26 val_SSIM=0.9223 phys=25.27 | best=29.26@95
+[Ep 100/160] loss=0.0890 l1=0.0274 lr=4.90e-04 dt=49.9s | val_PSNR=29.34 val_SSIM=0.9225 phys=25.32 | best=29.34@100
+[Ep 105/160] loss=0.0877 l1=0.0268 lr=4.20e-04 dt=50.0s | val_PSNR=29.42 val_SSIM=0.9229 phys=25.38 | best=29.42@105
+[Ep 110/160] loss=0.0866 l1=0.0264 lr=3.54e-04 dt=50.0s | val_PSNR=29.38 val_SSIM=0.9230 phys=25.39 | best=29.42@105
+[Ep 115/160] loss=0.0855 l1=0.0258 lr=2.92e-04 dt=49.9s | val_PSNR=29.42 val_SSIM=0.9231 phys=25.43 | best=29.42@105
+[Ep 120/160] loss=0.0844 l1=0.0253 lr=2.34e-04 dt=49.9s | val_PSNR=29.45 val_SSIM=0.9231 phys=25.49 | best=29.45@120
+[Ep 125/160] loss=0.0837 l1=0.0250 lr=1.82e-04 dt=49.9s | val_PSNR=29.44 val_SSIM=0.9234 phys=25.51 | best=29.45@120
+[Ep 130/160] loss=0.0828 l1=0.0245 lr=1.35e-04 dt=49.9s | val_PSNR=29.44 val_SSIM=0.9234 phys=25.52 | best=29.45@120
+[Ep 135/160] loss=0.0821 l1=0.0242 lr=9.52e-05 dt=49.9s | val_PSNR=29.44 val_SSIM=0.9234 phys=25.55 | best=29.45@120
+[Ep 140/160] loss=0.0814 l1=0.0239 lr=6.17e-05 dt=49.8s | val_PSNR=29.45 val_SSIM=0.9234 phys=25.58 | best=29.45@120
+[Ep 145/160] loss=0.0812 l1=0.0238 lr=3.54e-05 dt=49.8s | val_PSNR=29.47 val_SSIM=0.9235 phys=25.58 | best=29.47@145
+[Ep 150/160] loss=0.0811 l1=0.0237 lr=1.63e-05 dt=49.7s | val_PSNR=29.45 val_SSIM=0.9235 phys=25.58 | best=29.47@145
+[Ep 155/160] loss=0.0808 l1=0.0236 lr=4.85e-06 dt=49.8s | val_PSNR=29.45 val_SSIM=0.9235 phys=25.58 | best=29.47@145
+[Ep 160/160] loss=0.0808 l1=0.0236 lr=1.00e-06 dt=49.8s | val_PSNR=29.45 val_SSIM=0.9235 phys=25.58 | best=29.47@145
+=== DONE lsui: test_PSNR=29.63 test_SSIM=0.9218 test_MSE=182.57 (130.7 min) ===

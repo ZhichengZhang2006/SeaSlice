@@ -1,0 +1,158 @@
+{
+  "v14": {
+    "per_dataset": {
+      "uieb": {
+        "epoch": 55,
+        "val_phys_psnr": 20.745618713036013,
+        "val_psnr": 23.885563389638836,
+        "refine_db": 3.1399446766028234
+      },
+      "ufo": {
+        "epoch": 170,
+        "val_phys_psnr": 26.536787954966226,
+        "val_psnr": 28.057090721130372,
+        "refine_db": 1.5203027661641464
+      },
+      "lsui": {
+        "epoch": 155,
+        "val_phys_psnr": 26.218502619556176,
+        "val_psnr": 30.35378074200354,
+        "refine_db": 4.135278122447364
+      },
+      "euvp_s": {
+        "epoch": 120,
+        "val_phys_psnr": 25.978036443027882,
+        "val_psnr": 27.800878787259443,
+        "refine_db": 1.8228423442315602
+      },
+      "euvp_d": {
+        "epoch": 60,
+        "val_phys_psnr": 21.314159791963593,
+        "val_psnr": 22.801613855791523,
+        "refine_db": 1.4874540638279292
+      }
+    },
+    "average": {
+      "val_phys_psnr": 24.15862,
+      "val_psnr": 26.57979,
+      "refine_db": 2.42116
+    }
+  },
+  "v15": {
+    "per_dataset": {
+      "uieb": {
+        "epoch": 45,
+        "val_phys_psnr": 20.4922692052434,
+        "val_psnr": 23.625052419941078,
+        "refine_db": 3.132783214697678
+      },
+      "ufo": {
+        "epoch": 155,
+        "val_phys_psnr": 26.265144627888997,
+        "val_psnr": 27.715284442901613,
+        "refine_db": 1.4501398150126157
+      },
+      "lsui": {
+        "epoch": 145,
+        "val_phys_psnr": 25.36099427882756,
+        "val_psnr": 29.426674807183097,
+        "refine_db": 4.065680528355536
+      },
+      "euvp_s": {
+        "epoch": 105,
+        "val_phys_psnr": 25.774969004709785,
+        "val_psnr": 27.477681641184954,
+        "refine_db": 1.7027126364751695
+      },
+      "euvp_d": {
+        "epoch": 40,
+        "val_phys_psnr": 21.15979358999579,
+        "val_psnr": 22.631100122778264,
+        "refine_db": 1.4713065327824744
+      }
+    },
+    "average": {
+      "val_phys_psnr": 23.81063,
+      "val_psnr": 26.17516,
+      "refine_db": 2.36452
+    }
+  },
+  "v16_p": {
+    "per_dataset": {
+      "uieb": {
+        "epoch": 45,
+        "val_phys_psnr": 20.652512705727908,
+        "val_psnr": 23.631252888883097,
+        "refine_db": 2.978740183155189
+      },
+      "ufo": {
+        "epoch": 180,
+        "val_phys_psnr": 26.403565464019774,
+        "val_psnr": 27.97789618174235,
+        "refine_db": 1.5743307177225745
+      },
+      "lsui": {
+        "epoch": 150,
+        "val_phys_psnr": 25.92112083301366,
+        "val_psnr": 30.0090478424714,
+        "refine_db": 4.08792700945774
+      },
+      "euvp_s": {
+        "epoch": 90,
+        "val_phys_psnr": 25.770627476753443,
+        "val_psnr": 27.774042934452723,
+        "refine_db": 2.0034154576992798
+      },
+      "euvp_d": {
+        "epoch": 55,
+        "val_phys_psnr": 21.33176703581939,
+        "val_psnr": 22.819653181986766,
+        "refine_db": 1.4878861461673765
+      }
+    },
+    "average": {
+      "val_phys_psnr": 24.01592,
+      "val_psnr": 26.44238,
+      "refine_db": 2.42646
+    }
+  },
+  "v16_e": {
+    "per_dataset": {
+      "uieb": {
+        "epoch": 45,
+        "val_phys_psnr": 20.655587357081725,
+        "val_psnr": 23.608786861548264,
+        "refine_db": 2.9531995044665393
+      },
+      "ufo": {
+        "epoch": 160,
+        "val_phys_psnr": 26.24985726038615,
+        "val_psnr": 27.61346566518148,
+        "refine_db": 1.363608404795329
+      },
+      "lsui": {
+        "epoch": 145,
+        "val_phys_psnr": 25.582802280087336,
+        "val_psnr": 29.46546749311073,
+        "refine_db": 3.882665213023394
+      },
+      "euvp_s": {
+        "epoch": 110,
+        "val_phys_psnr": 25.82958565283259,
+        "val_psnr": 27.413030230670895,
+        "refine_db": 1.5834445778383035
+      },
+      "euvp_d": {
+        "epoch": 40,
+        "val_phys_psnr": 21.23959912652368,
+        "val_psnr": 22.6770468308045,
+        "refine_db": 1.437447704280821
+      }
+    },
+    "average": {
+      "val_phys_psnr": 23.91149,
+      "val_psnr": 26.15556,
+      "refine_db": 2.24407
+    }
+  }
+}

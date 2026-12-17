@@ -1,0 +1,648 @@
+{
+  "v14": {
+    "average": {
+      "psnr": 26.66304,
+      "ssim": 0.906,
+      "lpips": 0.12844,
+      "mse": 264.9122
+    },
+    "paired": {
+      "uieb": {
+        "n": 89,
+        "psnr": 24.2945,
+        "ssim": 0.9195,
+        "mse": 431.916,
+        "uiqm": 2.8515,
+        "uciqe": 0.409,
+        "lpips": 0.0965
+      },
+      "ufo": {
+        "n": 120,
+        "psnr": 27.7579,
+        "ssim": 0.8779,
+        "mse": 134.542,
+        "uiqm": 2.7981,
+        "uciqe": 0.415,
+        "lpips": 0.1166
+      },
+      "lsui": {
+        "n": 428,
+        "psnr": 30.8374,
+        "ssim": 0.9323,
+        "mse": 108.847,
+        "uiqm": 2.8682,
+        "uciqe": 0.3902,
+        "lpips": 0.078
+      },
+      "euvp_s": {
+        "n": 219,
+        "psnr": 27.6073,
+        "ssim": 0.8867,
+        "mse": 131.272,
+        "uiqm": 2.9022,
+        "uciqe": 0.4039,
+        "lpips": 0.1174
+      },
+      "euvp_d": {
+        "n": 555,
+        "psnr": 22.8181,
+        "ssim": 0.9136,
+        "mse": 517.984,
+        "uiqm": 3.0421,
+        "uciqe": 0.3465,
+        "lpips": 0.2337
+      }
+    },
+    "unpaired": {
+      "u45": {
+        "n": 45,
+        "uiqm": 3.0531,
+        "uciqe": 0.4231,
+        "entropy": 7.5415,
+        "niqe": 3.9807
+      },
+      "ch60": {
+        "n": 60,
+        "uiqm": 2.0531,
+        "uciqe": 0.3996,
+        "entropy": 7.2965,
+        "niqe": 5.3382
+      },
+      "euvp_unpaired": {
+        "n": 330,
+        "uiqm": 2.7114,
+        "uciqe": 0.3863,
+        "entropy": 7.3028,
+        "niqe": 4.1333
+      }
+    },
+    "uieb_transfer": {
+      "ufo": {
+        "n": 120,
+        "psnr": 19.1408,
+        "ssim": 0.7646,
+        "mse": 1020.702,
+        "uiqm": 2.8015,
+        "uciqe": 0.4329,
+        "lpips": 0.2704
+      },
+      "lsui": {
+        "n": 428,
+        "psnr": 22.1674,
+        "ssim": 0.8536,
+        "mse": 715.031,
+        "uiqm": 2.8716,
+        "uciqe": 0.4004,
+        "lpips": 0.2086
+      },
+      "euvp_s": {
+        "n": 219,
+        "psnr": 19.4635,
+        "ssim": 0.7817,
+        "mse": 966.445,
+        "uiqm": 2.9081,
+        "uciqe": 0.4283,
+        "lpips": 0.3108
+      },
+      "euvp_d": {
+        "n": 555,
+        "psnr": 17.9644,
+        "ssim": 0.8351,
+        "mse": 1270.015,
+        "uiqm": 2.618,
+        "uciqe": 0.3894,
+        "lpips": 0.2898
+      }
+    },
+    "transfer_average": {
+      "psnr": 19.684025,
+      "ssim": 0.80875,
+      "lpips": 0.2699,
+      "mse": 993.04825
+    },
+    "lsui_to_euvp_s": {
+      "n": 219,
+      "psnr": 27.6698,
+      "ssim": 0.8794,
+      "mse": 153.152,
+      "uiqm": 2.9282,
+      "uciqe": 0.4023,
+      "lpips": 0.1303
+    },
+    "ui_tta_delta_psnr": {
+      "uieb": -0.114,
+      "ufo": 0.079,
+      "lsui": 0.0565,
+      "euvp_s": 0.0446,
+      "euvp_d": -0.0524
+    },
+    "ui_tta_delta_niqe": {
+      "u45": -0.005,
+      "ch60": -0.0075,
+      "euvp_unpaired": -0.0051
+    },
+    "params": 286304,
+    "ms256": 29.3,
+    "ms1080": 305.674
+  },
+  "v15": {
+    "average": {
+      "psnr": 26.25218,
+      "ssim": 0.9022,
+      "lpips": 0.13662,
+      "mse": 277.5438
+    },
+    "paired": {
+      "uieb": {
+        "n": 89,
+        "psnr": 24.1757,
+        "ssim": 0.9168,
+        "mse": 427.455,
+        "uiqm": 2.8297,
+        "uciqe": 0.4062,
+        "lpips": 0.1027
+      },
+      "ufo": {
+        "n": 120,
+        "psnr": 27.4663,
+        "ssim": 0.8745,
+        "mse": 142.552,
+        "uiqm": 2.8035,
+        "uciqe": 0.4143,
+        "lpips": 0.1233
+      },
+      "lsui": {
+        "n": 428,
+        "psnr": 29.5535,
+        "ssim": 0.9259,
+        "mse": 130.56,
+        "uiqm": 2.8745,
+        "uciqe": 0.389,
+        "lpips": 0.0885
+      },
+      "euvp_s": {
+        "n": 219,
+        "psnr": 27.393,
+        "ssim": 0.8819,
+        "mse": 136.46,
+        "uiqm": 2.916,
+        "uciqe": 0.4049,
+        "lpips": 0.1273
+      },
+      "euvp_d": {
+        "n": 555,
+        "psnr": 22.6724,
+        "ssim": 0.9119,
+        "mse": 550.692,
+        "uiqm": 3.0563,
+        "uciqe": 0.3395,
+        "lpips": 0.2413
+      }
+    },
+    "unpaired": {
+      "u45": {
+        "n": 45,
+        "uiqm": 3.056,
+        "uciqe": 0.4244,
+        "entropy": 7.532,
+        "niqe": 3.9936
+      },
+      "ch60": {
+        "n": 60,
+        "uiqm": 1.9738,
+        "uciqe": 0.3951,
+        "entropy": 7.2636,
+        "niqe": 5.6697
+      },
+      "euvp_unpaired": {
+        "n": 330,
+        "uiqm": 2.6283,
+        "uciqe": 0.3816,
+        "entropy": 7.2671,
+        "niqe": 4.2498
+      }
+    },
+    "uieb_transfer": {
+      "ufo": {
+        "n": 120,
+        "psnr": 19.1376,
+        "ssim": 0.7678,
+        "mse": 1049.725,
+        "uiqm": 2.78,
+        "uciqe": 0.437,
+        "lpips": 0.2651
+      },
+      "lsui": {
+        "n": 428,
+        "psnr": 21.9424,
+        "ssim": 0.8545,
+        "mse": 729.311,
+        "uiqm": 2.8574,
+        "uciqe": 0.4025,
+        "lpips": 0.2069
+      },
+      "euvp_s": {
+        "n": 219,
+        "psnr": 19.3969,
+        "ssim": 0.7839,
+        "mse": 964.705,
+        "uiqm": 2.9113,
+        "uciqe": 0.4285,
+        "lpips": 0.3075
+      },
+      "euvp_d": {
+        "n": 555,
+        "psnr": 17.8743,
+        "ssim": 0.8391,
+        "mse": 1306.098,
+        "uiqm": 2.6722,
+        "uciqe": 0.3913,
+        "lpips": 0.2957
+      }
+    },
+    "transfer_average": {
+      "psnr": 19.5878,
+      "ssim": 0.811325,
+      "lpips": 0.2688,
+      "mse": 1012.45975
+    },
+    "lsui_to_euvp_s": {
+      "n": 219,
+      "psnr": 27.0726,
+      "ssim": 0.8722,
+      "mse": 176.019,
+      "uiqm": 2.9489,
+      "uciqe": 0.4023,
+      "lpips": 0.1413
+    },
+    "ui_tta_delta_psnr": {
+      "uieb": -0.0451,
+      "ufo": 0.0574,
+      "lsui": 0.1125,
+      "euvp_s": 0.0034,
+      "euvp_d": -0.013
+    },
+    "ui_tta_delta_niqe": {
+      "u45": 0.0144,
+      "ch60": -0.0049,
+      "euvp_unpaired": -0.0111
+    },
+    "params": 287474,
+    "ms256": 15.13,
+    "ms1080": 124.436
+  },
+  "v16_p": {
+    "average": {
+      "psnr": 26.50708,
+      "ssim": 0.90552,
+      "lpips": 0.13004,
+      "mse": 267.6864
+    },
+    "paired": {
+      "uieb": {
+        "n": 89,
+        "psnr": 24.4415,
+        "ssim": 0.9214,
+        "mse": 419.229,
+        "uiqm": 2.8493,
+        "uciqe": 0.4075,
+        "lpips": 0.0974
+      },
+      "ufo": {
+        "n": 120,
+        "psnr": 27.6335,
+        "ssim": 0.877,
+        "mse": 136.24,
+        "uiqm": 2.7844,
+        "uciqe": 0.4145,
+        "lpips": 0.1178
+      },
+      "lsui": {
+        "n": 428,
+        "psnr": 30.1075,
+        "ssim": 0.9298,
+        "mse": 124.102,
+        "uiqm": 2.8631,
+        "uciqe": 0.3906,
+        "lpips": 0.0821
+      },
+      "euvp_s": {
+        "n": 219,
+        "psnr": 27.5626,
+        "ssim": 0.8856,
+        "mse": 134.631,
+        "uiqm": 2.9099,
+        "uciqe": 0.4045,
+        "lpips": 0.1192
+      },
+      "euvp_d": {
+        "n": 555,
+        "psnr": 22.7903,
+        "ssim": 0.9138,
+        "mse": 524.23,
+        "uiqm": 3.046,
+        "uciqe": 0.347,
+        "lpips": 0.2337
+      }
+    },
+    "unpaired": {
+      "u45": {
+        "n": 45,
+        "uiqm": 3.076,
+        "uciqe": 0.414,
+        "entropy": 7.5241,
+        "niqe": 4.0029
+      },
+      "ch60": {
+        "n": 60,
+        "uiqm": 2.0461,
+        "uciqe": 0.3968,
+        "entropy": 7.2824,
+        "niqe": 5.4592
+      },
+      "euvp_unpaired": {
+        "n": 330,
+        "uiqm": 2.7039,
+        "uciqe": 0.3789,
+        "entropy": 7.266,
+        "niqe": 4.2377
+      }
+    },
+    "uieb_transfer": {
+      "ufo": {
+        "n": 120,
+        "psnr": 19.2818,
+        "ssim": 0.7676,
+        "mse": 999.718,
+        "uiqm": 2.8176,
+        "uciqe": 0.4323,
+        "lpips": 0.2694
+      },
+      "lsui": {
+        "n": 428,
+        "psnr": 22.0425,
+        "ssim": 0.8546,
+        "mse": 718.041,
+        "uiqm": 2.8821,
+        "uciqe": 0.3998,
+        "lpips": 0.2074
+      },
+      "euvp_s": {
+        "n": 219,
+        "psnr": 19.505,
+        "ssim": 0.7831,
+        "mse": 942.717,
+        "uiqm": 2.9245,
+        "uciqe": 0.427,
+        "lpips": 0.3098
+      },
+      "euvp_d": {
+        "n": 555,
+        "psnr": 17.9937,
+        "ssim": 0.8403,
+        "mse": 1280.454,
+        "uiqm": 2.7433,
+        "uciqe": 0.3882,
+        "lpips": 0.2946
+      }
+    },
+    "transfer_average": {
+      "psnr": 19.70575,
+      "ssim": 0.8114,
+      "lpips": 0.2703,
+      "mse": 985.2325
+    },
+    "lsui_to_euvp_s": {
+      "n": 219,
+      "psnr": 27.4451,
+      "ssim": 0.8763,
+      "mse": 165.587,
+      "uiqm": 2.937,
+      "uciqe": 0.4037,
+      "lpips": 0.1335
+    },
+    "ui_tta_delta_psnr": {
+      "uieb": -0.1237,
+      "ufo": 0.0158,
+      "lsui": 0.1288,
+      "euvp_s": -0.0043,
+      "euvp_d": 0.0275
+    },
+    "ui_tta_delta_niqe": {
+      "u45": 0.0162,
+      "ch60": -0.0178,
+      "euvp_unpaired": -0.013
+    },
+    "scorecard": {
+      "wins": 19,
+      "total": 30,
+      "quality_wins": 17
+    },
+    "epochs": {
+      "uieb": 45,
+      "ufo": 180,
+      "lsui": 150,
+      "euvp_s": 90,
+      "euvp_d": 55
+    },
+    "train_min": 523.92,
+    "optics": {
+      "label": "v16_p",
+      "ckpt": "outputs/versions/v16_p/uieb/best.pt",
+      "model": "v16_p",
+      "params": 281746,
+      "n_images": 20,
+      "n_perturb": 5,
+      "orl_mean": 0.0,
+      "orl_min": 0.0,
+      "orl_max": 1e-06,
+      "ptr_sub_mean": 1.0,
+      "ptr_sub_min": 1.0,
+      "ptr_sub_max": 1.0,
+      "ptr_raw_mean": 0.942287,
+      "ptr_raw_min": 0.53943,
+      "ptr_raw_max": 0.99796,
+      "rms_ratio_out_over_base": 1.0
+    },
+    "params": 281746,
+    "ms256": 21.685,
+    "ms1080": 146.776
+  },
+  "v16_e": {
+    "average": {
+      "psnr": 26.19766,
+      "ssim": 0.90016,
+      "lpips": 0.1376,
+      "mse": 296.8906
+    },
+    "paired": {
+      "uieb": {
+        "n": 89,
+        "psnr": 23.8593,
+        "ssim": 0.9152,
+        "mse": 466.842,
+        "uiqm": 2.8158,
+        "uciqe": 0.408,
+        "lpips": 0.1015
+      },
+      "ufo": {
+        "n": 120,
+        "psnr": 27.4162,
+        "ssim": 0.8714,
+        "mse": 151.158,
+        "uiqm": 2.8056,
+        "uciqe": 0.4158,
+        "lpips": 0.125
+      },
+      "lsui": {
+        "n": 428,
+        "psnr": 29.6342,
+        "ssim": 0.9218,
+        "mse": 182.552,
+        "uiqm": 2.8574,
+        "uciqe": 0.3907,
+        "lpips": 0.0925
+      },
+      "euvp_s": {
+        "n": 219,
+        "psnr": 27.3881,
+        "ssim": 0.8803,
+        "mse": 137.958,
+        "uiqm": 2.9112,
+        "uciqe": 0.4052,
+        "lpips": 0.1294
+      },
+      "euvp_d": {
+        "n": 555,
+        "psnr": 22.6905,
+        "ssim": 0.9121,
+        "mse": 545.943,
+        "uiqm": 3.0572,
+        "uciqe": 0.3407,
+        "lpips": 0.2396
+      }
+    },
+    "unpaired": {
+      "u45": {
+        "n": 45,
+        "uiqm": 3.0984,
+        "uciqe": 0.4141,
+        "entropy": 7.5339,
+        "niqe": 4.0202
+      },
+      "ch60": {
+        "n": 60,
+        "uiqm": 1.9452,
+        "uciqe": 0.3953,
+        "entropy": 7.291,
+        "niqe": 5.671
+      },
+      "euvp_unpaired": {
+        "n": 330,
+        "uiqm": 2.6272,
+        "uciqe": 0.3748,
+        "entropy": 7.2672,
+        "niqe": 4.2614
+      }
+    },
+    "uieb_transfer": {
+      "ufo": {
+        "n": 120,
+        "psnr": 19.145,
+        "ssim": 0.7671,
+        "mse": 1021.414,
+        "uiqm": 2.8044,
+        "uciqe": 0.4332,
+        "lpips": 0.2662
+      },
+      "lsui": {
+        "n": 428,
+        "psnr": 22.0113,
+        "ssim": 0.8556,
+        "mse": 704.902,
+        "uiqm": 2.8601,
+        "uciqe": 0.3976,
+        "lpips": 0.2037
+      },
+      "euvp_s": {
+        "n": 219,
+        "psnr": 19.6104,
+        "ssim": 0.7848,
+        "mse": 926.013,
+        "uiqm": 2.9189,
+        "uciqe": 0.4264,
+        "lpips": 0.3075
+      },
+      "euvp_d": {
+        "n": 555,
+        "psnr": 17.8641,
+        "ssim": 0.8344,
+        "mse": 1310.665,
+        "uiqm": 2.6165,
+        "uciqe": 0.3924,
+        "lpips": 0.2941
+      }
+    },
+    "transfer_average": {
+      "psnr": 19.6577,
+      "ssim": 0.810475,
+      "lpips": 0.267875,
+      "mse": 990.7485
+    },
+    "lsui_to_euvp_s": {
+      "n": 219,
+      "psnr": 26.8963,
+      "ssim": 0.869,
+      "mse": 187.98,
+      "uiqm": 2.9618,
+      "uciqe": 0.4027,
+      "lpips": 0.1496
+    },
+    "ui_tta_delta_psnr": {
+      "uieb": -0.1545,
+      "ufo": 0.0591,
+      "lsui": 0.2344,
+      "euvp_s": 0.0025,
+      "euvp_d": 0.0011
+    },
+    "ui_tta_delta_niqe": {
+      "u45": 0.0197,
+      "ch60": -0.0096,
+      "euvp_unpaired": -0.0063
+    },
+    "scorecard": {
+      "wins": 15,
+      "total": 30,
+      "quality_wins": 12
+    },
+    "epochs": {
+      "uieb": 45,
+      "ufo": 160,
+      "lsui": 145,
+      "euvp_s": 110,
+      "euvp_d": 40
+    },
+    "train_min": 343.54,
+    "optics": {
+      "label": "v16_e",
+      "ckpt": "outputs/versions/v16_e/uieb/best.pt",
+      "model": "v16_e",
+      "params": 200834,
+      "n_images": 20,
+      "n_perturb": 5,
+      "orl_mean": 0.0,
+      "orl_min": 0.0,
+      "orl_max": 2e-06,
+      "ptr_sub_mean": 1.0,
+      "ptr_sub_min": 1.0,
+      "ptr_sub_max": 1.0,
+      "ptr_raw_mean": 0.946204,
+      "ptr_raw_min": 0.522358,
+      "ptr_raw_max": 0.998412,
+      "rms_ratio_out_over_base": 1.0
+    },
+    "params": 200834,
+    "ms256": 15.354,
+    "ms1080": 75.944
+  }
+}

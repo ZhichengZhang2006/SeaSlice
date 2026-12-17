@@ -1,0 +1,16 @@
+{
+  "epoch": 160,
+  "epochs": 160,
+  "train_loss": 0.07653,
+  "train_l1": 0.02209,
+  "val_psnr": 30.003,
+  "val_ssim": 0.9266,
+  "val_phys_psnr": 25.926,
+  "best_val_psnr": 30.009,
+  "best_val_ssim": 0.9266,
+  "best_epoch": 150,
+  "best_ssim_only": 0.9267,
+  "best_ssim_epoch": 135,
+  "elapsed_min": 196.17,
+  "eta_min": 0.0
+}

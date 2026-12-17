@@ -1,0 +1,25 @@
+{
+  "dataset": "uieb",
+  "size": 256,
+  "n_imgs": 20,
+  "results": [
+    {
+      "label": "v16_p",
+      "ckpt": "outputs/versions/v16_p/uieb/best.pt",
+      "model": "v16_p",
+      "params": 281746,
+      "n_images": 20,
+      "n_perturb": 5,
+      "orl_mean": 0.0,
+      "orl_min": 0.0,
+      "orl_max": 1e-06,
+      "ptr_sub_mean": 1.0,
+      "ptr_sub_min": 1.0,
+      "ptr_sub_max": 1.0,
+      "ptr_raw_mean": 0.942287,
+      "ptr_raw_min": 0.53943,
+      "ptr_raw_max": 0.99796,
+      "rms_ratio_out_over_base": 1.0
+    }
+  ]
+}

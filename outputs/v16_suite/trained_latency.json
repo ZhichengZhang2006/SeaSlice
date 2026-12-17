@@ -1,0 +1,111 @@
+{
+  "start": "2026-12-16T06:25:38.629840",
+  "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "torch": "2.7.0+cu128",
+  "images": [
+    "116_img_.png",
+    "274_img_.png",
+    "486_img_.png",
+    "687_img_.png"
+  ],
+  "weights": {
+    "v14": "outputs\\versions\\v14_spectral_closedloop_ortho\\uieb\\best.pt",
+    "v15": "outputs\\versions\\v15_turbo_spectral_ortho\\uieb\\best.pt",
+    "v16_p": "outputs\\versions\\v16_p\\uieb\\best.pt",
+    "v16_e": "outputs\\versions\\v16_e\\uieb\\best.pt"
+  },
+  "protocol": "EMA. One UIEB input per round. Rotate model order. Batch 1. CUDA sync. No TTA or I/O.",
+  "256_fp32": {
+    "warmup": 10,
+    "iters": 32,
+    "results": {
+      "v14": {
+        "ms": [
+          27.667,
+          27.632,
+          26.445,
+          25.526
+        ],
+        "peak_mib": 72.2,
+        "median_ms": 27.038
+      },
+      "v15": {
+        "ms": [
+          12.688,
+          12.354,
+          12.671,
+          13.166
+        ],
+        "peak_mib": 79.8,
+        "median_ms": 12.68
+      },
+      "v16_p": {
+        "ms": [
+          17.32,
+          17.25,
+          17.027,
+          17.277
+        ],
+        "peak_mib": 71.7,
+        "median_ms": 17.264
+      },
+      "v16_e": {
+        "ms": [
+          12.61,
+          12.832,
+          12.257,
+          12.146
+        ],
+        "peak_mib": 55.7,
+        "median_ms": 12.433
+      }
+    }
+  },
+  "1080p_amp_fp16": {
+    "warmup": 3,
+    "iters": 6,
+    "results": {
+      "v14": {
+        "ms": [
+          293.232,
+          290.846,
+          287.68,
+          291.259
+        ],
+        "peak_mib": 1488.0,
+        "median_ms": 291.053
+      },
+      "v15": {
+        "ms": [
+          115.076,
+          113.228,
+          112.412,
+          112.977
+        ],
+        "peak_mib": 1219.0,
+        "median_ms": 113.102
+      },
+      "v16_p": {
+        "ms": [
+          143.177,
+          138.637,
+          138.628,
+          137.937
+        ],
+        "peak_mib": 1086.4,
+        "median_ms": 138.632
+      },
+      "v16_e": {
+        "ms": [
+          72.042,
+          70.982,
+          71.275,
+          70.717
+        ],
+        "peak_mib": 829.5,
+        "median_ms": 71.129
+      }
+    }
+  },
+  "end": "2026-12-16T06:26:33.345669"
+}

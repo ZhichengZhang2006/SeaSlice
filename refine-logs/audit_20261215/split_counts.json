@@ -1,0 +1,199 @@
+{
+  "uieb": {
+    "train->val": {
+      "input": 1,
+      "GT": 0,
+      "pair": 0
+    },
+    "train->test": {
+      "input": 0,
+      "GT": 0,
+      "pair": 0
+    },
+    "val->test": {
+      "input": 0,
+      "GT": 0,
+      "pair": 0
+    },
+    "test_input_or_gt_seen_in_train_or_val": 0,
+    "unique_test_inputs": 89
+  },
+  "lsui": {
+    "train->val": {
+      "input": 12,
+      "GT": 14,
+      "pair": 10
+    },
+    "train->test": {
+      "input": 10,
+      "GT": 17,
+      "pair": 9
+    },
+    "val->test": {
+      "input": 2,
+      "GT": 5,
+      "pair": 2
+    },
+    "test_input_or_gt_seen_in_train_or_val": 19,
+    "unique_test_inputs": 428
+  },
+  "euvp_d": {
+    "train->val": {
+      "input": 8,
+      "GT": 8,
+      "pair": 8
+    },
+    "train->test": {
+      "input": 6,
+      "GT": 6,
+      "pair": 6
+    },
+    "val->test": {
+      "input": 4,
+      "GT": 4,
+      "pair": 4
+    },
+    "test_input_or_gt_seen_in_train_or_val": 9,
+    "unique_test_inputs": 554
+  },
+  "euvp_s": {
+    "train->val": {
+      "input": 4,
+      "GT": 4,
+      "pair": 4
+    },
+    "train->test": {
+      "input": 0,
+      "GT": 0,
+      "pair": 0
+    },
+    "val->test": {
+      "input": 0,
+      "GT": 0,
+      "pair": 0
+    },
+    "test_input_or_gt_seen_in_train_or_val": 0,
+    "unique_test_inputs": 219
+  },
+  "ufo": {
+    "train->val": {
+      "input": 1,
+      "GT": 1,
+      "pair": 1
+    },
+    "train->test": {
+      "input": 3,
+      "GT": 3,
+      "pair": 3
+    },
+    "val->test": {
+      "input": 2,
+      "GT": 2,
+      "pair": 2
+    },
+    "test_input_or_gt_seen_in_train_or_val": 5,
+    "unique_test_inputs": 120
+  },
+  "cross_dataset_train_test": {
+    "uieb->lsui": {
+      "input": 0,
+      "GT": 0,
+      "pair": 0
+    },
+    "uieb->euvp_d": {
+      "input": 0,
+      "GT": 0,
+      "pair": 0
+    },
+    "uieb->euvp_s": {
+      "input": 0,
+      "GT": 0,
+      "pair": 0
+    },
+    "uieb->ufo": {
+      "input": 0,
+      "GT": 0,
+      "pair": 0
+    },
+    "lsui->uieb": {
+      "input": 0,
+      "GT": 0,
+      "pair": 0
+    },
+    "lsui->euvp_d": {
+      "input": 0,
+      "GT": 0,
+      "pair": 0
+    },
+    "lsui->euvp_s": {
+      "input": 0,
+      "GT": 0,
+      "pair": 0
+    },
+    "lsui->ufo": {
+      "input": 62,
+      "GT": 0,
+      "pair": 0
+    },
+    "euvp_d->uieb": {
+      "input": 0,
+      "GT": 0,
+      "pair": 0
+    },
+    "euvp_d->lsui": {
+      "input": 0,
+      "GT": 0,
+      "pair": 0
+    },
+    "euvp_d->euvp_s": {
+      "input": 0,
+      "GT": 0,
+      "pair": 0
+    },
+    "euvp_d->ufo": {
+      "input": 0,
+      "GT": 0,
+      "pair": 0
+    },
+    "euvp_s->uieb": {
+      "input": 0,
+      "GT": 0,
+      "pair": 0
+    },
+    "euvp_s->lsui": {
+      "input": 0,
+      "GT": 0,
+      "pair": 0
+    },
+    "euvp_s->euvp_d": {
+      "input": 0,
+      "GT": 0,
+      "pair": 0
+    },
+    "euvp_s->ufo": {
+      "input": 0,
+      "GT": 0,
+      "pair": 0
+    },
+    "ufo->uieb": {
+      "input": 0,
+      "GT": 0,
+      "pair": 0
+    },
+    "ufo->lsui": {
+      "input": 74,
+      "GT": 0,
+      "pair": 0
+    },
+    "ufo->euvp_d": {
+      "input": 0,
+      "GT": 0,
+      "pair": 0
+    },
+    "ufo->euvp_s": {
+      "input": 0,
+      "GT": 0,
+      "pair": 0
+    }
+  }
+}

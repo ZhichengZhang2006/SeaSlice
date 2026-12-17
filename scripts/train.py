@@ -58,6 +58,8 @@ EXPLORATORY_MODELS = (
     "v13_fast_closedloop_ortho",
     "v14_spectral_closedloop_ortho",
     "v15_turbo_spectral_ortho",
+    "v16_p",
+    "v16_e",
 )
 
 
@@ -191,6 +193,8 @@ def parse_args():
             "v13_fast_closedloop_ortho",
             "v14_spectral_closedloop_ortho",
             "v15_turbo_spectral_ortho",
+            "v16_p",
+            "v16_e",
             "simplified",
             "full_t",
             "affine",
@@ -257,7 +261,7 @@ def main():
     snap_dir = os.path.join(args.out_dir, "code_snapshot")
     os.makedirs(snap_dir, exist_ok=True)
     root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    for rel in ("model.py", "pro_model.py", "exp_models.py", "losses.py", "data.py"):
+    for rel in ("model.py", "pro_model.py", "exp_models.py", "v16.py", "losses.py", "data.py"):
         src_p = os.path.join(root_dir, "seaslice", rel)
         if os.path.exists(src_p):
             shutil.copy2(src_p, os.path.join(snap_dir, rel))

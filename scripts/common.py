@@ -19,6 +19,7 @@ from seaslice import (  # noqa: E402
     SeaSliceRecurrent,
     SeaSliceSpectralClosedLoopOrtho,
     SeaSliceTurboSpectralOrtho,
+    SeaSliceV16,
     SeaSliceWaveletHVI,
 )
 
@@ -111,6 +112,8 @@ def build_model(
             drop_path=drop_path,
             use_ortho=True,
         )
+    if model_name in ("v16_p", "v16_e"):
+        return SeaSliceV16(model_name[-1].upper(), drop_path=drop_path)
     if model_name in ("seaslice", "simplified", "full_t", "affine"):
         return SeaSlice(
             c=c,
