@@ -1,5 +1,11 @@
 # SeaSlice: Physics-Factorized Bilateral & Unrolled Spectral-Spatial UIE (<= 300K Params)
 
+## Current research
+
+[Research goals and evaluation criteria](RESEARCH_GOALS.md) · [Version history and reproduction](VERSIONS.md)
+
+The current reference models are v16-P (281,746 parameters) and v16-E (200,834 parameters). The v17-E decoder pilot did not meet its expansion criteria. See the [five-domain evaluation](outputs/v16_suite/summary.md) and [pilot decision](outputs/v17_suite/decision.md). The Tiny and Pro measurements below refer to earlier architectures.
+
 Lightweight Underwater Image Enhancement grounded in *"Estimate the water, not the image"* (`21.38K` real-time 4K `SeaSlice-Tiny` and `295.75K–297.96K <= 300K` `SeaSlice-Pro`).
 
 ## Key Components

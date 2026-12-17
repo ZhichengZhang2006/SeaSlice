@@ -4,6 +4,7 @@ Designed for clear live console visualization in a PowerShell window + JSON/Tens
 """
 import argparse
 import copy
+import csv
 import json
 import os
 import random
@@ -61,6 +62,12 @@ EXPLORATORY_MODELS = (
     "v16_p",
     "v16_e",
     "v17_e",
+    "wwe_local",
+    "wwe_width16",
+    "v16_p_no_feedback", "v16_e_no_feedback",
+    "v16_p_no_preview", "v16_e_no_preview",
+    "v16_p_generic", "v16_e_generic",
+    "v16_p_no_ortho", "v16_e_no_ortho",
 )
 
 
@@ -122,7 +129,8 @@ def gpu_augment_batch(inp: torch.Tensor, gt: torch.Tensor, size: int, crop_p: fl
 
 
 @torch.inference_mode()
-def evaluate_paired_fast(net, loader, dev: str, eval_size: int = 0, amp_dtype: torch.dtype = torch.float16):
+def evaluate_paired_fast(net, loader, dev: str, eval_size: int = 0, amp_dtype: torch.dtype = torch.float16,
+                         per_image=None):
     """Fast GPU PSNR + GPU SSIM (+ Stage-1 J_phys PSNR) supporting batched validation."""
     net.eval()
     if dev == "cuda":
@@ -149,6 +157,8 @@ def evaluate_paired_fast(net, loader, dev: str, eval_size: int = 0, amp_dtype: t
             pmse = ((jp - gt) ** 2).mean(dim=(1, 2, 3)).clamp(min=1e-10)
             phys_psnrs.extend((10.0 * torch.log10(1.0 / pmse)).tolist())
     val_phys = float(np.mean(phys_psnrs)) if phys_psnrs else None
+    if per_image is not None:
+        per_image.extend(psnrs)
     return float(np.mean(psnrs)), float(np.mean(ssims)), val_phys
 
 
@@ -183,20 +193,7 @@ def parse_args():
         choices=[
             "seaslice",
             "seaslice_pro",
-            "v6_wavelet_hvi",
-            "v7_implicit_spectral_hyper",
-            "v8_neural_lut_strip",
-            "v9_omni_wavelet_lut",
-            "v10_recurrent_unshuffle",
-            "v11_orthophys",
-            "v11_no_ortho",
-            "v12_closedloop_ortho",
-            "v13_fast_closedloop_ortho",
-            "v14_spectral_closedloop_ortho",
-            "v15_turbo_spectral_ortho",
-            "v16_p",
-            "v16_e",
-            "v17_e",
+            *EXPLORATORY_MODELS,
             "simplified",
             "full_t",
             "affine",
@@ -238,6 +235,8 @@ def parse_args():
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--num_workers", type=int, default=0)
     ap.add_argument("--no_cache", action="store_true")
+    ap.add_argument("--audit_val", action="store_true", default=argparse.SUPPRESS,
+                    help="Additionally record a second EMA selection excluding train/val duplicates.")
     ap.add_argument("--out_dir", required=True)
     return ap.parse_args()
 
@@ -250,7 +249,7 @@ def main():
     if dev == "cuda":
         torch.cuda.set_per_process_memory_fraction(0.94, 0)
         torch.backends.cudnn.benchmark = True
-        torch.backends.cuda.matmul.allow_tf32 = True
+        torch.backends.cuda.matmul.allow_tf32 = os.environ.get("SEASLICE_FOURIER") != "matrix"
         torch.backends.cudnn.allow_tf32 = True
     amp_dtype = _resolve_amp_dtype(args.amp_dtype, dev)
     use_amp = dev == "cuda" and amp_dtype != torch.float32
@@ -263,11 +262,16 @@ def main():
     snap_dir = os.path.join(args.out_dir, "code_snapshot")
     os.makedirs(snap_dir, exist_ok=True)
     root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    for rel in ("model.py", "pro_model.py", "exp_models.py", "v16.py", "losses.py", "data.py"):
+    for rel in ("model.py", "pro_model.py", "exp_models.py", "v16.py", "controls.py", "losses.py", "data.py", "fourier.py"):
         src_p = os.path.join(root_dir, "seaslice", rel)
         if os.path.exists(src_p):
             shutil.copy2(src_p, os.path.join(snap_dir, rel))
 
+    for rel in ("scripts/common.py", "scripts/train.py", "baselines/wwe_adapter.py",
+                "baselines/wwe_official/model.py"):
+        if rel.startswith("baselines/") and not args.model.startswith("wwe_"):
+            continue
+        shutil.copy2(os.path.join(root_dir, rel), os.path.join(snap_dir, rel.replace("/", "_")))
     cache = not args.no_cache
     sharp = is_pro_family
     val_bs = max(1, args.val_bs) if (args.eval_size > 0 or args.dataset == "all5") else 1
@@ -344,7 +348,11 @@ def main():
     vgg_fn = VGG19PerceptualLoss(half_res=args.vgg_half).to(dev) if (args.use_vgg or is_pro_family) else None
 
     n_params = sum(p.numel() for p in net.parameters())
-    opt = torch.optim.AdamW(net.parameters(), lr=args.lr, weight_decay=wd, fused=(dev == "cuda"))
+    # PyTorch 2.4 fused AdamW rejects some channels-last gradient strides.
+    use_foreach = dev == "cuda" and os.getenv("SEASLICE_ADAMW") == "foreach"
+    opt = torch.optim.AdamW(net.parameters(), lr=args.lr, weight_decay=wd,
+                            fused=(dev == "cuda" and not use_foreach), foreach=use_foreach)
+    print("AdamW implementation:", "foreach" if use_foreach else "fused" if dev == "cuda" else "single")
     w_ep = min(max(0, args.warmup_epochs), max(0, args.epochs - 1))
     if w_ep > 0:
         warmup_sched = torch.optim.lr_scheduler.LinearLR(opt, start_factor=0.1, total_iters=w_ep)
@@ -374,6 +382,17 @@ def main():
     best_ssim_epoch = 0
     start_epoch = 1
     prev_elapsed = 0.0
+    audit_mask = None
+    audit_best = -float("inf")
+    if getattr(args, "audit_val", False):
+        if args.dataset == "all5":
+            raise ValueError("Audit selection requires an individual domain.")
+        with open(os.path.join(root_dir, "refine-logs/audit_20261215/overlap_256.csv"),
+                  encoding="utf-8-sig") as f:
+            excluded = {r["image"] for r in csv.DictReader(f)
+                        if r["dataset"] == args.dataset and r["split"] == "val"}
+        audit_mask = np.array([name not in excluded for _, _, name in val_ds.pairs])
+        assert audit_mask.any() and (~audit_mask).sum() == len(excluded)
 
     ckpt_path = os.path.join(args.out_dir, "checkpoint.pt")
     if args.auto_resume and os.path.exists(ckpt_path):
@@ -385,6 +404,7 @@ def main():
         if use_scaler and "scaler" in ck:
             scaler.load_state_dict(ck["scaler"])
         start_epoch = int(ck["epoch"]) + 1
+        audit_best = ck.get("audit_best", audit_best)
         best_psnr = float(ck.get("best_psnr", -1.0))
         best_ssim = float(ck.get("best_ssim", 0.0))
         best_ssim_only = float(ck.get("best_ssim_only", 0.0))
@@ -454,9 +474,18 @@ def main():
 
         val_psnr, val_ssim, val_phys = None, None, None
         if ep == 1 or ep % args.val_every == 0 or ep == args.epochs:
+            scores = [] if audit_mask is not None else None
             val_psnr, val_ssim, val_phys = evaluate_paired_fast(
-                ema_net, val_loader, dev, eval_size=args.eval_size, amp_dtype=amp_dtype
+                ema_net, val_loader, dev, eval_size=args.eval_size, amp_dtype=amp_dtype, per_image=scores
             )
+            if scores is not None:
+                audit = float(np.mean(np.asarray(scores)[audit_mask]))
+                writer.add_scalar("audit/val_psnr", audit, ep)
+                if audit > audit_best:
+                    audit_best = audit
+                    _atomic_save(dict(ema=ema_net.state_dict(), args=vars(args), epoch=ep,
+                                      val_psnr=audit, retained=int(audit_mask.sum())),
+                                 os.path.join(args.out_dir, "best_audit.pt"))
             writer.add_scalar("val/psnr", val_psnr, ep)
             writer.add_scalar("val/ssim", val_ssim, ep)
             if val_phys is not None:
@@ -523,6 +552,8 @@ def main():
                 "elapsed_sec": elapsed,
                 "args": vars(args),
             }
+            if audit_mask is not None:
+                ck_payload["audit_best"] = audit_best
             if use_scaler:
                 ck_payload["scaler"] = scaler.state_dict()
             _atomic_save(ck_payload, ckpt_path)
@@ -571,6 +602,10 @@ def main():
     }
     if per_dataset is not None:
         done_info["per_dataset"] = per_dataset
+    if audit_mask is not None:
+        audit_ckpt = torch.load(os.path.join(args.out_dir, "best_audit.pt"), map_location="cpu", weights_only=True)
+        done_info.update(audit_epoch=audit_ckpt["epoch"], audit_val_psnr=audit_ckpt["val_psnr"],
+                         retained_val=audit_ckpt["retained"])
     with open(os.path.join(args.out_dir, "DONE.json"), "w", encoding="utf-8") as df:
         json.dump(done_info, df, indent=2)
     log_msg(f"=== DONE {done_info['run']}: test_PSNR={test_psnr:.2f} test_SSIM={test_ssim:.4f} test_MSE={test_mse:.2f} ({total_min:.1f} min) ===")

@@ -4,6 +4,7 @@ Physics-informed losses, VGG19 perceptual loss, and 9-scalar Test-Time Physics C
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+from . import fourier
 import torchvision.models as tv_models
 
 
@@ -52,8 +53,8 @@ def ssim_loss(pred: torch.Tensor, gt: torch.Tensor, window_size: int = 11, per_i
 def fft_loss(pred: torch.Tensor, gt: torch.Tensor) -> torch.Tensor:
     """Lightweight L1 amplitude loss in 2D FFT domain."""
     with torch.amp.autocast("cuda", enabled=False):
-        p = torch.fft.rfft2(pred.float().clamp(0.0, 1.0), norm="ortho")
-        g = torch.fft.rfft2(gt.float().clamp(0.0, 1.0), norm="ortho")
+        p = fourier.rfft2(pred.float().clamp(0.0, 1.0), norm="ortho")
+        g = fourier.rfft2(gt.float().clamp(0.0, 1.0), norm="ortho")
         return F.l1_loss(p.abs(), g.abs())
 
 

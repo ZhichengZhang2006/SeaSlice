@@ -18,6 +18,7 @@ from contextlib import nullcontext
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+from . import fourier
 
 from .model import DWBlock, Down, slice_grid
 from .pro_model import DropPath, FastLN2d, GainNAFBlock, NAFBlock, SimpleGate, SpectralBlock, _pad_to_mult
@@ -370,7 +371,7 @@ class ImplicitSpectralFilter(nn.Module):
     def forward(self, x: torch.Tensor, water_vec: torch.Tensor) -> torch.Tensor:
         b, c, h, w = x.shape
         with torch.amp.autocast("cuda", enabled=False):
-            xf = torch.fft.rfft2(self.norm(x).float(), norm="ortho")  # (B, C, H, Wf)
+            xf = fourier.rfft2(self.norm(x).float(), norm="ortho")  # (B, C, H, Wf)
             wf = xf.shape[-1]
 
             fy = torch.fft.fftfreq(h, d=0.5, device=x.device, dtype=torch.float32)  # [-1, 1]
@@ -386,7 +387,7 @@ class ImplicitSpectralFilter(nn.Module):
             im_h = torch.einsum("bcr,rhw->bchw", w_cr, phi[0, 1])
             # Identity skip in complex frequency domain: H(u,v) = (1 + re_h) + i * im_h
             h_complex = torch.complex(1.0 + re_h, im_h)
-            out = torch.fft.irfft2(xf * h_complex, s=(h, w), norm="ortho")
+            out = fourier.irfft2(xf * h_complex, s=(h, w), norm="ortho")
 
         out = self.post_mix(out.to(x.dtype))
         return x + self.drop_path(out * self.gamma)
@@ -966,7 +967,7 @@ class SeaSliceRecurrent(nn.Module):
 
 
 # ==============================================================================
-# Paradigm 5 (v11): Exact Optical Tangent Null-Space Projection + Anti-Grid Polish
+# Paradigm 5 (v11): Optical residual regularization + anti-grid polish
 # ==============================================================================
 
 def _local_highpass(img: torch.Tensor, scale: int = 16) -> torch.Tensor:
@@ -980,9 +981,8 @@ def _local_highpass(img: torch.Tensor, scale: int = 16) -> torch.Tensor:
 
 class OrthoPhysProjector(nn.Module):
     """
-    Parameter-free orthogonal projection onto the complement of the per-channel
-    4-mode revised-UIFM (Sea-thru) first-order optical tangent subspace span{u0, u1, u2, u3}.
-    Prevents Stage-2 from drifting or hijacking Stage-1 global optical physics (9 scalars).
+    Subtract a ridge fit to four detached optical proxy images per channel.
+    Actual alignment with the nine global controls requires a separate measurement.
     """
 
     def __init__(self, ridge: float = 1e-3):
@@ -1059,7 +1059,7 @@ class OrthoPhysProjector(nn.Module):
             return c0 + c1 * u1 + c2 * u2 + c3 * u3
 
     def project(self, res: torch.Tensor, state) -> torch.Tensor:
-        """Differentiable orthogonal projection Pi_perp(res) preserving input dtype."""
+        """Subtract the regularized component while preserving the input dtype."""
         u1, u2, u3, _ = state
         orig_dtype = res.dtype
         with torch.amp.autocast("cuda", enabled=False):
@@ -1265,7 +1265,7 @@ class SeaSliceOrthoPhys(nn.Module):
 
 
 # ==============================================================================
-# Paradigm 6 (v12): Closed-Loop Parameter/Grid Feedback + Optical Tangent Null-Space
+# Paradigm 6 (v12): Closed-loop parameter/grid feedback + residual regularization
 # ==============================================================================
 
 def _extract_seathru_stats(x_low: torch.Tensor, z_low: torch.Tensor) -> torch.Tensor:
@@ -1442,7 +1442,7 @@ class PhysicsFrontEndV2(nn.Module):
 
 class SeaSliceClosedLoopOrtho(nn.Module):
     """
-    v12: Closed-loop parameter/grid feedback + exact optical tangent null-space projection.
+    v12: Closed-loop parameter/grid feedback with optical residual regularization.
     Stage-2 feeds back global 15-scalar updates dp and 32x32 grid corrections dgrid into the
     physics inversion, while spatial pixel residuals remain strictly orthogonal to U_0.
     """
@@ -1665,7 +1665,7 @@ class SeaSliceClosedLoopOrtho(nn.Module):
 class SeaSliceFastClosedLoopOrtho(nn.Module):
     """
     v13: Single-pass (T=1) closed-loop optical feedback with decoder re-conditioning
-    and exact optical tangent null-space projection (<300K params, <6.25G FLOPs, <17.5ms).
+    and ridge-regularized residual suppression.
     """
 
     def __init__(
@@ -2012,8 +2012,7 @@ class PhysicsFrontEndLite(nn.Module):
 class SeaSliceSpectralClosedLoopOrtho(nn.Module):
     """
     v14: Lightweight closed-loop optical + CCM feedback paired with a full-capacity
-    Fourier Spectral + GainNAF U-Refiner (<=300K params, <6.25G FLOPs, <17.5ms) and
-    exact optical tangent null-space projection in fp32.
+    Fourier Spectral + GainNAF U-Refiner and an FP32 ridge fit to optical proxies.
     """
 
     def __init__(
@@ -2268,21 +2267,21 @@ class FastSpectralBlock(nn.Module):
         _, _, h, w = x.shape
         if torch.is_autocast_enabled():
             with torch.amp.autocast("cuda", enabled=False):
-                xf = torch.fft.rfft2(x.float(), norm="ortho")
+                xf = fourier.rfft2(x.float(), norm="ortho")
                 re, im = self.f2(F.gelu(self.f1(torch.cat([xf.real, xf.imag], dim=1)))).chunk(2, dim=1)
-                out = torch.fft.irfft2(torch.complex(re, im), s=(h, w), norm="ortho").to(x.dtype)
+                out = fourier.irfft2(torch.complex(re, im), s=(h, w), norm="ortho").to(x.dtype)
         else:
-            xf = torch.fft.rfft2(x, norm="ortho")
+            xf = fourier.rfft2(x, norm="ortho")
             re, im = self.f2(F.gelu(self.f1(torch.cat([xf.real, xf.imag], dim=1)))).chunk(2, dim=1)
-            out = torch.fft.irfft2(torch.complex(re, im), s=(h, w), norm="ortho")
+            out = fourier.irfft2(torch.complex(re, im), s=(h, w), norm="ortho")
         gamma = self.gamma if self.gamma.dtype == x.dtype else self.gamma.to(x.dtype)
         return x + self.dp(out * gamma)
 
 
 class FastOrthoPhysProjector(nn.Module):
     """
-    Vectorized fp32-safe orthogonal projection onto the complement of the per-channel
-    4-mode revised-UIFM (Sea-thru) first-order optical tangent subspace span{u0, u1, u2, u3}.
+    Vectorized FP32 ridge fit to four detached proxy directions per channel.
+    The basis omits gate derivatives and cross-channel color correction.
     """
 
     def __init__(self, ridge: float = 1e-6):
@@ -2508,8 +2507,7 @@ class PhysicsFrontEndTurbo(nn.Module):
 class SeaSliceTurboSpectralOrtho(nn.Module):
     """
     v15: Single-pass closed-loop optical + CCM feedback paired with a fast
-    Fourier Spectral + TurboBlock U-Refiner (<=300K params, <5G FLOPs, <16ms @256 fp32)
-    and vectorized exact optical tangent null-space projection in fp32.
+    Fourier Spectral + TurboBlock U-Refiner and vectorized FP32 residual regularization.
     """
 
     def __init__(

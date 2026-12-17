@@ -6,3 +6,21 @@ __pycache__/
 .DS_Store
 Thumbs.db
 *.tmp
+
+# Local experiment state and transfer bundles. Publish selected artifacts explicitly.
+/outputs/*.tar
+/outputs/*.tgz
+/outputs/prepare_archive_1217.py
+/outputs/staged_check_*/
+/outputs/server_evidence_*/
+/outputs/external/
+/outputs/*_suite/live.json
+/outputs/*_suite/queue.lock
+/outputs/*_suite/queue_*.err
+/outputs/evidence_suite/STOP_AFTER_JOB*
+/outputs/evidence_suite/queue_*.log
+/outputs/evidence_suite/seed*/
+/outputs/versions/v1[67]_*/**/tb/
+/outputs/versions/v1[67]_*/**/checkpoint.pt
+/outputs/versions/v1[67]_*/**/last.pt
+/outputs/versions/v1[67]_*/**/best_ssim.pt

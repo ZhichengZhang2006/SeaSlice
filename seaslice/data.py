@@ -12,7 +12,7 @@ from torch.utils.data import Dataset
 import torchvision.transforms.functional as TF
 import torchvision.transforms as T
 
-DATASET_ROOT = r"D:\DataSet\UnderWaterDataset"
+DATASET_ROOT = os.environ.get("SEASLICE_DATASET_ROOT", r"D:\DataSet\UnderWaterDataset")
 
 PAIRED_SPLITS: Dict[str, Dict[str, Tuple[str, str]]] = {
     "uieb": {

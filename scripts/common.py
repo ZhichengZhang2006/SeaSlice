@@ -112,6 +112,20 @@ def build_model(
             drop_path=drop_path,
             use_ortho=True,
         )
+    if model_name in ("wwe_local", "wwe_width16"):
+        from baselines.wwe_adapter import WWEControl
+        return WWEControl(width=16 if model_name == "wwe_width16" else 32)
+    if model_name in ("v16_p_no_feedback", "v16_e_no_feedback"):
+        from seaslice.controls import NoFeedback
+        return NoFeedback(model_name.split("_")[1].upper(), drop_path=drop_path)
+    if model_name in ("v16_p_no_preview", "v16_e_no_preview"):
+        from seaslice.controls import NoPreview
+        return NoPreview(model_name.split("_")[1].upper(), drop_path=drop_path)
+    if model_name in ("v16_p_generic", "v16_e_generic"):
+        from seaslice.controls import LearnedPreview
+        return LearnedPreview(model_name.split("_")[1].upper(), drop_path=drop_path)
+    if model_name in ("v16_p_no_ortho", "v16_e_no_ortho"):
+        return SeaSliceV16(model_name.split("_")[1].upper(), drop_path=drop_path, use_ortho=False)
     if model_name == "v17_e":
         return SeaSliceV16("E", drop_path=drop_path, gain_decoder=True)
     if model_name in ("v16_p", "v16_e"):

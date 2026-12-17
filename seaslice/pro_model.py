@@ -13,6 +13,7 @@ Stage 2 (c=[32, 48, 64], H -> H/2 -> H/4): 3-Scale Native-Resolution Refiner wit
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+from . import fourier
 
 from .model import DWBlock, Down, slice_grid
 
@@ -128,11 +129,11 @@ class SpectralBlock(nn.Module):
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         _, _, h, w = x.shape
         with torch.amp.autocast("cuda", enabled=False):
-            xf = torch.fft.rfft2(self.norm(x).float(), norm="ortho")
+            xf = fourier.rfft2(self.norm(x).float(), norm="ortho")
             ri = torch.cat([xf.real, xf.imag], dim=1)
             ri = self.f2(F.gelu(self.f1(ri)))
             re, im = ri.chunk(2, dim=1)
-            out = torch.fft.irfft2(torch.complex(re, im), s=(h, w), norm="ortho")
+            out = fourier.irfft2(torch.complex(re, im), s=(h, w), norm="ortho")
         return x + self.drop_path(out.to(x.dtype) * self.gamma)
 
 
